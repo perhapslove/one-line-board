@@ -1,0 +1,21 @@
+  用到的 GPIO：SIOD=IO4，SIOC=IO5，VSYNC=IO6，HREF=IO7，XCLK=IO15，PCLK=IO13，Y2=IO11，Y3=IO9，Y4=IO8，Y5=IO10，Y6=IO12，Y7=IO18，Y8=IO17，Y9=IO16，PWDN=IO14，RESET=IO21
+  模组是 ESP32-S3-WROOM-1-N8R2；IO26～IO37 一只都没用，换成 Octal PSRAM 的型号（如 N8R8、N16R8）这张分配表也不用改
+  和乐鑫 ESP32-S3-EYE（who_camera.h）比：14 根里一样 14 根
+  并口 12 根网络都只接模组和排线座两只脚（没有去排针的支线）
+  给 esp32-camera 的引脚配置（D0～D7 = Y2～Y9）：{"pin_pwdn": 14, "pin_reset": 21, "pin_xclk": 15, "pin_sccb_sda": 4, "pin_sccb_scl": 5, "pin_vsync": 6, "pin_href": 7, "pin_pclk": 13, "pin_d0": 11, "pin_d1": 9, "pin_d2": 8, "pin_d3": 10, "pin_d4": 12, "pin_d5": 18, "pin_d6": 17, "pin_d7": 16}
+  DOVDD = 2.8 V ±2% → 2.744～2.856 V（手册 1.71～3.3 V，应用笔记 1.8～3.0 V）
+  AVDD = DOVDD 经 R9（4.7 Ω）→ 最坏 2.547～2.856 V（手册 2.5～3.0 V；40 mA 时电阻上掉 0.197 V）
+  DVDD = 0.55 ×（1 + R10 15k / R11 11k）= 1.300 V；最坏 1.272～1.328 V（手册 VDD-D 1.24～1.36 V，应用笔记 1.3 V）
+  CAM_DOVDD 对地电容：C8=4.7 µF，C9=0.1 µF
+  CAM_AVDD 对地电容：C10=4.7 µF
+  CAM_DVDD 对地电容：C11=4.7 µF，C12=0.1 µF
+  VBUS 上 ≥ 1 µF 的电容 3 颗：['C1', 'C6', 'C7']
+  CAM_SIOD 上拉 R12 = 4.7 kΩ 到 3V3
+  CAM_SIOC 上拉 R13 = 4.7 kΩ 到 3V3
+  CAM_RESET 上拉 R14 = 10 kΩ 到 CAM_DOVDD（没上电、程序没管这只脚时：RESET 为高 = 不复位）
+  CAM_PWDN 下拉 R15 = 10 kΩ 到 GND（没上电、程序没管这只脚时：PWDN 为低 = 正常工作）
+  摄像头 → ESP32：DOVDD 最小 2.744 V，ESP32 VIH 最小 2.475 V，余量 0.269 V（假设摄像头输出高电平接近 DOVDD）
+  ESP32 → 摄像头：最高 3.3 V（按 3.4 V 算），摄像头绝对最大 VDD-IO + 1 V = 3.744 V
+  U3 负载 55 mA（≤ 450 mA），功耗 (5.25 − 2.74) × 0.055 = 138 mW（≤ 250 mW）
+  U4 负载 60 mA（≤ 500 mA），功耗 239 mW，50 °C 环境下结温约 92 °C（≤ 125 °C）
+摄像头接法检查：GPIO 16 根、和乐鑫 S3-EYE 一样 14/14；DOVDD 2.74～2.86 V、DVDD 1.272～1.328 V | 问题 0 个

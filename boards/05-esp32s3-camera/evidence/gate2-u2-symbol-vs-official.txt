@@ -1,0 +1,42 @@
+ 1  官方=GND   库符号=GND   一致  官方功能: GND
+ 2  官方=3V3   库符号=3V3   一致  官方功能: Power supply
+ 3  官方=EN    库符号=EN    一致  官方功能: Low: off, the chip powers off.
+ 4  官方=IO4   库符号=IO4   一致  官方功能: RTC_GPIO4, GPIO4, TOUCH4, ADC1_CH3
+ 5  官方=IO5   库符号=IO5   一致  官方功能: RTC_GPIO5, GPIO5, TOUCH5, ADC1_CH4
+ 6  官方=IO6   库符号=IO6   一致  官方功能: RTC_GPIO6, GPIO6, TOUCH6, ADC1_CH5
+ 7  官方=IO7   库符号=IO7   一致  官方功能: RTC_GPIO7, GPIO7, TOUCH7, ADC1_CH6
+ 8  官方=IO15  库符号=IO15  一致  官方功能: RTC_GPIO15, GPIO15, U0RTS, ADC2_CH4, XTAL_32K_P
+ 9  官方=IO16  库符号=IO16  一致  官方功能: RTC_GPIO16, GPIO16, U0CTS, ADC2_CH5, XTAL_32K_N
+10  官方=IO17  库符号=IO17  一致  官方功能: RTC_GPIO17, GPIO17, U1TXD, ADC2_CH6
+11  官方=IO18  库符号=IO18  一致  官方功能: RTC_GPIO18, GPIO18, U1RXD, ADC2_CH7, CLK_OUT3
+12  官方=IO8   库符号=IO8   一致  官方功能: RTC_GPIO8, GPIO8, TOUCH8, ADC1_CH7, SUBSPICS1
+13  官方=IO19  库符号=IO19  一致  官方功能: RTC_GPIO19, GPIO19, U1RTS, ADC2_CH8, CLK_OUT2, USB_D-
+14  官方=IO20  库符号=IO20  一致  官方功能: RTC_GPIO20, GPIO20, U1CTS, ADC2_CH9, CLK_OUT1, USB_D+
+15  官方=IO3   库符号=IO3   一致  官方功能: RTC_GPIO3, GPIO3, TOUCH3, ADC1_CH2
+16  官方=IO46  库符号=IO46  一致  官方功能: GPIO46
+17  官方=IO9   库符号=IO9   一致  官方功能: RTC_GPIO9, GPIO9, TOUCH9, ADC1_CH8, FSPIHD, SUBSPIHD
+18  官方=IO10  库符号=IO10  一致  官方功能: （功能说明在 PDF 里折到了上下行）
+19  官方=IO11  库符号=IO11  一致  官方功能: RTC_GPIO11, GPIO11, TOUCH11, ADC2_CH0, FSPID, FSPIIO5, SUBSP
+20  官方=IO12  库符号=IO12  一致  官方功能: （功能说明在 PDF 里折到了上下行）
+21  官方=IO13  库符号=IO13  一致  官方功能: RTC_GPIO13, GPIO13, TOUCH13, ADC2_CH2, FSPIQ, FSPIIO7, SUBSP
+22  官方=IO14  库符号=IO14  一致  官方功能: （功能说明在 PDF 里折到了上下行）
+23  官方=IO21  库符号=IO21  一致  官方功能: RTC_GPIO21, GPIO21
+24  官方=IO47  库符号=IO47  一致  官方功能: SPICLK_P_DIFF,GPIO47, SUBSPICLK_P_DIFF
+25  官方=IO48  库符号=IO48  一致  官方功能: SPICLK_N_DIFF,GPIO48, SUBSPICLK_N_DIFF
+26  官方=IO45  库符号=IO45  一致  官方功能: GPIO45
+27  官方=IO0   库符号=IO0   一致  官方功能: RTC_GPIO0, GPIO0
+28  官方=IO35  库符号=IO35  一致  官方功能: SPIIO6, GPIO35, FSPID, SUBSPID
+29  官方=IO36  库符号=IO36  一致  官方功能: SPIIO7, GPIO36, FSPICLK, SUBSPICLK
+30  官方=IO37  库符号=IO37  一致  官方功能: SPIDQS, GPIO37, FSPIQ, SUBSPIQ
+31  官方=IO38  库符号=IO38  一致  官方功能: GPIO38, FSPIWP, SUBSPIWP
+32  官方=IO39  库符号=IO39  一致  官方功能: MTCK, GPIO39, CLK_OUT3, SUBSPICS1
+33  官方=IO40  库符号=IO40  一致  官方功能: MTDO, GPIO40, CLK_OUT2
+34  官方=IO41  库符号=IO41  一致  官方功能: MTDI, GPIO41, CLK_OUT1
+35  官方=IO42  库符号=IO42  一致  官方功能: MTMS, GPIO42
+36  官方=RXD0  库符号=RXD0  一致  官方功能: U0RXD, GPIO44, CLK_OUT2
+37  官方=TXD0  库符号=TXD0  一致  官方功能: U0TXD, GPIO43, CLK_OUT1
+38  官方=IO2   库符号=IO2   一致  官方功能: RTC_GPIO2, GPIO2, TOUCH2, ADC1_CH1
+39  官方=IO1   库符号=IO1   一致  官方功能: RTC_GPIO1, GPIO1, TOUCH1, ADC1_CH0
+40  官方=GND   库符号=GND   一致  官方功能: GND
+41  官方=EPAD  库符号=GND   不一致 <<<  官方功能: GND（已登记：只是叫法不同）
+官方表解析出 41 脚 | 库符号 41 脚 | 一致 40 | 不一致 1（其中已登记 1，没登记 0）
