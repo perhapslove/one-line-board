@@ -2,10 +2,10 @@
   "name": "ESP32-S3最小系统板",
   "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
   "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
-  "created_at": "2026-12-04 17:32:37",
-  "updated_at": "2026-12-04 17:32:37",
+  "created_at": "2026-12-04 18:39:32",
+  "updated_at": "2026-12-04 18:39:32",
   "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
-  "content": "板子阶梯第 2 级：ESP32-S3 最小系统板，Type-C 供电和下载，复位键、下载键，两排排针",
+  "content": "板子阶梯第 2 级：ESP32-S3 最小系统板，Type-C 供电和下载，复位键、下载键，引出常用引脚",
   "archive": false,
   "cbb_project": 0,
   "thumb": "",
@@ -13,84 +13,56 @@
   "g_ticket": 1,
   "boards": [],
   "block_symbol_attrs_groups": {},
-  "default_sheet": "9f31da88796c91b1",
+  "default_sheet": "",
   "branch_uuid": "",
   "pcb_count": 0,
   "format": "folder",
   "profile": {
     "boards": {
-      "3714cd94a4610dfa": {
-        "uuid": "3714cd94a4610dfa",
+      "9acfbbffc6b2c48d": {
+        "uuid": "9acfbbffc6b2c48d",
         "title": "Board1",
         "zIndex": 1
       }
     },
     "schematics": {
-      "6464406071d7a4b8": {
-        "uuid": "6464406071d7a4b8",
+      "97d374eedc44fff5": {
+        "uuid": "97d374eedc44fff5",
         "name": "Schematic1",
-        "board": "3714cd94a4610dfa",
+        "board": "9acfbbffc6b2c48d",
         "source": "",
-        "version": "1796377139242",
-        "updateTime": 1796377139242
+        "version": "1796380790990",
+        "updateTime": 1796380790990
       }
     },
     "sheets": {
-      "b990ef11af55dac0": {
-        "uuid": "b990ef11af55dac0",
+      "13cb988080c38a7d": {
+        "uuid": "13cb988080c38a7d",
         "title": "P1",
-        "schematic_uuid": "6464406071d7a4b8",
+        "schematic_uuid": "97d374eedc44fff5",
         "zIndex": 1,
         "source": "",
-        "version": "1796377139242",
-        "updateTime": 1796377139242
+        "version": "1796380790990",
+        "updateTime": 1796380790990
       }
     },
     "pcbs": {
-      "441a6735199d5297": {
-        "uuid": "441a6735199d5297",
+      "41cf96817f903fbf": {
+        "uuid": "41cf96817f903fbf",
         "title": "PCB1",
-        "board": "3714cd94a4610dfa",
+        "board": "9acfbbffc6b2c48d",
         "parent_uuid": "",
         "source": "",
-        "version": "1796377866990",
-        "updateTime": 1796377866990
+        "version": "1796380867276",
+        "updateTime": 1796380867276
       }
     },
-    "panels": {
-      "cc6499a3b3b8f45c": {
-        "uuid": "cc6499a3b3b8f45c",
-        "title": "Panel1",
-        "zIndex": null
-      }
-    },
+    "panels": {},
     "blockSymbols": {},
     "owner": {
       "uuid": "0819f05c4eef4c71ace90d822a990e87"
     },
     "simSchematics": {},
     "simulations": {}
-  },
-  "config": {
-    "defaultSheet": "9f31da88796c91b1",
-    "settings": {
-      "UNIVERSAL": {
-        "dataType": "UNIVERSAL",
-        "data": {
-          "allowLibRename": true,
-          "defaultNetName": true,
-          "wireMultipleNet": true,
-          "netFlagCrossLayerConnection": true,
-          "netLabelCrossPageConnection": true,
-          "busGenerateNetClass": true,
-          "relevanceDisplayRow": "SINGLE",
-          "relevanceBelongSchPage": "NAME",
-          "relevanceLocation": "ZONE",
-          "multipartCrossLayer": true,
-          "nonElectronicAddIntoBom": false,
-          "nonElectronicUpdatePcb": false
-        }
-      }
-    }
   }
 }

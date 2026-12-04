@@ -1,0 +1,71 @@
+{
+ "board": "02-esp32s3-minimal",
+ "designator": "U1",
+ "original": {
+  "device": "AP2112K-3.3TRG1",
+  "manufacturer": "DIODES(美台)",
+  "lcsc": "C51118",
+  "footprint": "SOT-25-5_L2.9-W1.6-P0.95-LS2.8-BL",
+  "source": "编辑器命令行现读（SCH_Netlist.getNetlist）"
+ },
+ "candidate": {
+  "device": "RT9193-33GB",
+  "manufacturer": "RICHTEK(立锜)",
+  "lcsc": "C15651",
+  "footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL",
+  "source": "编辑器元件库现读（LIB_Device + LIB_Symbol.getGeometry）"
+ },
+ "rule": "引脚名转大写、去掉空白后逐脚比，别的字符都算数，不用别名表（同 SamePinout）",
+ "verdict": "引脚排列不同",
+ "same_pinout": false,
+ "different_pins": [
+  "4"
+ ],
+ "footprint_name_same": false,
+ "rows": [
+  {
+   "pin": "1",
+   "original": "VIN",
+   "candidate": "VIN",
+   "same": true,
+   "net": "VBUS"
+  },
+  {
+   "pin": "2",
+   "original": "GND",
+   "candidate": "GND",
+   "same": true,
+   "net": "GND"
+  },
+  {
+   "pin": "3",
+   "original": "EN",
+   "candidate": "EN",
+   "same": true,
+   "net": "VBUS"
+  },
+  {
+   "pin": "4",
+   "original": "NC",
+   "candidate": "BP",
+   "same": false,
+   "net": ""
+  },
+  {
+   "pin": "5",
+   "original": "VOUT",
+   "candidate": "VOUT",
+   "same": true,
+   "net": "3V3"
+  }
+ ],
+ "to_change": [
+  {
+   "pin": "4",
+   "original": "NC",
+   "candidate": "BP",
+   "net_in_project": "（没接）"
+  }
+ ],
+ "not_claimed": "本工具只比引脚号和引脚名，结论只有「引脚排列相同 / 不同」。它不判断电气参数、封装尺寸、功能是否等价，不断言「可以直接替换」。"
+}

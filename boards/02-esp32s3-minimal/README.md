@@ -5,10 +5,38 @@ layer: AI 草稿·未过目
 status: 流程走完（选型 → 原理图 → ERC → PCB → DRC → 生产文件 → 2D / 3D 全部在命令行完成）；两道检查关卡都过了；电路没仿真、没打样、没人复核
 client: 嘉立创EDA 专业版 4.1.123（大陆版，lceda-pro），半离线模式，全程没登录
 skill: 官方 easyeda-cli Skill 的 SKILL.md（命令以本机 --help 和 doc 的输出为准）
-previous: 板子阶梯第 1 级 = ../../products/one-line-board/boards/01-555-breathing-light/README.md（本文多处写「第 1 级」指的就是它）
+previous: 板子阶梯第 1 级 = ../01-555-breathing-light/README.md（本文多处写「第 1 级」指的就是它）
 ---
 
 # 板子阶梯第 2 级：ESP32-S3 最小系统板
+
+## 迁移说明（2026-12-04 晚）
+
+**目录结构已迁到通用工具，下面是 12-04 第一次手工走通时的记录。**
+
+- 这块板现在只留自己的东西：`board.json`（板级配置）、三张表（`parts.json` `nets.json` `pcb-layout.json`）、`checks/`（这块板特有的两个检查）、`substitutes/`（替代料比对的例子）、`project/`、`outputs/`、`evidence/`。编辑器脚本全仓库只留一份，在 `tools/eda/`。
+- 重跑整块板只要一条命令（在仓库根目录）：`python3 tools/olb.py run boards/02-esp32s3-minimal --fresh`。
+- **`project/` 和 `outputs/` 里现在放的是 2026-12-04 18:39 用通用入口从建工程开始重跑（`--fresh`）的结果。** 12-04 下午第一次手工产出的那一版在 git 历史里（提交 `96d7caa`）。重跑的逐步结果在 `evidence/REPORT.md`，屏幕输出在 `evidence/last-run.txt`。
+- 下文命令里的脚本路径已经改成现在的位置。脚本在迁移时有改动（参数见各脚本开头的说明），所以下文的命令是历史记录，不保证照抄还能跑；现在也不需要逐条手敲。
+- 下文提到的 `evidence/` 下数字开头的 `.json`、`component-ids.json`、`pcb-route-round1.png`、`pcb-layout-round1.json`（每步命令的原始返回和第一轮的中间产物）当时没有放进公开仓库。这次重跑的原始返回在本机的 `_raw/`，里面有本机路径，同样不进仓库。
+
+回归对比（判据没有改）：
+
+| 闸门 | 第一次手工（下文） | 通用入口重跑 |
+|---|---|---|
+| ERC | 0 条 | 0 条 |
+| 关卡一：逐脚对账（138 只脚） | 差异 0 | 差异 0 |
+| 关卡二：模组符号对官方引脚表（41 只脚） | 一致 40、不一致 1（第 41 脚 EPAD / GND） | 一致 40、不一致 1（同一只脚，现在登记在 `board.json` 里） |
+| 自动布线（先跳过 GND） | 第二版布局布通 | 布通（这一次是第 1 次就通） |
+| 电源线加粗 | 3V3、VBUS 到 20 mil，11 小段退回 10 mil | 3V3、VBUS 到 20 mil，12 小段退回 10 mil |
+| 铺铜后补布 GND | 剩 5 处，补布后 0 | 剩 6 处，补布后 0 |
+| DRC | 0 条 | 0 条（对着重新打开的磁盘工程跑） |
+| 天线禁布 | 天线区里的铜 0 处 | 0 处（读数在 `evidence/check-antenna-keepout.json`） |
+| 生产文件 | Gerber（15 个文件、3 个钻孔文件）、BOM、坐标、STEP、PCB 网表 | 同样齐；板框 33.528 × 52.070 mm；BOM 15 行 22 颗；坐标 22 行 |
+
+**要照实说的一点：同一份布局，自动布线不是每次都通。** 今天用通用入口对这份布局一共布了 4 次信号线：前两次各剩 1 根没连上（一次是 IO38，一次是 USB_DN），后两次全通。第一次手工跑时是 1 次就通。也就是说这份布局对布线器来说偏紧，通用入口靠「没通就清掉重布，最多 3 次」兜住；3 次都不通它会停下来让人改布局。走线数、过孔数每次也不一样（这次最后是 327 段、27 个过孔，第一次是 348 段、29 个），所以下文里这些数字和图元编号对不上现在 `project/` 里的文件，属正常。
+
+## 第一次手工走通的记录
 
 题目（一句话）：
 
@@ -40,7 +68,7 @@ previous: 板子阶梯第 1 级 = ../../products/one-line-board/boards/01-555-br
 
 ## 2. 每一步做了什么
 
-下面的 `$S` 是会话号（开一个编辑器窗口就得到一个）。命令都在本目录下运行；`$PWD` 是本目录的完整路径（编辑器存文件的接口要完整路径）。`scripts/` 里每个脚本开头都有一句中文说明。所有命令的原始返回都存在 `evidence/` 里。
+下面的 `$S` 是会话号（开一个编辑器窗口就得到一个）。命令都在本目录下运行；`$PWD` 是本目录的完整路径（编辑器存文件的接口要完整路径）。脚本现在在仓库的 `tools/eda/` 里（下面写成相对本目录的 `../../tools/eda/…`），每个脚本开头都有一句中文说明。当时所有命令的原始返回都存在 `evidence/` 里（数字开头的那些没有放进公开仓库，见上面的迁移说明）。
 
 ### 2.1 探测接口
 
@@ -50,7 +78,7 @@ previous: 板子阶梯第 1 级 = ../../products/one-line-board/boards/01-555-br
 bash <Skill 目录>/scripts/detect-easyeda-cli.sh --doctor
 lceda-pro mode query        # 返回 HALF_OFFLINE（半离线：文件存本机，元件库可以联网查）
 lceda-pro open              # 弹出一个编辑器窗口，返回会话号
-lceda-pro invoke --session $S --code-file scripts/00-probe.js
+lceda-pro invoke --session $S --code-file ../../tools/eda/00-probe.js
 ```
 
 **结果**：大陆版 4.1.123，命令行可用，半离线模式，没有登录任何账号。上一轮结束时客户端已被停掉，`lceda-pro open` 会自己把它启动起来。
@@ -75,7 +103,7 @@ pandoc -f html -t plain --wrap=none sc.html -o sc.txt
 **干什么**：决定用哪些具体的零件。每颗料都要有立创商城编号（C 开头）。
 
 ```bash
-lceda-pro invoke --session $S --code-file scripts/01b-search-one.js \
+lceda-pro invoke --session $S --code-file ../../tools/eda/01b-search-one.js \
   --args '{"queries":[{"wd":"ESP32-S3-WROOM-1-N8R2","limit":5},{"wd":"AP2112K-3.3TRG1","limit":4}, ...]}'
 ```
 
@@ -86,16 +114,16 @@ lceda-pro invoke --session $S --code-file scripts/01b-search-one.js \
 **干什么**：原理图是「哪只脚接哪只脚」的图，只讲连接关系。
 
 ```bash
-lceda-pro invoke --session $S --code-file scripts/02-create-project.js \
+lceda-pro invoke --session $S --code-file ../../tools/eda/02-create-project.js \
   --args '{"friendlyName":"ESP32-S3最小系统板","name":"esp32s3-minimal-board","description":"..."}'   # 建工程
 # 关掉窗口，把工程文件夹从「文档/LCEDA-Pro/projects」搬到本目录的 project/，再打开：
 lceda-pro open --path "$PWD/project/ESP32-S3最小系统板.eprj3"
-lceda-pro invoke --session $S --code-file scripts/04-place.js --args "$(cat scripts/parts.json)"       # 放 22 颗器件
-lceda-pro invoke --session $S --code-file scripts/06-wire.js \
-  --args "$(jq -c --slurpfile ids evidence/component-ids.json '{ids:$ids[0], nets:.nets, stub:20}' scripts/nets.json)"   # 连线
+lceda-pro invoke --session $S --code-file ../../tools/eda/04-place.js --args "$(cat parts.json)"       # 放 22 颗器件
+lceda-pro invoke --session $S --code-file ../../tools/eda/06-wire.js \
+  --args "$(jq -c --slurpfile ids evidence/component-ids.json '{ids:$ids[0], nets:.nets, stub:20}' nets.json)"   # 连线
 ```
 
-连线的做法和第 1 级一样：每只脚引出一小段线，线上写一个名字，**名字相同的线就是连在一起的**。连接关系的原始表在 `scripts/nets.json`。
+连线的做法和第 1 级一样：每只脚引出一小段线，线上写一个名字，**名字相同的线就是连在一起的**。连接关系的原始表在 `nets.json`。
 
 这张表里，模组 41 只脚各自「应该叫什么名字」是我照着官方手册的引脚表敲进去的。连线脚本会拿它和元件库符号上的名字比，对不上就报错停下。这次一只都没报，这其实就是关卡二的第一遍。
 
@@ -104,7 +132,7 @@ lceda-pro invoke --session $S --code-file scripts/06-wire.js \
 ### 2.5 电气规则检查（ERC）
 
 ```bash
-lceda-pro invoke --session $S --code-file scripts/07-erc.js
+lceda-pro invoke --session $S --code-file ../../tools/eda/07-erc.js
 ```
 
 **结果**：一次通过，0 条。原始返回（节选）：`"saved":true, "passed":true, "count":0`。
@@ -118,21 +146,21 @@ lceda-pro invoke --session $S --code-file scripts/07-erc.js
 **干什么**：决定每颗零件摆在板子哪里，再用铜线把该连的脚连起来。
 
 ```bash
-lceda-pro invoke --session $S --code-file scripts/10-pcb-import.js --args '{"doImport":true}'    # 把原理图导入 PCB
-lceda-pro invoke --session $S --code-file scripts/12-pcb-place.js \
-  --args "$(jq -c '. + {drawOutline:true}' scripts/pcb-layout.json)"                             # 摆零件、画板框
-lceda-pro invoke --session $S --timeout 900000 --code-file scripts/13-pcb-autoroute.js \
+lceda-pro invoke --session $S --code-file ../../tools/eda/10-pcb-import.js --args '{"doImport":true}'    # 把原理图导入 PCB
+lceda-pro invoke --session $S --code-file ../../tools/eda/12-pcb-place.js \
+  --args "$(jq -c '. + {drawOutline:true}' pcb-layout.json)"                             # 摆零件、画板框
+lceda-pro invoke --session $S --timeout 900000 --code-file ../../tools/eda/13-pcb-autoroute.js \
   --args '{"optimization":1,"ignoreNets":["GND"],"existingPrimitiveMode":"remove"}'              # 自动布线，接地先不布
-lceda-pro invoke --session $S --code-file scripts/13b-pcb-widen-power.js \
+lceda-pro invoke --session $S --code-file ../../tools/eda/13b-pcb-widen-power.js \
   --args '{"nets":["3V3","VBUS"],"width":20,"fallback":10}'                                      # 电源线加粗
-lceda-pro invoke --session $S --code-file scripts/15-pcb-pour.js --args '{"board":[0,0,1320,2050]}'   # 两面铺接地铜皮
-lceda-pro invoke --session $S --code-file scripts/13-pcb-autoroute.js \
+lceda-pro invoke --session $S --code-file ../../tools/eda/15-pcb-pour.js --args '{"board":[0,0,1320,2050]}'   # 两面铺接地铜皮
+lceda-pro invoke --session $S --code-file ../../tools/eda/13-pcb-autoroute.js \
   --args '{"optimization":1,"RoutingNets":["GND"],"existingPrimitiveMode":"keep"}'               # 铜皮够不着的几处接地，补布
-lceda-pro invoke --session $S --code-file scripts/18-antenna-keepout-check.js \
+lceda-pro invoke --session $S --code-file checks/antenna-keepout-check.js \
   --args '{"module":"U2","antenna":{"halfW":354.33,"y0":407.69,"y1":645.47}}'                    # 核对天线禁布
 ```
 
-**板子长什么样**：33.53 × 52.07 mm，双面板。模组在上，Type-C 口在下边正中，两排排针在左右两边（间距 1200 mil = 30.48 mm），其余零件都收在中间。零件位置是我定的（`scripts/pcb-layout.json`），线是软件自动布的。
+**板子长什么样**：33.53 × 52.07 mm，双面板。模组在上，Type-C 口在下边正中，两排排针在左右两边（间距 1200 mil = 30.48 mm），其余零件都收在中间。零件位置是我定的（`pcb-layout.json`），线是软件自动布的。
 
 **布线走了两轮**：
 
@@ -169,7 +197,7 @@ lceda-pro invoke --session $S --code-file scripts/18-antenna-keepout-check.js \
 **干什么**：检查工厂做不做得出来（线太细、离得太近、孔太小），以及 PCB 上的连接和原理图是不是一致。
 
 ```bash
-lceda-pro invoke --session $S --code-file scripts/14-pcb-drc.js --args "{\"shot\":\"$PWD/outputs/pcb-2d.png\"}"
+lceda-pro invoke --session $S --code-file ../../tools/eda/14-pcb-drc.js --args "{\"shot\":\"$PWD/outputs/pcb-2d.png\"}"
 ```
 
 **结果**（最后一次的原始返回，节选）：
@@ -186,7 +214,7 @@ lceda-pro invoke --session $S --code-file scripts/14-pcb-drc.js --args "{\"shot\
 ### 2.8 导出生产文件
 
 ```bash
-lceda-pro invoke --session $S --timeout 280000 --code-file scripts/16-export-manufacturing.js --args "{\"dir\":\"$PWD/outputs/manufacturing/\"}"
+lceda-pro invoke --session $S --timeout 280000 --code-file ../../tools/eda/16-export-manufacturing.js --args "{\"dir\":\"$PWD/outputs/manufacturing/\"}"
 ```
 
 | 文件 | 是什么 | 给谁用 |
@@ -206,7 +234,7 @@ lceda-pro invoke --session $S --timeout 280000 --code-file scripts/16-export-man
 ### 2.9 3D
 
 ```bash
-lceda-pro invoke --session $S --timeout 180000 --code-file scripts/17-3d-preview.js --args "{\"dst\":\"$PWD/outputs/pcb-3d.png\",\"waitMs\":20000}"
+lceda-pro invoke --session $S --timeout 180000 --code-file ../../tools/eda/17-3d-preview.js --args "{\"dst\":\"$PWD/outputs/pcb-3d.png\",\"waitMs\":20000}"
 ```
 
 **她该看哪里**：`outputs/pcb-3d.png`。远处那头，模组顶上那段弯弯曲曲的线就是天线，可以看到它伸在板子外面，下面是悬空的。近处是 Type-C 口。
@@ -416,17 +444,17 @@ Type-C 口 ──D- / D+──> 22Ω ──> 模组的 IO19 / IO20（模组自�
 
 | 路 | 命令 | 读到 | 和设计意图的差异 |
 |---|---|---|---|
-| 一：原理图网表接口 | `scripts/08-pin-nets.js --args '{"designator":"U2"}'` | 41 只脚，带引脚名 | 0 |
-| 二：PCB 一侧读焊盘 | `scripts/08b-pin-nets-pcb.js --args '{"designator":"U2"}'` | 49 个焊盘（第 41 脚在封装上是 9 个小方块）、41 个不同的引脚号 | 0 |
+| 一：原理图网表接口 | `../../tools/eda/08-pin-nets.js --args '{"designator":"U2"}'` | 41 只脚，带引脚名 | 0 |
+| 二：PCB 一侧读焊盘 | `../../tools/eda/08b-pin-nets-pcb.js --args '{"designator":"U2"}'` | 49 个焊盘（第 41 脚在封装上是 9 个小方块）、41 个不同的引脚号 | 0 |
 | 三：不开客户端，直接读 `project/pcb/PCB1.epcb2` | 第 1 级 README 第 4 节的那两行 `grep` | 49 条记录、41 个引脚号 | 0 |
 
 对账用的脚本和原始输出：
 
 ```bash
-python3 scripts/check-gate1-pin-nets.py outputs/netlist/netlist-jlceda.json scripts/nets.json U2
-# 最后一行：对账引脚数: 41 | 设计意图表: 41 | 网表读回: 41 | 差异数: 0
-python3 scripts/check-gate1-pin-nets.py outputs/netlist/netlist-jlceda.json scripts/nets.json
-# 对账引脚数: 138 | 设计意图表: 138 | 网表读回: 138 | 差异数: 0
+# 当时用的是 scripts/check-gate1-pin-nets.py；迁移后它并进了 ../../tools/pincmp.py，由通用入口的 gate1 这一步调用：
+python3 ../../tools/olb.py run . --only gate1      # 整板：对账引脚数: 138 | 设计意图表: 138 | 网表读回: 138 | 差异数: 0
+python3 ../../tools/olb.py pins . U2                # 只看 U2：每只脚的名字和接到的网络
+# 当时两次运行的最后一行：对账引脚数: 41 | … | 差异数: 0 和 对账引脚数: 138 | … | 差异数: 0
 ```
 
 逐脚的结果在 `evidence/gate1-u2-pin-nets.txt`，每行一只脚，例如：
@@ -451,7 +479,8 @@ U2.27    库引脚名=IO0    设计意图=IO0      读回=IO0      一致
 | 41 | EPAD（功能一栏写的是 GND） | GND | 不要紧。只是叫法不同，模组肚子底下那块散热焊盘本来就是接地的，板上也接了地 |
 
 ```bash
-python3 scripts/check-gate2-symbol-vs-official.py evidence/official/espressif-wroom1-datasheet-v1.8-excerpts.txt evidence/12-u2-pin-nets-from-schematic.json
+# 当时的脚本是 scripts/check-gate2-symbol-vs-official.py；现在是 checks/gate2-u2-official-pins.py，库符号一侧改成直接读导出的网表：
+python3 checks/gate2-u2-official-pins.py evidence/official/espressif-wroom1-datasheet-v1.8-excerpts.txt outputs/netlist/netlist-jlceda.json U2 --allow 41:EPAD=GND
 # 最后一行：官方表解析出 41 脚 | 库符号 41 脚 | 一致 40 | 不一致 1
 ```
 
@@ -465,7 +494,7 @@ python3 scripts/check-gate2-symbol-vs-official.py evidence/official/espressif-wr
 
 第 1 级记了 11 个坑。这次又遇到的标「重现」，新的标「新」。
 
-1. **（重现，而且挖深了一层）新建工程会多出一套板子。** 第 1 级的结论是「4.1.123 新建工程自带一套板子，别再手动建」。这次我让脚本先看一眼工程树、没有板子才建，结果还是多了一套。原因：自带的那套是「晚到」的，`waitForReady` 刚返回时工程树里还没有它，过一两秒才冒出来。`scripts/02-create-project.js` 已改成先等最多 8 秒；这次多出来的那套用 `02b` 删掉了。
+1. **（重现，而且挖深了一层）新建工程会多出一套板子。** 第 1 级的结论是「4.1.123 新建工程自带一套板子，别再手动建」。这次我让脚本先看一眼工程树、没有板子才建，结果还是多了一套。原因：自带的那套是「晚到」的，`waitForReady` 刚返回时工程树里还没有它，过一两秒才冒出来。`../../tools/eda/02-create-project.js` 已改成先等最多 8 秒；这次多出来的那套用 `02b` 删掉了（迁移后 `02b` 并进了 `02-create-project.js`）。
 2. **（新）刚 `open --path` 完马上发命令，会报「没有当前工程」。** 等 3 秒再发就好了。
 3. **（新）第一轮自动布线只通了 89%。** 见 2.6。教训三条：模组两侧要给出线留够宽的通道；零件别挡在引脚去排针的路上；接地别让布线器一根根去拉，留给铺铜。
 4. **（新）改线宽以后，旧的图元编号会失效。** 把一段线加粗后，编辑器会把首尾相接、宽度相同的线段合并成一段，原来的编号就查不到了，脚本报 `Cannot read properties of undefined (reading 'isAsync')`。要每改一批就重新取一遍全部走线。
@@ -617,10 +646,14 @@ python3 scripts/check-gate2-symbol-vs-official.py evidence/official/espressif-wr
 | `outputs/pcb-3d.png` | 3D 渲染图 |
 | `outputs/manufacturing/` | 生产文件：`gerber.zip`、`bom.xlsx`、`bom.csv`、`pick-and-place.xlsx`、`pick-and-place.csv`、`board-3d.step`、`pcb-netlist.enet` |
 | `outputs/netlist/` | 网表：`netlist-jlceda.json`、`netlist-protel2.net`、`pin-to-net.json`（整板每只脚 → 网络） |
-| `scripts/` | 22 个编辑器脚本、2 个对账脚本、3 张表 |
-| `evidence/` | 每一步命令的原始返回；`evidence/official/` 是官方资料的原文摘录 |
+| `board.json` | 板级配置（迁移时新加）：一句话、工程名、板框尺寸、布线策略、板级检查清单、没核实的地方 |
+| `parts.json` `nets.json` `pcb-layout.json` | 三张表（原来在 `scripts/` 里，迁移时挪到本目录） |
+| `checks/` | 这块板特有的两个检查：`antenna-keepout-check.js`（天线禁布）、`gate2-u2-official-pins.py`（关卡二） |
+| `substitutes/` | 替代料逐脚比对的三个例子（迁移时新加，见仓库根 README） |
+| `../../tools/eda/` | 编辑器脚本，全仓库只留这一份（原来在本目录的 `scripts/` 里） |
+| `evidence/` | 通用入口重跑的结果（`REPORT.md` `report.json` `steps.jsonl` `last-run.txt`）、两道关卡的逐脚结果、天线检查的读数；`evidence/official/` 是官方资料的原文摘录 |
 
-`scripts/` 里每个文件的来历：
+当时 `scripts/` 里每个文件的来历（现在的位置：通用的在 `../../tools/eda/`，`check-gate1-pin-nets.py` 并进了 `../../tools/pincmp.py`，`18-antenna-keepout-check.js` 和 `check-gate2-symbol-vs-official.py` 在本目录的 `checks/`；`02b`、`04b` 并进了 `02-create-project.js`、`04-place.js`）：
 
 | 来历 | 文件 |
 |---|---|

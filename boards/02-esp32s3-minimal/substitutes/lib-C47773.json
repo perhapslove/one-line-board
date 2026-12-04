@@ -1,0 +1,36 @@
+{
+ "device": "RT9013-33GB",
+ "manufacturer": "RICHTEK(立锜)",
+ "mpn": "RT9013-33GB",
+ "lcsc": "C47773",
+ "footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL",
+ "symbol": "RT9013-33GB",
+ "datasheet": "https://item.szlcsc.com/datasheet/RT9013-33GB/48778.html",
+ "deviceUuid": "df14319b7e4040b5ad0e393e0127c490",
+ "symbolUuid": "d3686078569b45c8a10858c0039ed07d",
+ "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+ "editorVersion": "4.1.123",
+ "pins": [
+  {
+   "pin": "1",
+   "name": "VIN"
+  },
+  {
+   "pin": "2",
+   "name": "GND"
+  },
+  {
+   "pin": "3",
+   "name": "EN"
+  },
+  {
+   "pin": "4",
+   "name": "NC"
+  },
+  {
+   "pin": "5",
+   "name": "VOUT"
+  }
+ ],
+ "fetched": "2026-12-04T18:42:11"
+}

@@ -1,0 +1,10 @@
+{
+  "_说明": "替代料逐脚比对的测试案例：把稳压芯片 U1（AP2112K-3.3TRG1）换成同为 5 脚小封装的另一颗料。候选料的引脚表（lib-*.json）是 2026-12-04 从编辑器元件库读出来存下的。tools/selftest.py 会不开编辑器把每个案例重算一遍；要对着元件库现读重算，用 python3 tools/olb.py compare <板子目录> U1 --lcsc <立创编号>。",
+  "cases": [
+    { "ref": "U1", "candidate_file": "lib-C47773.json", "candidate": "RT9013-33GB（立锜，C47773）", "expect": "same", "different_pins": [] },
+    { "ref": "U1", "candidate_file": "lib-C15651.json", "candidate": "RT9193-33GB（立锜，C15651）", "expect": "different", "different_pins": ["4"],
+      "note": "第 4 脚原料是 NC、候选料是 BP；这只脚在工程里没接" },
+    { "ref": "U1", "candidate_file": "lib-C82942.json", "candidate": "ME6211C33M5G-N（南京微盟，C82942）", "expect": "different", "different_pins": ["2", "3"],
+      "note": "第 2 脚 GND 对 VSS、第 3 脚 EN 对 CE。只比名字的规则会把这种「可能只是叫法不同」的也判成不同，要人去看手册" }
+  ]
+}
