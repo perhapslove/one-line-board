@@ -1,0 +1,191 @@
+{
+  "_说明": "板级配置：通用入口 tools/olb.py 读这份文件。三张表（parts.json 器件、nets.json 连接、pcb-layout.json 布局）在同一目录。以第 2 级的 board.json 为起点改的：板子加长 350 mil、加了禁止区域、加了 4 项板级检查；模组的两项检查直接用第 2 级的脚本和官方摘录（指过去，不复制）。",
+  "prompt": "在第 2 级那块 ESP32-S3 最小系统板的基础上，加上一颗温湿度传感器和一颗六轴运动传感器，都走 I2C。",
+  "project": {
+    "name": "esp32s3-sensors-board",
+    "friendlyName": "ESP32-S3传感器板",
+    "description": "板子阶梯第 3 级：在第 2 级 ESP32-S3 最小系统板上加 AHT20 温湿度传感器和 LSM6DS3TR-C 六轴运动传感器，都走 I2C"
+  },
+  "schematic": {
+    "stub": 20
+  },
+  "pcb": {
+    "outline_mil": [
+      0,
+      0,
+      1320,
+      2400
+    ],
+    "keepouts": [
+      {
+        "name": "U3-top-no-pour",
+        "layer": "top",
+        "ref": "U3",
+        "margin_mil": 50,
+        "rules": [
+          "no-pour"
+        ],
+        "note": "温湿度传感器周围和正下方不铺铜（奥松手册 4.4、4.5 6)）。顶层要让走线接到它自己的焊盘，所以只禁铺铜"
+      },
+      {
+        "name": "U3-bottom-no-copper",
+        "layer": "bottom",
+        "ref": "U3",
+        "margin_mil": 50,
+        "rules": [
+          "no-pour",
+          "no-wire"
+        ],
+        "note": "底层在传感器正下方既不铺铜也不走线"
+      }
+    ]
+  },
+  "routing": {
+    "gndNet": "GND",
+    "gndByPour": true,
+    "optimization": 1,
+    "maxAttempts": 3,
+    "powerNets": [
+      "3V3",
+      "VBUS"
+    ],
+    "powerWidth_mil": 20,
+    "fallbackWidth_mil": 10
+  },
+  "checks": [
+    {
+      "name": "gate2-u2-symbol-vs-official",
+      "title": "关卡二：模组 U2 的库符号对乐鑫官方引脚表",
+      "stage": "schematic",
+      "type": "python",
+      "script": "../02-esp32s3-minimal/checks/gate2-u2-official-pins.py",
+      "args": [
+        "../02-esp32s3-minimal/evidence/official/espressif-wroom1-datasheet-v1.8-excerpts.txt",
+        "outputs/netlist/netlist-jlceda.json",
+        "U2",
+        "--allow",
+        "41:EPAD=GND"
+      ],
+      "evidence": "evidence/gate2-u2-symbol-vs-official.txt",
+      "note": "模组没换，沿用第 2 级已核的结论：脚本和官方摘录都用第 2 级目录里的那一份，这里只是对这块板的网表再跑一遍。第 41 脚官方叫 EPAD、库里叫 GND，功能一栏写的都是接地；人看过原文后登记为只是叫法不同"
+    },
+    {
+      "name": "gate2-u3-symbol-vs-official",
+      "title": "关卡二：温湿度传感器 U3（AHT20）的库符号对奥松官方引脚表",
+      "stage": "schematic",
+      "type": "python",
+      "script": "checks/gate2-sensor-official-pins.py",
+      "args": [
+        "evidence/official/aosong-aht20-datasheet-v1.0-excerpts.txt",
+        "outputs/netlist/netlist-jlceda.json",
+        "U3",
+        "--format",
+        "aht20"
+      ],
+      "evidence": "evidence/gate2-u3-symbol-vs-official.txt",
+      "note": "官方引脚表在 PDF 里是图片，摘录里那张表是看图抄的"
+    },
+    {
+      "name": "gate2-u4-symbol-vs-official",
+      "title": "关卡二：六轴运动传感器 U4（LSM6DS3TR-C）的库符号对 ST 官方引脚表",
+      "stage": "schematic",
+      "type": "python",
+      "script": "checks/gate2-sensor-official-pins.py",
+      "args": [
+        "evidence/official/st-lsm6ds3tr-c-datasheet-rev3-excerpts.txt",
+        "outputs/netlist/netlist-jlceda.json",
+        "U4",
+        "--format",
+        "lsm6ds3tr-c"
+      ],
+      "evidence": "evidence/gate2-u4-symbol-vs-official.txt"
+    },
+    {
+      "name": "i2c-bus",
+      "title": "I2C 总线：上拉电阻、三颗器件都在总线上、地址不冲突、六轴传感器按 I2C 接法接",
+      "stage": "schematic",
+      "type": "python",
+      "script": "checks/i2c-bus-check.py",
+      "args": [
+        "outputs/netlist/netlist-jlceda.json"
+      ],
+      "evidence": "evidence/check-i2c-bus.txt"
+    },
+    {
+      "name": "antenna-keepout",
+      "title": "天线禁布：天线区里不能有铜",
+      "stage": "pcb",
+      "type": "eda",
+      "script": "../02-esp32s3-minimal/checks/antenna-keepout-check.js",
+      "args": {
+        "module": "U2",
+        "antenna": {
+          "halfW": 354.33,
+          "y0": 407.69,
+          "y1": 645.47
+        }
+      },
+      "numbers": [
+        "copperInAntennaZone",
+        "antennaOutsideBoard",
+        "antennaStartsAboveBoardTopBy_mil"
+      ]
+    },
+    {
+      "name": "sensor-placement",
+      "title": "传感器摆放：温湿度传感器离发热件够远、去耦电容够近、传感器正下方没有多余的铜",
+      "stage": "pcb",
+      "type": "eda",
+      "script": "checks/sensor-placement-check.js",
+      "args": {
+        "tempSensor": "U3",
+        "heatSources": [
+          "U1"
+        ],
+        "module": "U2",
+        "minDistance_mm": 20,
+        "caps": [
+          {
+            "cap": "C6",
+            "ref": "U3",
+            "pad": "2",
+            "max_mm": 5
+          },
+          {
+            "cap": "C7",
+            "ref": "U4",
+            "pad": "8",
+            "max_mm": 5
+          },
+          {
+            "cap": "C8",
+            "ref": "U4",
+            "pad": "5",
+            "max_mm": 5
+          }
+        ]
+      },
+      "numbers": [
+        "minDistanceToHeat_mm",
+        "maxCapDistance_mm",
+        "copperUnderSensor",
+        "problemCount"
+      ],
+      "note": "毫米数是设计时定的判据：官方资料只说去耦电容「尽量近」、传感器要「隔离热源」，没有给数字"
+    }
+  ],
+  "unverified": [
+    "电路没仿真、没打样、没人复核，线是自动布的",
+    "（沿自第 2 级）Type-C 座（C2765186）的厂家图纸没核到，接口伸出板边 0.5 mm 是按封装外形定的",
+    "（沿自第 2 级）轻触按键（C318884）内部哪两只脚相连没核到，所以只接了对角两只脚",
+    "（沿自第 2 级）LED 的压降和亮度没核，限流电阻 1 kΩ 是保守取值",
+    "I2C 规范原文（NXP UM10204）没取到（官网地址 404）；上升时间、低电平电压这几个数用的是 TI 应用报告 SLVA689A 里转述的",
+    "总线电容没有实测也没有估算依据；上拉取 4.7 kΩ 时 400 kHz 允许的总线电容约 75 pF，这块板线短、只挂两颗器件，我推断够用，没验证",
+    "AHT20 官方引脚表在 PDF 里是图片，「官方」一侧是看图抄的，不是程序解析的",
+    "AHT20 手册推荐焊盘图上两列焊盘之间的 2.0 mm 量的是哪里到哪里，图上看不清；库封装的焊盘没有和厂家推荐尺寸逐项对上",
+    "ST 的 LGA 焊盘设计建议（手册说在 st.com/mems 上）没有去取；LSM6DS3TR-C 的焊盘用的是元件库封装",
+    "两颗传感器都是底部焊盘（看不见焊点）的封装，手工烙铁焊不了，要贴片或热风；LGA-14 的焊接良率没有依据",
+    "六轴传感器离按键、板边多远才不受应力影响，没有核官方的摆放建议",
+    "温湿度传感器离发热件 20 mm、去耦电容 5 mm 以内这两个判据是我定的，不是官方数字；实际温升没测"
+  ]
+}

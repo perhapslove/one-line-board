@@ -1,0 +1,266 @@
+来源: https://www.st.com/resource/en/datasheet/lsm6ds3tr-c.pdf （意法半导体 ST 官网，LSM6DS3TR-C 数据手册，页脚「DocID030071 Rev 3」，首页日期 May 2017，115 页；2026-12-04 取回，pdftotext -layout 转出）
+PDF 的 SHA-256: 251737db70e3b6cdc217a5681dd4634a05faffd5288aff6a576078a6464a1b2b
+取回方式说明：用 curl 直接下载这个地址返回 567（一个验证页面，不是 PDF），换 st.com.cn 和另一个 st.com 路径也一样；
+最后是用 Claude Code 的网页抓取工具（WebFetch）对同一个 st.com 地址取到了 PDF 原件（1.8 MB），再用 pdftotext 转成文本。
+说明：这份手册的 Figure 15（应用电路）和 Figure 17（封装尺寸）里的字用了特殊字体，pdftotext 转出来是乱码。
+下面标了【看图抄录】的两段是把那一页转成图片后照着图抄的；其余是 pdftotext 的原样输出（只截了右边的空白）。
+
+===== 3 Pin description：Figure 1. Pin connections（第 18 页）=====
+3          Pin description
+
+                              Figure 1. Pin connections
+
+                        Z
+                                  Y
+
+
+
+                                                                SCL
+                                   X                      CS    SDA
+
+
+                                                   NC                          SDO/SA0
+                        ΩY                         NC                          SDx
+                                                 INT2                          SCx
+                                  ΩR             VDD                           INT1
+
+
+
+                                                                      VDDIO
+                                                          GND   GND
+
+
+===== 3.1 Pin connections（第 19 页）=====
+3.1     Pin connections
+        The LSM6DS3TR-C offers flexibility to connect the pins in order to have two different mode
+        connections and functionalities. In detail:
+           Mode 1: I2C slave interface or SPI (3- and 4-wire) serial interface is available;
+           Mode 2: I2C slave interface or SPI (3- and 4-wire) serial interface and I2C interface
+            master for external sensor connections are available;
+
+===== Table 2. Pin description（第 20 页）=====
+                                                  Table 2. Pin description
+             Pin#        Name                   Mode 1 function                         Mode 2 function
+
+                                      SPI 4-wire interface serial data       SPI 4-wire interface serial data output
+                                      output (SDO)                           (SDO)
+               1       SDO/SA0
+                                      I2C least significant bit of the       I2C least significant bit of the device
+                                      device address (SA0)                   address (SA0)
+               2          SDx         Connect to VDDIO or GND                I2C serial data master (MSDA)
+               3          SCx         Connect to VDDIO or GND                I2C serial clock master (MSCL)
+               4          INT1                                   Programmable interrupt 1
+               5        VDDIO(1)                                 Power supply for I/O pins
+               6          GND                                             0 V supply
+               7          GND                                             0 V supply
+                                (1)
+               8         VDD                                             Power supply
+                                                                             Programmable interrupt 2 (INT2)/
+                                      Programmable interrupt 2               Data enable (DEN)/
+               9          INT2
+                                      (INT2) / Data enable (DEN)             I2C master external synchronization
+                                                                             signal (MDRDY)
+              10          NC(2)                                     Leave unconnected
+                               (2)
+              11          NC                                        Leave unconnected
+                                      I2C/SPI mode selection                 I2C/SPI mode selection
+                                      (1: SPI idle mode / I2C                (1: SPI idle mode / I2C communication
+              12           CS         communication enabled; 0: SPI          enabled;
+                                      communication mode / I2C               0: SPI communication mode / I2C
+                                      disabled)                              disabled)
+                                      I2C serial clock (SCL)                 I2C serial clock (SCL)
+              13          SCL
+                                      SPI serial port clock (SPC)            SPI serial port clock (SPC)
+                                      I2C serial data (SDA)                  I2C serial data (SDA)
+                                      SPI serial data input (SDI)            SPI serial data input (SDI)
+              14          SDA
+                                      3-wire interface serial data output    3-wire interface serial data output
+                                      (SDO)                                  (SDO)
+            1. Recommended 100 nF filter capacitor.
+            2. Leave pin electrically unconnected and soldered to PCB.
+===== Table 2 END =====
+
+===== 4.2 Electrical characteristics：Table 4（第 24 页，只摘供电两行）=====
+4.2            Electrical characteristics
+               @ Vdd = 1.8 V, T = 25 °C unless otherwise noted.
+
+                                          Table 4. Electrical characteristics
+                                                           Test
+  Symbol                   Parameter                                          Min.          Typ.(1)        Max.         Unit
+                                                        conditions
+
+    Vdd        Supply voltage                                                 1.71            1.8           3.6           V
+  Vdd_IO       Power supply for I/O                                           1.62                       Vdd + 0.1        V
+
+===== Table 9. Absolute maximum ratings（第 29 页）=====
+                                      Table 9. Absolute maximum ratings
+         Symbol                            Ratings                        Maximum value        Unit
+
+              Vdd   Supply voltage                                           -0.3 to 4.8           V
+          TSTG      Storage temperature range                               -40 to +125            °C
+              Sg    Acceleration g for 0.2 ms                                 10,000               g
+          ESD       Electrostatic discharge protection (HBM)                     2                 kV
+                    Input voltage on any control pin
+              Vin                                                        0.3 to Vdd_IO +0.3        V
+                    (including CS, SCL/SPC, SDA/SDI/SDO, SDO/SA0)
+
+Note:   Supply voltage on any pin should never exceed 4.8 V.
+
+===== 6.1 I2C/SPI interface 和 Table 10（第 38 页）=====
+6           Digital interfaces
+
+6.1         I2C/SPI interface
+            The registers embedded inside the LSM6DS3TR-C may be accessed through both the I2C
+            and SPI serial interfaces. The latter may be SW configured to operate either in 3-wire or 4-
+            wire interface mode.
+            The serial interfaces are mapped onto the same pins. To select/exploit the I2C interface, the
+            CS line must be tied high (i.e connected to Vdd_IO).
+
+                                    Table 10. Serial interface pin description
+                 Pin name                                       Pin description
+
+                                SPI enable
+                     CS         I2C/SPI mode selection (1: SPI idle mode / I2C communication enabled;
+                                0: SPI communication mode / I2C disabled)
+                                I2C Serial Clock (SCL)
+                 SCL/SPC
+                                SPI Serial Port Clock (SPC)
+                                I2C Serial Data (SDA)
+               SDA/SDI/SDO      SPI Serial Data Input (SDI)
+                                3-wire Interface Serial Data Output (SDO)
+                                SPI Serial Data Output (SDO)
+                 SDO/SA0
+                                I2C less significant bit of the device address
+
+===== 6.3 I2C serial interface（第 39 页）=====
+
+6.3     I2C serial interface
+        The LSM6DS3TR-C I2C is a bus slave. The I2C is employed to write the data to the
+        registers, whose content can also be read back.
+        The relevant I2C terminology is provided in the table below.
+
+                                          Table 12. I2C terminology
+                Term                                          Description
+
+              Transmitter    The device which sends data to the bus
+               Receiver      The device which receives data from the bus
+                             The device which initiates a transfer, generates clock signals and terminates a
+                Master
+                             transfer
+                Slave        The device addressed by the master
+
+
+        There are two signals associated with the I2C bus: the serial clock line (SCL) and the Serial
+        DAta line (SDA). The latter is a bidirectional line used for sending and receiving the data
+        to/from the interface. Both the lines must be connected to Vdd_IO through external pull-up
+        resistors. When the bus is free, both the lines are high.
+        The I2C interface is implemeted with fast mode (400 kHz) I2C standards as well as with the
+        standard mode.
+        In order to disable the I2C block, (I2C_disable) = 1 must be written in CTRL4_C (13h).
+
+===== 6.3.1 I2C operation：器件地址（第 39 页）=====
+        The Slave ADdress (SAD) associated to the LSM6DS3TR-C is 110101xb. The SDO/SA0
+        pin can be used to modify the less significant bit of the device address. If the SDO/SA0 pin
+        is connected to the supply voltage, LSb is ‘1’ (address 1101011b); else if the SDO/SA0 pin is
+        connected to ground, the LSb value is ‘0’ (address 1101010b). This solution permits to
+        connect and address two different inertial modules to the same I2C bus.
+
+===== 7.1 LSM6DS3TR-C electrical connections in Mode 1（第 45 页）：图下的文字 =====
+1. Leave pin electrically unconnected and soldered to PCB.
+               The device core is supplied through the Vdd line. Power supply decoupling capacitors (C1,
+               C2 = 100 nF ceramic) should be placed as near as possible to the supply pin of the device
+               (common design practice).
+               The functionality of the device and the measured acceleration/angular rate data is
+               selectable and accessible through the SPI/I2C interface.
+               The functions, the threshold and the timing of the two interrupt pins for each sensor can be
+               completely programmed by the user through the SPI/I2C interface.
+
+
+
+===== 【看图抄录】第 45 页 Figure 15. LSM6DS3TR-C electrical connections in Mode 1 图上的内容 =====
+顶视图（TOP VIEW）一圈引脚：左边从上到下 1 SDO/SA0、2 SDx、3 SCx、4 INT1；底边从左到右 5 VDDIO、6 GND、7 GND；
+右边从下到上 8 VDD、9 INT2、10 NC(1)、11 NC(1)；顶边从右到左 12 CS、13 SCL、14 SDA。
+SDx、SCx 两只脚画着接到「GND or VDDIO」。VDD 脚接 Vdd，旁边 C1 = 100 nF 对 GND；VDDIO 脚接 Vdd_IO，旁边 C2 = 100 nF 对 GND。
+右下角「I2C configuration」小图：SCL、SDA 各经一颗 Rpu 接到 Vdd_IO，图下写着「Pull-up to be added  Rpu=10kOhm」。
+图注 1：Leave pin electrically unconnected and soldered to PCB.
+
+===== Table 18. Internal pin status（第 46、47 页）=====
+                                                                                   Table 18. Internal pin status
+
+
+
+                                                                                                                                                                                        LSM6DS3TR-C
+                    pin#   Name            Mode 1 function                     Mode 2 function                      Pin status Mode 1                     Pin status Mode 2
+
+                                    SPI 4-wire interface serial data    SPI 4-wire interface serial data
+                            SDO                                                                               Default: Input without pull-up.       Default: Input without pull-up.
+                                            output (SDO)                        output (SDO)
+                     1                                                                                       Pull-up is enabled if bit SIM = 1     Pull-up is enabled if bit SIM = 1
+                                     I2C least significant bit of the    I2C least significant bit of the        (SPI 3-wire) in reg 12h.              (SPI 3-wire) in reg 12h.
+                            SA0
+                                        device address (SA0)                device address (SA0)
+                                                                                                              Default: input without pull-up.       Default: input without pull-up.
+                     2      SDx       Connect to VDDIO or GND            I2C serial data master (MSDA)          Pull-up is enabled if bit              Pull-up is enabled if bit
+                                                                                                              PULL_UP_EN = 1 in reg 1Ah.            PULL_UP_EN = 1 in reg 1Ah.
+                                                                                                              Default: input without pull-up.       Default: input without pull-up.
+                     3      SCx       Connect to VDDIO or GND           I2C serial clock master (MSCL)          Pull-up is enabled if bit              Pull-up is enabled if bit
+                                                                                                              PULL_UP_EN = 1 in reg 1Ah.            PULL_UP_EN = 1 in reg 1Ah.
+                     4      INT1       Programmable interrupt 1            Programmable interrupt 1          Default: Output forced to ground      Default: Output forced to ground
+                     5     Vdd_IO      Power supply for I/O pins           Power supply for I/O pins
+
+                     6      GND                0 V supply                          0 V supply
+                     7      GND                0 V supply                          0 V supply
+                     8      Vdd              Power supply                        Power supply
+                                                                        Programmable interrupt 2 (INT2)
+                                    Programmable interrupt 2 (INT2)         / Data enabled (DEN) /
+                     9      INT2                                                                             Default: Output forced to ground      Default: Output forced to ground
+                                         / Data enabled (DEN)                 I2C master external
+                                                                        synchronization signal (MDRDY)
+                                                                                                                Default: Input with pull-up.          Default: Input with pull-up.
+                    10      NC           Leave unconnected(1)                Leave unconnected(1)
+                                                                                                            (See note below to disable pull-up)   (See note below to disable pull-up)
+                                                                                                                Default: Input with pull-up.          Default: Input with pull-up.
+                    11      NC           Leave unconnected(1)                Leave unconnected(1)
+                                                                                                            (See note below to disable pull-up)   (See note below to disable pull-up)
+                                        I2C/SPI mode selection              I2C/SPI mode selection
+                                           (1:SPI idle mode /                  (1:SPI idle mode /                Default: Input with pull-up.          Default: Input with pull-up.
+
+
+
+
+                                                                                                                                                                                        Application hints
+                    12      CS       I2C communication enabled;          I2C communication enabled;                   Pull-up is disabled                   Pull-up is disabled
+                                     0: SPI communication mode /         0: SPI communication mode /         if bit I2C_disable = 1 in reg 13h.    if bit I2C_disable = 1 in reg 13h.
+                                              I2C disabled)                       I2C disabled)
+
+
+
+
+                                                                                                                                                                   LSM6DS3TR-C
+                    pin#    Name              Mode 1 function                      Mode 2 function                Pin status Mode 1        Pin status Mode 2
+
+                                     I2C serial clock (SCL) / SPI serial I2C serial clock (SCL) / SPI serial
+                      13     SCL                                                                                 Input without pull-up     Input without pull-up
+                                              port clock (SPC)                    port clock (SPC)
+                                     I2C serial data (SDA) / SPI serial I2C serial data (SDA) / SPI serial
+                      14     SDA     data input (SDI) / 3-wire interface data input (SDI) / 3-wire interface     Input without pull-up     Input without pull-up
+                                         serial data output (SDO)            serial data output (SDO)
+                    1. Leave pin electrically unconnected and soldered to PCB.
+
+
+                                   Internal pull-up value is from 30 kΩ to 50 kΩ, depending on VDDIO.
+                    Note:          The procedure to disable the pull-up on pins 10-11 is as follows:
+                                   1.      AP side: write 80h in register at address 00h
+                                   2.      AP side: write 01h in register at address 05h (disable the pull-up on pins 10 and 11 of LSM6DS3TR-C)
+
+===== 13 Soldering information（第 110 页）=====
+13         Soldering information
+
+           The LGA package is compliant with the ECOPACK®, RoHS and "Green" standard.
+           It is qualified for soldering heat resistance according to JEDEC J-STD-020.
+           Land pattern and soldering recommendations are available at www.st.com/mems.
+
+===== 【看图抄录】第 111 页 Figure 17. LGA-14 2.5x3x0.86 mm package outline and mechanical data =====
+OUTER DIMENSIONS：Length [L] 2.50 ±0.1；Width [W] 3.00 ±0.1；Height [H] 0.86 MAX（单位 mm）。
+BOTTOM VIEW 上的标注：焊盘间距 0.5；14x 0.25±0.05（焊盘宽）；14x 0.475±0.05（焊盘长）；另有 1、1.5、0.5、4x (0.1) 几个定位尺寸。
+顶视图里 L 是上下方向（2.5），W 是左右方向（3.0）。

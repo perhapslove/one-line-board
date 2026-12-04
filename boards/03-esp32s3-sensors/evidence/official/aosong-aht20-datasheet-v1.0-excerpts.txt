@@ -1,0 +1,220 @@
+来源: https://www.aosong.com/userfiles/files/media/Data%20Sheet%20AHT20.pdf （广州奥松电子 ASAIR 官网，AHT20 Data Sheet，页脚版本「Version:V1.0 —— May 2021」，16 页；2026-12-04 用 curl 下载，pdftotext -layout 转出）
+PDF 的 SHA-256: 1e460b777986e711f301eb468265603ea6242ab44735b2686801d78d9779079e
+说明：这份手册里有几张表和图在 PDF 里是图片，pdftotext 转不出文字。下面标了【看图抄录】的几段，是把那一页转成图片后照着图抄下来的，不是程序转出来的；其余是 pdftotext 的原样输出（只截了右边的空白）。
+
+===== 【看图抄录】第 3 页 Table 3. Electrical characteristics =====
+Parameter            Condition   Min    Typical   Max    Unit
+Voltage              Typical     2.2    3.3       5.5    V
+Current, IDD (5)     Dormant     -                250    nA
+                     Measure            980              µA
+Power consumption(5) Dormant     -                0.8    µW
+                     Measure            3.2              mW
+Communication        Two-line digital interface, standard I2C protocol
+
+===== 【看图抄录】第 9 页 Table 5. Sensor pin distribution (top view) =====
+Pin   Name   Definition
+1     NC     Remain suspended
+2     VDD    Power supply voltage
+3     SCL    Serial clock
+4     SDA    Serial data, bidirectional
+5     GND    Power ground
+6     NC     Remain suspended
+===== Table 5 END =====
+（表右边的顶视图：左列从上到下是 1 NC、2 VDD、3 SCL；右列从上到下是 6 NC、5 GND、4 SDA；第 1 脚旁有三角标记）
+
+===== 【看图抄录】第 9 页 Figure 16. Typical application circuit 图上的数值 =====
+VDD 2.2~5.5V；SCL、SDA 各一颗上拉电阻 RP = 4.7K，接到 VDD（接在 R1 之前的电源一侧）；
+VDD 经 R1 = 330~390Ω 到传感器的 VDD 脚；C1 = 106（即 10 µF）一头接地，另一头接在 R1 上（图上画在 R1 靠电源的一侧）；传感器 GND 接地；两只 NC 脚悬空。
+（第 8 页 Figure 15 是同一个电路，区别只是电源来自 MCU 的一个 I/O 口）
+
+===== 【看图抄录】第 5 页 Figure 8. Recommended sensor PCB design size (unit: mm) 图上的尺寸 =====
+6 个焊盘，左右两列各 3 个；同一列相邻焊盘中心距 1.0；焊盘 0.8（左右方向）× 0.5（上下方向）；
+图顶上标的 2.0 是左右两列之间的尺寸（尺寸线的两端看上去落在两列焊盘的内侧边，这一点是我看图的判断，没法从文字确认）；外面的虚线是器件外形。
+
+===== pdftotext 原样输出：4.1 Welding Instructions（第 5 页）=====
+       4 Applications
+          4.1 Welding Instructions
+          SMD I/O pads are made of copper lead frame plane substrates, except these pads are exposed and are used for
+          mechanical and circuit connections. For use, both I/O pads and bare pads need to be soldered to the PCB. To
+          prevent oxidation and optimize welding, the solder joints at the bottom of the sensor are coated with Ni/Au. On the
+          PCB, the length of the I/O contact surface should be 0.2-0.3mm larger than the sensor's I/O sealing pad, and the
+          width should be 0.1-0.2mm larger than the sealing pad. The part near the inner side should match the shape of the
+          I/O pad, and the ratio of the pin width to the SMD sealing pad width should be 1:1, as shown in Figure 8.
+          For mesh and solder layer designs, it is recommended to use copper foil defined pads (SMD) with openings in the
+          solder layer larger than the metal pads. For SMD pads, if the gap between the copper foil pads and the solder
+          resistance layer is 60μm-75μm, the size of the solder resistance layer opening should be greater than the size of
+          the pad 120μm-150μm.The square portion of the sealing pad shall match the corresponding square solder mask
+          opening to ensure that there is sufficient solder mask area (especially at the corners) to prevent solder intersecting.
+          Each pad shall have its own solder layer opening to form a network of solder layers around adjacent pads.
+
+
+
+
+                                            Figure 8. Recommended sensor PCB design size (unit:
+                                            mm), the outer dotted line is the external size of the SMD
+                                                                    package.
+          For solder printing, laser cutting stainless steel mesh with electronic polishing trapezoidal wall is recommended,
+          with recommended thickness of 0.125 mm. The steel mesh size of the pad should be 0.1 mm longer than PCB pad
+          and placed 0.1 mm away from the packaging center. Steel mesh with bare pads must cover 70% - 90% of the pad
+          area - that is, the central position of the heat dissipation area reaches 1.4 mm x 2.3 mm.
+          Due to the low SMD mounting, it is recommended to use no-cleaning type3 solders tin and to purify it with nitrogen
+          during reflux.
+
+
+
+===== pdftotext 原样输出：4.4 Temperature Effect（第 6、7 页）=====
+          4.4 Temperature Effect
+          The relative humidity of gases depends largely on temperature. Therefore, when measuring humidity, all sensors
+          measuring the same humidity should work at the same temperature as possible. When testing, it is necessary to
+          ensure that the same temperature, and then compare the humidity readings.
+          If the sensor and the heating-prone electronic components are placed on the same printing circuit board, measures
+
+
+
+
+www.aosong.com                                       Version:V1.0 —— May 2021                                              6 / 16
+       AHT20 Data Sheet
+
+          should be taken to minimize the effect of heat transfer as far as possible in the design of the circuit.
+          For example, to maintain good ventilation of the shell, the copper coating of AHT20 and other parts of the printed
+          circuit board should be as smallest as possible, or leave a gap between them. (See Fig. 10)
+
+
+
+
+            Figure 10 The top view of AHT20 printed circuit board, the design of the milling slit is added in the figure, The heat transfer
+                                                        can be reduced to a minimum.
+          In addition, when the measurement frequency is too high, the temperature of the sensor itself will rise and affect
+          the measurement accuracy. In order to ensure that its own temperature rise is low by 0.1℃, it is recommended
+          that the IIC frequency should be between 10K and 400KHz during measurement, and should not be too high, and
+          the data collection cycle should be greater than 1 second/time.
+
+===== pdftotext 原样输出：4.5 的 5)、6)（第 8 页）=====
+          5) The sensor power supply can be controlled
+          In order to improve the stability of the system, the following power supply controllable scheme is provided:
+
+
+
+
+                                                      Figure 15. Typical application circuit.
+             Note: 1. The power supply voltage range of the host MCU to the sensor is 2.2~5.5V.
+                   2. When the sensor is just powered on, MCU gives priority to VDD power supply, and SCL and SDA high
+                   levels can be set after 5ms.
+                   3. The VDD of the sensor shall be supplemented with RC filtering circuit, as shown in the figure R1 and C1.
+             6) The wiring rules of the sensor on the PCB
+             In order to improve the reliability of the sensor, the layout of the circuit board should be avoided in the bottom of
+             the sensor wiring or copper design.
+
+
+
+===== pdftotext 原样输出：4.7 Wiring Rules and Signal Integrity（第 8 页）=====
+          4.7 Wiring Rules and Signal Integrity
+          If the SCL and SDA signal lines are parallel and very close to each other, it may cause signal crosstalk and
+          communication failure. The solution is to place VDD and/or GND between the two signal lines, separate the signal
+          lines, and use shielded cables. In addition, reduce
+          SCL frequency may also improve the integrity of signal transmission. A 10uF decoupling capacitor must be added
+          between the power supply pins (VDD, GND) for filtering. This capacitor should be as close as possible to the sensor.
+          See the next chapter.
+
+
+
+===== pdftotext 原样输出：5 Interface Definition（第 9 页；Table 5 和 Figure 16 是图片，见上面的抄录）=====
+       5 Interface Definition
+
+
+
+
+                                    Table 5. Sensor pin distribution (top view)
+
+          5.1 Power Pin (VDD, GND)
+          The power supply range of the sensor is 2.2-5.5V. A decoupling capacitor of 10uF must be added between VDD
+          and GND to play a filtering role. VDD is better than SDA and SCL power on or synchronous power on, to avoid the
+          signal line (SCL/SDA) leakage current into the chip, resulting in power on the chip in the non-working state.
+          5.2 Serial Clock SCL
+          The serial clock is used to synchronize the communication between the microprocessor and sensor. Since the
+          interface contains completely static logic, there is no minimum SCL frequency.
+          5.3 Serial Data SDA
+          SDA pins are used for data input and output of the sensor. The SDA is effective on the rising edge of the serial
+          clock SCL when sending commands to the sensor, and the SDA must remain stable when the SCL is at high levels.
+          After the SCL falling edge, the SDA value can be changed. To ensure communication security, the effective time of
+          SDA should be extended to TSU and THO before the rising edge of SCL, and after the falling edge of SCL - refer
+          to Figure 17.When reading data from the sensor, the SDA is effective after the SCL is low (TV) and remains until
+          the falling edge of the next SCL.
+
+
+
+
+                                                   Figure 16. Typical application circuit
+
+
+
+          Note:
+          1. The pull-up voltage of SCL and SDA must be powered by VDD, and the power supply voltage range is 2.2~ 5.5V;
+          2. Add 10μF decoupling capacitor between VDD and GND
+          3. In order to ensure that the sensor is not disturbed by the circuit, please add filter circuit to the VDD, such as R1 and C1 on
+          the typical circuit.
+
+          To avoid conflict of signal, the microprocessor (MCU) must be driven SDA and SCL only at low level, need an
+          external pull-up resistors (for example: 2.0 ~ 4.7 K Ω) will lift the signals to high level, pull-up resistance may have
+          often included in a microprocessor I/O circuits. Refer to Tables 7 and 8 for detailed information on sensor
+          input/output characteristics.
+
+
+
+===== pdftotext 原样输出：6.1 Absolute Maximum Ratings 和 6.2（第 10 页）=====
+       6 Electrical Characteristics
+          6.1 Absolute Maximum Ratings
+          The electric specifications of sensor are defined in Table 2.The absolute maximum ratings given in Table 6 are
+          only stress ratings and to provide more information. Under such conditions, it is not advisable for the device to
+          perform functional operation. Exposure to absolute maximum rating or a long time may affect the reliability of the
+          sensor.
+
+                             parameters                                  Min                          Max                    Unit
+                            VDD to GND                                   -0.3                         5.5                      V
+                           Digital I/O Pins
+                                                                         -0.3                      VCC+0.3                     V
+                         (SDA,SCL) to GND
+
+                         Input current per pin                           -10                              10                  mA
+
+        Table 6. Absolute maximum electrical ratings
+          ESD electrostatic discharge conforms to JEDECJESD22-A114 standard (human body model ±4kV),
+          JEDECJESD22-A115 (machine model ±200V). If the test condition exceeds the nominal limit index, the sensor
+          needs to add an additional protection circuit.
+          6.2 Input /Output Characteristics
+          Electrical characteristics, such as power consumption, input and output high and low voltages, etc., depend on the
+          power supply voltage. In order to make the sensor communication smooth, it is very important to ensure that the
+          signal design is strictly limited to the range given in Table 7, 8 and Figure 9.
+
+         parameters                                conditions                    Min               typical        Max              unit
+                                                   VDD=3.3V,
+         Low output Voltage VOL                                                   0                   -            0.4              V
+                                                 -4mA<IOL<0mA
+         High output       Voltage
+                                                                               70% VDD                -           VDD               V
+         VOH
+         Output sink
+                                                                                  -                   -             -4             mA
+         current IOL
+         Low output Voltage VIL                                                   0                   -         30%VDD              V
+
+         High output Voltage VIH                                               70% VDD                -           VDD               V
+
+         Input Current                  VDD=5.5V,VIN=0V to 5.5V                   -                   -            ±1               uA
+
+
+          Table 7. DC characteristics of digital input and output pads, if there is no special statement VDD=2.2V to 5.5VT=-40°C to 85°C
+
+
+
+===== pdftotext 原样输出：7.1 Start the Sensor、7.3 Send Command（第 11、12 页）=====
+          7.1 Start the Sensor
+          The first step is to power up the sensor with the selected VDD supply voltage (range between 2.2V and 5.5V).
+          After power-on, the sensor needs ≥100ms time (SCL is high at this time) to reach the idle state and it is ready to
+          receive commands sent by the host (MCU).
+...
+          7.3 Send Command
+          After the transmission is started, the first byte of I²C that is subsequently transmitted includes the 7-bit I²C device
+          address 0x38 and a SDA direction bit x (read R: ‘1’, write W: ‘0’). After the 8th falling edge of the SCL clock, pull
+          down the SDA pin (ACK bit) to indicate that the sensor data is received normally. After sending the measurement
+          command 0xAC, the MCU must wait until the measurement is completed.

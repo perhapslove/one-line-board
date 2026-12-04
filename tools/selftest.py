@@ -72,6 +72,25 @@ def check_board(bdir):
     if not (isinstance(ol, list) and len(ol) == 4 and all(isinstance(v, (int, float)) for v in ol) and ol[2] > ol[0] and ol[3] > ol[1]):
         E("board.json：pcb.outline_mil 要写成 [x0, y0, x1, y1]，且 x1 > x0、y1 > y0（单位 mil）")
         ol = None
+    keepouts = (cfg.get("pcb") or {}).get("keepouts") or []
+    if not isinstance(keepouts, list):
+        E("board.json：pcb.keepouts 要写成列表")
+        keepouts = []
+    for k in keepouts:
+        name = k.get("name", "?") if isinstance(k, dict) else "?"
+        if not isinstance(k, dict) or not k.get("name"):
+            E("board.json：pcb.keepouts 的每一项要是对象，并且有 name")
+            continue
+        if k.get("layer") not in ("top", "bottom"):
+            E(f"board.json：禁止区域 {name} 的 layer 只能是 top 或 bottom")
+        rules = k.get("rules")
+        if not (isinstance(rules, list) and rules and all(r in ("no-component", "no-wire", "no-fill", "no-pour") for r in rules)):
+            E(f"board.json：禁止区域 {name} 的 rules 要从 no-component / no-wire / no-fill / no-pour 里选，至少一个")
+        rect = k.get("rect_mil")
+        if rect is not None and not (isinstance(rect, list) and len(rect) == 4 and all(isinstance(v, (int, float)) for v in rect) and rect[2] > rect[0] and rect[3] > rect[1]):
+            E(f"board.json：禁止区域 {name} 的 rect_mil 要写成 [x0, y0, x1, y1]")
+        if rect is None and not k.get("ref"):
+            E(f"board.json：禁止区域 {name} 要么写 ref（围着哪颗器件），要么写 rect_mil（直接给矩形）")
     rt = cfg.get("routing") or {}
     for k, t in (("gndNet", str), ("gndByPour", bool), ("powerNets", list)):
         if not isinstance(rt.get(k), t):
@@ -121,6 +140,9 @@ def check_board(bdir):
         if n > 1:
             E(f"parts.json：有 {n} 颗器件放在同一个坐标 {k}")
     refset = set(refs)
+    for k in keepouts:
+        if isinstance(k, dict) and k.get("ref") and k["ref"] not in refset:
+            E(f"board.json：禁止区域 {k.get('name')} 围着的器件 {k['ref']} 不在 parts.json 里")
 
     # ---- nets.json
     if not isinstance(nets, dict) or not nets:

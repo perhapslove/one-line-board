@@ -1,12 +1,15 @@
 // PCB 布局：按布局表把每颗器件挪到位（坐标、角度），画板框；然后读回每颗器件的外形范围和焊盘位置做核对。
-// --args {"place":{"U1":[x,y,角度], …}, "board":[x0,y0,x1,y1], "drawOutline":true, "reset":true}   单位 mil
+// --args {"place":{"U1":[x,y,角度], …}, "board":[x0,y0,x1,y1], "drawOutline":true, "reset":true, "keepouts":[…]}   单位 mil
 // reset=true：先删掉 PCB 上已有的走线、过孔、铺铜和旧板框（改了布局重来时用），不动器件。所以这一步可以重复跑。
+// keepouts（可选）：禁止区域。每项 {"name":"…","layer":"top"|"bottom","rules":["no-pour","no-wire",…],
+//   "ref":"U3","margin_mil":30}（围着某颗器件的外形范围再外扩一圈）或 {"rect_mil":[x0,y0,x1,y1]}（直接给矩形）。
+//   这个工具建的禁止区域名字都以 olb: 开头；每次跑这一步都先删掉 olb: 开头的旧区域再按表重建，别的区域不动。
 const p = await eda.dmt_Project.getCurrentProjectInfo();
 if (!p) throw new Error('没有当前工程');
 const b = p.data.find(d => d.itemType === 'Board');
 const tab = await eda.dmt_EditorControl.openDocument(b.pcb.uuid);
 await eda.dmt_EditorControl.waitForDocumentReady(tab, 60000);
-const { place, board, drawOutline, reset } = __CLI__.args;
+const { place, board, drawOutline, reset, keepouts } = __CLI__.args;
 const r = v => Math.round(v * 10) / 10; const out = { moved: 0, missing: [], notOnPcb: [], list: [] };
 if (reset) {
   const cleared = {};
@@ -39,6 +42,27 @@ for (const c of await eda.pcb_PrimitiveComponent.getAll()) {
   out.list.push({ ref: c.getState_Designator(), x: r(c.getState_X()), y: r(c.getState_Y()), rot: c.getState_Rotation(),
     bbox: bb && [r(bb.minX), r(bb.minY), r(bb.maxX), r(bb.maxY)],
     pads: pads.map(q => [q.getState_PadNumber(), q.getState_Net(), r(q.getState_X()), r(q.getState_Y())]) });
+}
+// 禁止区域：器件挪到位以后再建（要用到挪完之后的外形范围）
+const RULE = { 'no-component': 2, 'no-wire': 5, 'no-fill': 6, 'no-pour': 7 }; const LAYER = { top: 1, bottom: 2 };
+const oldRegions = (await eda.pcb_PrimitiveRegion.getAll()).filter(q => String(q.getState_RegionName() || '').startsWith('olb:')).map(q => q.getState_PrimitiveId());
+if (oldRegions.length) await eda.pcb_PrimitiveRegion.delete(oldRegions);
+out.keepoutsRemoved = oldRegions.length; out.keepouts = []; out.keepoutErrors = [];
+for (const k of keepouts || []) {
+  let rect = k.rect_mil;
+  if (!rect && k.ref) {
+    const c = out.list.find(q => q.ref === k.ref); const m = k.margin_mil || 0;
+    if (c && c.bbox) rect = [c.bbox[0] - m, c.bbox[1] - m, c.bbox[2] + m, c.bbox[3] + m];
+  }
+  const rules = (k.rules || []).map(n => RULE[n]);
+  if (!rect || !LAYER[k.layer] || !rules.length || rules.some(v => !v)) { out.keepoutErrors.push({ name: k.name, e: '矩形、层或规则没写对' }); continue; }
+  const [x0, y0, x1, y1] = rect;
+  const poly = eda.pcb_MathPolygon.createPolygon([x0, y0, 'L', x1, y0, x1, y1, x0, y1, x0, y0]);
+  try {
+    const g = await eda.pcb_PrimitiveRegion.create(LAYER[k.layer], poly, rules, 'olb:' + k.name, 6, false);
+    if (!g) throw new Error('create 返回空');
+    out.keepouts.push({ name: g.getState_RegionName(), layer: g.getState_Layer(), rules: g.getState_RuleType(), rect_mil: rect.map(r), id: g.getState_PrimitiveId() });
+  } catch (e) { out.keepoutErrors.push({ name: k.name, e: String(e && e.message || e) }); }
 }
 out.saved = await eda.pcb_Document.save();
 return out;

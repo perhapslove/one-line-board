@@ -1,0 +1,6 @@
+来源: https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/esp32s3/pins_arduino.h （乐鑫官方 GitHub 仓库 espressif/arduino-esp32，master 分支，2026-12-04 用 curl 取）
+用途：只为确认「Arduino 环境下 ESP32-S3 默认的 I2C 引脚是哪两只」。这是软件里的默认值，不是硬件限制：ESP32-S3 的 I2C 可以配到别的引脚上。
+
+===== 第 25、26 行原文 =====
+static const uint8_t SDA = 8;
+static const uint8_t SCL = 9;

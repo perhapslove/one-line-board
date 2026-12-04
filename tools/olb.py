@@ -6,6 +6,7 @@
   python3 tools/olb.py run <板子目录> --only drc        只跑某一步
   python3 tools/olb.py steps                            列出全部步骤
   python3 tools/olb.py search "AP2112K-3.3TRG1"         到编辑器元件库里搜料
+  python3 tools/olb.py libpins C51118 C967633           读元件库里几颗料的符号引脚表（写连接表之前先看一眼）
   python3 tools/olb.py pins <板子目录> U1               读工程里一颗器件的型号、封装、每只脚接到哪
   python3 tools/olb.py compare <板子目录> U1 --lcsc C47773   给一颗候选替代料，逐脚比对
   python3 tools/olb.py samepinout <questions.jsonl>     用 SamePinout 考题回归逐脚比对的判定
@@ -455,13 +456,20 @@ class Runner:
 
     def step_pcb_place(self):
         place = self.b.load("pcb-layout.json")["place"]
-        v = self.invoke("12-pcb-place.js", {"place": place, "board": self.outline(), "drawOutline": True, "reset": True},
+        keepouts = self.b.cfg["pcb"].get("keepouts") or []
+        v = self.invoke("12-pcb-place.js", {"place": place, "board": self.outline(), "drawOutline": True, "reset": True, "keepouts": keepouts},
                         raw="08-pcb-place", timeout_ms=180000)
         ol = self.outline()
         nums = {"moved": v["moved"], "wanted": len(place), "missingInLayout": len(v["missing"]), "notOnPcb": len(v["notOnPcb"]),
                 "board_mm": f"{(ol[2] - ol[0]) * MIL:.2f} x {(ol[3] - ol[1]) * MIL:.2f}", "cleared": v.get("cleared")}
+        if keepouts:
+            nums.update(keepoutsWanted=len(keepouts), keepoutsMade=len(v.get("keepouts") or []))
         if v["missing"] or v["notOnPcb"] or v["moved"] != len(place):
             raise Fail(f"布局表和 PCB 上的器件对不上：PCB 上有、表里没有 {v['missing']}；表里有、PCB 上没有 {v['notOnPcb']}。改 pcb-layout.json。",
+                       nums, ["_raw/08-pcb-place.json"])
+        if keepouts and (v.get("keepoutErrors") or len(v.get("keepouts") or []) != len(keepouts)):
+            raise Fail(f"board.json 里配了 {len(keepouts)} 块禁止区域，只建出 {len(v.get('keepouts') or [])} 块："
+                       f"{json.dumps(v.get('keepoutErrors'), ensure_ascii=False)[:300]}。检查 pcb.keepouts 每一项的 layer、rules、ref 或 rect_mil。",
                        nums, ["_raw/08-pcb-place.json"])
         return {"numbers": nums, "evidence": ["_raw/08-pcb-place.json"]}
 
@@ -791,6 +799,30 @@ def cmd_search(o):
     return 0
 
 
+def cmd_libpins(o):
+    """读元件库里几颗料的符号引脚表（只读，不往任何工程里放东西）。
+    为什么要有它：写 nets.json 时「期望的引脚名」照官方手册填，但库符号上的写法可能不一样（比如手册写 SDO/SA0、库里写 SDO）。
+    没有这条命令时要等建完工程、放完器件、跑到 wire 才知道；先读一眼能把这类差别提前摆出来，由人对着手册原文判断。"""
+    def fn(eda, sid):
+        out = []
+        for c in o.lcsc:
+            r = eda.invoke(sid, os.path.join(EDA, "20-lib-device-pins.js"), {"lcsc": c}, 120000)
+            if not r.get("ok"):
+                return r
+            out.append(r["value"])
+        return {"ok": True, "value": out}
+    r = with_session(None, fn)
+    if not r.get("ok"):
+        raise Fail(f"元件库里读不出来：{(r.get('error') or {}).get('message')}")
+    if o.json:
+        print(json.dumps(r["value"], ensure_ascii=False, indent=1))
+        return 0
+    for v in r["value"]:
+        print(f"== {v['device']}（{v.get('manufacturer') or '厂家未知'}，立创编号 {v.get('lcsc')}），封装 {v.get('footprint')}，共 {len(v['pins'])} 只脚")
+        print("   " + "  ".join(f"{q['pin']}={q['name']}" for q in sorted(v["pins"], key=lambda q: pincmp.pin_key(q["pin"]))))
+    return 0
+
+
 def read_part(board, ref, offline):
     """读工程里一颗器件：型号、封装、每只脚的名字和网络。默认通过编辑器命令行现读；--offline 读已导出的网表文件。"""
     if offline:
@@ -915,6 +947,10 @@ def main():
     p.add_argument("--limit", type=int, default=5)
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_search)
+    p = sub.add_parser("libpins", help="读元件库里几颗料的符号引脚表（按立创编号）")
+    p.add_argument("lcsc", nargs="+", help="立创编号，C 开头，可以给多个")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_libpins)
     p = sub.add_parser("pins", help="读工程里一颗器件的型号、封装和每只脚的连接")
     p.add_argument("board")
     p.add_argument("ref")
