@@ -1,8 +1,5 @@
 {
- "problems": [
-  "铜皮的形状没读明白（没有铺铜、有不认识的图形，或在板上别处也找不到铜），不能据此说传感器下面没有铜",
-  "U3 正下方有 2 处不该有的铜"
- ],
+ "problems": [],
  "distances_mm": {
   "U3-U1": 26.38,
   "U3-U2外形": 42.02
@@ -21,31 +18,25 @@
   "y1": 232.96
  },
  "poured": {
-  "pieces": 0,
-  "fills": 0,
-  "rings": 0,
+  "pieces": 2,
+  "fills": 121,
+  "rings": 56,
   "unknownTokens": 0,
+  "coordScale": 10,
+  "coordScaleRaw": 10.296,
   "samplePointsPerLayer": 169,
   "pointsInCopper": {
    "top": 0,
    "bottom": 0
   },
   "sanityPointsInCopperElsewhere": {
-   "top": 0,
-   "bottom": 0
-  }
- },
- "copperUnderSensor": 2,
- "hits": [
-  {
-   "type": "顶层走线（不是接到传感器自己焊盘的）",
-   "net": "3V3"
+   "top": 322,
+   "bottom": 518
   },
-  {
-   "type": "顶层走线（不是接到传感器自己焊盘的）",
-   "net": "3V3"
-  }
- ],
+  "sanityPointsPerLayer": 622
+ },
+ "copperUnderSensor": 0,
+ "hits": [],
  "regions": [
   {
    "layer": 1,
@@ -54,16 +45,9 @@
    ]
   },
   {
-   "layer": 2,
-   "rules": [
-    5,
-    7
-   ]
-  },
-  {
    "layer": 1,
    "rules": [
-    7
+    5
    ]
   },
   {
@@ -76,43 +60,28 @@
   {
    "layer": 1,
    "rules": [
-    7
+    5
    ]
   },
   {
    "layer": 2,
    "rules": [
-    5,
-    7
+    5
    ]
   },
   {
    "layer": 1,
    "rules": [
-    7
+    5
    ]
   },
   {
    "layer": 2,
    "rules": [
-    5,
-    7
-   ]
-  },
-  {
-   "layer": 1,
-   "rules": [
-    7
-   ]
-  },
-  {
-   "layer": 2,
-   "rules": [
-    5,
-    7
+    5
    ]
   }
  ],
- "problemCount": 2,
- "pass": false
+ "problemCount": 0,
+ "pass": true
 }

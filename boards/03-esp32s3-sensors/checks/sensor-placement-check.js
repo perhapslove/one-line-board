@@ -93,6 +93,16 @@ for (const q of poured) {
     walk(path, layer);
   }
 }
+// 铜皮图形的坐标单位和别的接口不一样：实测是 10 mil 一格（1320 mil 宽的板，铜皮外轮廓读回来是 1.41 到 130.59）。
+// 不把倍数写死：拿全部铜皮的外接范围和板框比，算出倍数；算出来不是整数倍、或换算后板上别处读不到大片的铜，就判「没读明白」。
+const ol0 = (await eda.pcb_PrimitivePolyline.getAll()).filter(q => q.getState_Layer() === 11).map(q => q.getState_PrimitiveId());
+const ob0 = await eda.pcb_Primitive.getPrimitivesBBox(ol0);
+let rminX = 1e9, rmaxX = -1e9, rminY = 1e9, rmaxY = -1e9;
+for (const q of rings) for (const [x, y] of q.pts) { rminX = Math.min(rminX, x); rmaxX = Math.max(rmaxX, x); rminY = Math.min(rminY, y); rmaxY = Math.max(rmaxY, y); }
+const rawScale = rings.length ? Math.max((ob0.maxX - ob0.minX) / (rmaxX - rminX), (ob0.maxY - ob0.minY) / (rmaxY - rminY)) : 0;
+const scale = Math.round(rawScale);
+const scaleOk = scale >= 1 && Math.abs(rawScale - scale) / scale < 0.05;
+if (scaleOk) for (const q of rings) q.pts = q.pts.map(([x, y]) => [x * scale, y * scale]);
 const inside = (x, y, pts) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
 const N = 13; let copperPoints = 0; const byLayer = {};
 for (const layer of [1, 2]) {
@@ -104,23 +114,25 @@ for (const layer of [1, 2]) {
   }
   byLayer[layer === 1 ? 'top' : 'bottom'] = n; copperPoints += n;
 }
-out.poured = { pieces: poured.length, fills, rings: rings.length, unknownTokens, samplePointsPerLayer: N * N, pointsInCopper: byLayer };
+out.poured = { pieces: poured.length, fills, rings: rings.length, unknownTokens, coordScale: scale, coordScaleRaw: Math.round(rawScale * 1000) / 1000, samplePointsPerLayer: N * N, pointsInCopper: byLayer };
 // 自检：同一套判断拿板子上一个「肯定有铜」的点试一下（两面都应该至少有一处落在铜里），防止解析错了却报「没有铜」
-const ol = (await eda.pcb_PrimitivePolyline.getAll()).filter(q => q.getState_Layer() === 11).map(q => q.getState_PrimitiveId());
-const ob = await eda.pcb_Primitive.getPrimitivesBBox(ol);
-let sanity = { top: 0, bottom: 0 };
+const ob = ob0;
+let sanity = { top: 0, bottom: 0 }; let sanityTotal = 0;
 for (const layer of [1, 2]) {
   const rs = rings.filter(q => q.layer === layer);
   for (let i = 0; i < 25; i++) for (let j = 0; j < 25; j++) {
     const x = ob.minX + (ob.maxX - ob.minX) * (i + 0.5) / 25, y = ob.minY + (ob.maxY - ob.minY) * (j + 0.5) / 25;
     if (inZ(x, y, 0)) continue;
+    if (layer === 1) sanityTotal++;
     let c = false; for (const q of rs) if (inside(x, y, q.pts)) c = !c;
     if (c) sanity[layer === 1 ? 'top' : 'bottom']++;
   }
 }
-out.poured.sanityPointsInCopperElsewhere = sanity;
+out.poured.sanityPointsInCopperElsewhere = sanity; out.poured.sanityPointsPerLayer = sanityTotal;
 if (copperPoints) hits.push({ type: '铺出来的铜皮', pointsInCopper: byLayer });
-if (!poured.length || !rings.length || unknownTokens || !sanity.top || !sanity.bottom) out.problems.push('铜皮的形状没读明白（没有铺铜、有不认识的图形，或在板上别处也找不到铜），不能据此说传感器下面没有铜');
+// 两面都是整板铺地，板上别处应该有大片的铜：每一面至少四分之一的撒点落在铜里才算读对了
+const sanityOk = sanity.top >= sanityTotal / 4 && sanity.bottom >= sanityTotal / 4;
+if (!poured.length || !rings.length || unknownTokens || !scaleOk || !sanityOk) out.problems.push('铜皮的形状没读明白（没有铺铜、有不认识的图形、坐标倍数对不上，或在板上别处读不到大片的铜），不能据此说传感器下面没有铜');
 out.copperUnderSensor = hits.length; out.hits = hits.slice(0, 20);
 if (hits.length) out.problems.push(`${a.tempSensor} 正下方有 ${hits.length} 处不该有的铜`);
 out.regions = (await eda.pcb_PrimitiveRegion.getAll()).map(q => ({ name: q.getState_RegionName(), layer: q.getState_Layer(), rules: q.getState_RuleType() }));

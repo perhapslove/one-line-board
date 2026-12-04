@@ -2,8 +2,8 @@
   "name": "ESP32-S3传感器板",
   "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
   "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
-  "created_at": "2026-12-04 19:04:11",
-  "updated_at": "2026-12-04 19:04:11",
+  "created_at": "2026-12-04 20:50:20",
+  "updated_at": "2026-12-04 20:50:20",
   "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
   "content": "板子阶梯第 3 级：在第 2 级 ESP32-S3 最小系统板上加 AHT20 温湿度传感器和 LSM6DS3TR-C 六轴运动传感器，都走 I2C",
   "archive": false,
@@ -19,42 +19,42 @@
   "format": "folder",
   "profile": {
     "boards": {
-      "7075378acf6c0aba": {
-        "uuid": "7075378acf6c0aba",
+      "df8f8c5247515a9b": {
+        "uuid": "df8f8c5247515a9b",
         "title": "Board1",
         "zIndex": 1
       }
     },
     "schematics": {
-      "bcadab8e506b8813": {
-        "uuid": "bcadab8e506b8813",
+      "42b856b02e9aea3a": {
+        "uuid": "42b856b02e9aea3a",
         "name": "Schematic1",
-        "board": "7075378acf6c0aba",
+        "board": "df8f8c5247515a9b",
         "source": "",
-        "version": "1796382271036",
-        "updateTime": 1796382271036
+        "version": "1796388638161",
+        "updateTime": 1796388638161
       }
     },
     "sheets": {
-      "b51f8026bd5369d0": {
-        "uuid": "b51f8026bd5369d0",
+      "1cec58eeba502f39": {
+        "uuid": "1cec58eeba502f39",
         "title": "P1",
-        "schematic_uuid": "bcadab8e506b8813",
+        "schematic_uuid": "42b856b02e9aea3a",
         "zIndex": 1,
         "source": "",
-        "version": "1796382271036",
-        "updateTime": 1796382271036
+        "version": "1796388638161",
+        "updateTime": 1796388638161
       }
     },
     "pcbs": {
-      "2d733466c5d058d6": {
-        "uuid": "2d733466c5d058d6",
+      "92eec94a08af7d60": {
+        "uuid": "92eec94a08af7d60",
         "title": "PCB1",
-        "board": "7075378acf6c0aba",
+        "board": "df8f8c5247515a9b",
         "parent_uuid": "",
         "source": "",
-        "version": "1796387347609",
-        "updateTime": 1796387347609
+        "version": "1796388659874",
+        "updateTime": 1796388659874
       }
     },
     "panels": {},

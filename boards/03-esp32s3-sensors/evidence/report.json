@@ -7,33 +7,39 @@
   "mode": "HALF_OFFLINE"
  },
  "lastRun": {
-  "started": "2026-12-04T20:33:57",
-  "finished": "2026-12-04T20:33:58",
+  "started": "2026-12-04T20:50:15",
+  "finished": "2026-12-04T20:51:42",
   "steps": [
-   "detect"
+   "detect",
+   "project",
+   "place",
+   "wire",
+   "erc",
+   "gate1",
+   "checks-sch",
+   "pcb-import",
+   "pcb-place",
+   "route",
+   "widen",
+   "pour",
+   "route-gnd",
+   "drc",
+   "checks-pcb",
+   "export",
+   "shots"
   ],
-  "fresh": false,
+  "fresh": true,
   "stoppedAt": null,
   "why": null
  },
- "allGatesPassed": false,
- "missingSteps": [
-  "widen",
-  "pour",
-  "route-gnd",
-  "export",
-  "shots"
- ],
- "failedSteps": [
-  "route",
-  "drc",
-  "checks-pcb"
- ],
+ "allGatesPassed": true,
+ "missingSteps": [],
+ "failedSteps": [],
  "unverified": [
-  "这块板没走通：PCB 自动布线换了三版布局都没布通，没有走线、没有铺铜、没过 DRC、没有生产文件；电路没仿真、没打样、没人复核",
+  "电路没仿真、没打样、没人复核，线是自动布的（极速布线引擎）",
+  "极速布线引擎用的是它自己的布线规则，没有逐项核对它和 DRC 规则集是否一致；这次的依据只是布完后 DRC 0 条",
+  "极速引擎补布地线时不认铺出来的铜皮，接地除了铜皮还多连了一百多段地线，没有清理",
   "AHT20 的 10 µF 滤波电容接在串联电阻靠传感器的一侧，官方参考电路图上画在靠电源的一侧，是我的判断，没人复核",
-  "PCB 阶段的两项板级检查没有在布完的板上跑过；传感器摆放检查里读铜皮形状的那段代码从没在有铜皮的板上跑过",
-  "禁止区域（温湿度传感器周围不铺铜、底下不走线）建出来了，但铺铜和布线器认不认它们没有验证",
   "（沿自第 2 级）Type-C 座（C2765186）的厂家图纸没核到，接口伸出板边 0.5 mm 是按封装外形定的",
   "（沿自第 2 级）轻触按键（C318884）内部哪两只脚相连没核到，所以只接了对角两只脚",
   "（沿自第 2 级）LED 的压降和亮度没核，限流电阻 1 kΩ 是保守取值",
@@ -62,13 +68,14 @@
    "note": "",
    "why": "",
    "seconds": 1.1,
-   "time": "2026-12-04T20:33:58"
+   "time": "2026-12-04T20:50:16"
   },
   {
    "step": "project",
    "title": "建工程",
    "ok": true,
    "numbers": {
+    "previousProjectMovedTo": "_raw/project-prev-20261204-205016",
     "created": true,
     "attempts": 1,
     "waitedForDefaultBoard_s": 1,
@@ -87,8 +94,8 @@
    ],
    "note": "",
    "why": "",
-   "seconds": 11.2,
-   "time": "2026-12-04T19:04:18"
+   "seconds": 11.0,
+   "time": "2026-12-04T20:50:27"
   },
   {
    "step": "place",
@@ -106,8 +113,8 @@
    ],
    "note": "",
    "why": "",
-   "seconds": 11.6,
-   "time": "2026-12-04T19:04:30"
+   "seconds": 10.3,
+   "time": "2026-12-04T20:50:37"
   },
   {
    "step": "wire",
@@ -126,7 +133,7 @@
    "note": "",
    "why": "",
    "seconds": 1.1,
-   "time": "2026-12-04T19:04:31"
+   "time": "2026-12-04T20:50:38"
   },
   {
    "step": "erc",
@@ -143,7 +150,7 @@
    "note": "",
    "why": "",
    "seconds": 1.1,
-   "time": "2026-12-04T19:04:32"
+   "time": "2026-12-04T20:50:39"
   },
   {
    "step": "gate1",
@@ -165,8 +172,8 @@
    ],
    "note": "",
    "why": "",
-   "seconds": 0.8,
-   "time": "2026-12-04T19:04:33"
+   "seconds": 0.6,
+   "time": "2026-12-04T20:50:40"
   },
   {
    "step": "checks-sch",
@@ -188,7 +195,7 @@
    "note": "",
    "why": "",
    "seconds": 0.1,
-   "time": "2026-12-04T19:04:33"
+   "time": "2026-12-04T20:50:40"
   },
   {
    "step": "pcb-import",
@@ -204,8 +211,8 @@
    ],
    "note": "",
    "why": "",
-   "seconds": 7.2,
-   "time": "2026-12-04T19:05:03"
+   "seconds": 3.1,
+   "time": "2026-12-04T20:50:43"
   },
   {
    "step": "pcb-place",
@@ -221,54 +228,119 @@
      "lines": 0,
      "vias": 0,
      "pours": 0,
-     "outlines": 1
+     "outlines": 0
     },
-    "keepoutsWanted": 3,
-    "keepoutsMade": 3
+    "keepoutsWanted": 7,
+    "keepoutsMade": 7
    },
    "evidence": [
     "_raw/08-pcb-place.json"
    ],
    "note": "",
    "why": "",
-   "seconds": 6.7,
-   "time": "2026-12-04T20:29:08"
+   "seconds": 1.4,
+   "time": "2026-12-04T20:50:45"
   },
   {
    "step": "route",
    "title": "自动布线",
-   "ok": false,
+   "ok": true,
    "numbers": {
-    "attempts": 5,
+    "engine": "ultra-fast",
+    "attempts": 1,
     "state": "completed",
-    "seconds": 125,
-    "lines": 338,
-    "vias": 32,
-    "unrouted": 2,
+    "seconds": 2,
+    "lines": 464,
+    "vias": 40,
+    "unrouted": 0,
     "gndLeftForPour": 40,
     "skipGnd": true
    },
    "evidence": [
-    "_raw/09-route-5.json"
+    "_raw/09-route-1.json"
    ],
    "note": "",
-   "why": "自动布线试了 5 次，还有 2 根线没连上（{\"SDA\": 1, \"IO36\": 1}）。两块板的经验：布不通是布局的问题，不是布线参数的问题。请改 pcb-layout.json：给引脚密的器件两侧留出走线通道、别让小器件挡在引脚去排针的路上、接地留给铺铜（board.json 里 routing.gndByPour 设成 true），还不行就把 board.json 的 pcb.outline_mil 放大。改完从布局重跑：--from pcb-place",
-   "seconds": 607.6,
-   "time": "2026-12-04T20:23:19"
+   "why": "",
+   "seconds": 3.8,
+   "time": "2026-12-04T20:50:48"
+  },
+  {
+   "step": "widen",
+   "title": "电源线加粗",
+   "ok": true,
+   "numbers": {
+    "powerNets": [
+     "3V3",
+     "VBUS"
+    ],
+    "changed": 103,
+    "revertedSegments": 23,
+    "widths": {
+     "3V3@10": 20,
+     "3V3@20": 64,
+     "VBUS@20": 16,
+     "VBUS@10": 3
+    },
+    "clearanceErrorsLeft": 0
+   },
+   "evidence": [
+    "_raw/10-widen.json"
+   ],
+   "note": "",
+   "why": "",
+   "seconds": 6.3,
+   "time": "2026-12-04T20:50:55"
+  },
+  {
+   "step": "pour",
+   "title": "铺铜",
+   "ok": true,
+   "numbers": {
+    "pours": 2,
+    "copperRegions": 2,
+    "ratlinesAfterPour": 10
+   },
+   "evidence": [
+    "_raw/11-pour.json"
+   ],
+   "note": "",
+   "why": "",
+   "seconds": 1.5,
+   "time": "2026-12-04T20:50:56"
+  },
+  {
+   "step": "route-gnd",
+   "title": "补布地线并重建铜皮",
+   "ok": true,
+   "numbers": {
+    "ratlinesBefore": 10,
+    "rerouted": true,
+    "state": "completed",
+    "seconds": 2,
+    "lines": 623,
+    "vias": 53,
+    "ratlines": 0
+   },
+   "evidence": [
+    "_raw/12-route-gnd-before.json",
+    "_raw/12-route-gnd.json"
+   ],
+   "note": "",
+   "why": "",
+   "seconds": 4.1,
+   "time": "2026-12-04T20:51:00"
   },
   {
    "step": "drc",
    "title": "设计规则检查 DRC",
-   "ok": false,
+   "ok": true,
    "numbers": {
     "rule": "JLCPCB Capability(Two Layers Board)",
-    "passed": false,
-    "state": "failed",
-    "total": 11,
-    "ratlines": 6,
-    "groupsWithErrors": {
-     "Connection Error": 3
-    },
+    "passed": true,
+    "state": "passed",
+    "total": 0,
+    "ratlines": 0,
+    "groupsWithErrors": {},
     "onReopenedProject": true
    },
    "evidence": [
@@ -276,14 +348,14 @@
     "outputs/pcb-2d.png"
    ],
    "note": "",
-   "why": "设计规则检查没过：共 11 条（{\"Connection Error\": 3}），没连上的线 6 根。间距类的错一般要挪布局（--from pcb-place）；明细在 _raw/13-drc.json。",
-   "seconds": 9.3,
-   "time": "2026-12-04T20:26:09"
+   "why": "",
+   "seconds": 9.9,
+   "time": "2026-12-04T20:51:10"
   },
   {
    "step": "checks-pcb",
    "title": "板级检查（PCB 阶段）",
-   "ok": false,
+   "ok": true,
    "numbers": {
     "checks": 2,
     "antenna-keepout": {
@@ -295,9 +367,9 @@
     "sensor-placement": {
      "minDistanceToHeat_mm": 26.38,
      "maxCapDistance_mm": 3.46,
-     "copperUnderSensor": 2,
-     "problemCount": 2,
-     "pass": false
+     "copperUnderSensor": 0,
+     "problemCount": 0,
+     "pass": true
     }
    },
    "evidence": [
@@ -305,9 +377,63 @@
     "evidence/check-sensor-placement.json"
    ],
    "note": "",
-   "why": "板级检查「传感器摆放：温湿度传感器离发热件够远、去耦电容够近、传感器正下方没有多余的铜」没过：{\"minDistanceToHeat_mm\": 26.38, \"maxCapDistance_mm\": 3.46, \"copperUnderSensor\": 2, \"problemCount\": 2, \"pass\": false}。完整读数在 evidence/check-sensor-placement.json。",
-   "seconds": 6.4,
-   "time": "2026-12-04T20:28:12"
+   "why": "",
+   "seconds": 0.9,
+   "time": "2026-12-04T20:51:11"
+  },
+  {
+   "step": "export",
+   "title": "导出生产文件",
+   "ok": true,
+   "numbers": {
+    "files": 7,
+    "missing": [],
+    "exportErrors": {},
+    "gerberFiles": 15,
+    "gerberDrillFiles": 3,
+    "gerberOutline_mm": [
+     33.528,
+     66.04
+    ],
+    "bomLines": 19,
+    "bomParts": 30,
+    "pickAndPlaceRows": 30,
+    "step_MB": 19.3
+   },
+   "evidence": [
+    "_raw/14-export.json",
+    "outputs/manufacturing/gerber.zip",
+    "outputs/manufacturing/bom.xlsx",
+    "outputs/manufacturing/bom.csv",
+    "outputs/manufacturing/pick-and-place.xlsx",
+    "outputs/manufacturing/pick-and-place.csv",
+    "outputs/manufacturing/board-3d.step",
+    "outputs/manufacturing/pcb-netlist.enet"
+   ],
+   "note": "",
+   "why": "",
+   "seconds": 6.7,
+   "time": "2026-12-04T20:51:18"
+  },
+  {
+   "step": "shots",
+   "title": "截图",
+   "ok": true,
+   "numbers": {
+    "schematic.png": "1290 KB",
+    "pcb-2d.png": "808 KB",
+    "pcb-3d.png": "814 KB",
+    "cameraAdjustable": false
+   },
+   "evidence": [
+    "outputs/schematic.png",
+    "outputs/pcb-2d.png",
+    "outputs/pcb-3d.png"
+   ],
+   "note": "",
+   "why": "",
+   "seconds": 22.7,
+   "time": "2026-12-04T20:51:40"
   }
  ]
 }
