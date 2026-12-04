@@ -3,7 +3,9 @@
 // reset=true：先删掉 PCB 上已有的走线、过孔、铺铜和旧板框（改了布局重来时用），不动器件。所以这一步可以重复跑。
 // keepouts（可选）：禁止区域。每项 {"name":"…","layer":"top"|"bottom","rules":["no-pour","no-wire",…],
 //   "ref":"U3","margin_mil":30}（围着某颗器件的外形范围再外扩一圈）或 {"rect_mil":[x0,y0,x1,y1]}（直接给矩形）。
-//   这个工具建的禁止区域名字都以 olb: 开头；每次跑这一步都先删掉 olb: 开头的旧区域再按表重建，别的区域不动。
+//   每次跑这一步都先把 PCB 上已有的禁止区域全部删掉，再按表重建（和 reset 清走线、铺铜是一个意思：这一步之后板上只有表里写的东西）。
+//   踩过的坑：本想只删名字以 olb: 开头的。实测区域建出来时名字读得到，之后用 getAll 再读，名字是空的，按名字认不出自己建的，
+//   结果每重跑一次就多叠一份（03 板跑了 5 次，叠了 10 块）。所以改成全删。封装自带的区域不在 getAll 的返回里，不受影响。
 const p = await eda.dmt_Project.getCurrentProjectInfo();
 if (!p) throw new Error('没有当前工程');
 const b = p.data.find(d => d.itemType === 'Board');
@@ -45,7 +47,7 @@ for (const c of await eda.pcb_PrimitiveComponent.getAll()) {
 }
 // 禁止区域：器件挪到位以后再建（要用到挪完之后的外形范围）
 const RULE = { 'no-component': 2, 'no-wire': 5, 'no-fill': 6, 'no-pour': 7 }; const LAYER = { top: 1, bottom: 2 };
-const oldRegions = (await eda.pcb_PrimitiveRegion.getAll()).filter(q => String(q.getState_RegionName() || '').startsWith('olb:')).map(q => q.getState_PrimitiveId());
+const oldRegions = (await eda.pcb_PrimitiveRegion.getAll()).map(q => q.getState_PrimitiveId());
 if (oldRegions.length) await eda.pcb_PrimitiveRegion.delete(oldRegions);
 out.keepoutsRemoved = oldRegions.length; out.keepouts = []; out.keepoutErrors = [];
 for (const k of keepouts || []) {

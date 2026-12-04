@@ -476,7 +476,9 @@ class Runner:
     def step_route(self):
         """自动布线是会失败、要重试的另一处。每次先清掉旧线再布。
         实测布线器每次的结果不一样（同一份布局，这次剩 IO38、下次剩 USB_DN），所以没布通就再试，试满 maxAttempts 次；
-        只有连续两次连线数、过孔数、剩下的网络都一模一样时才提前停（说明再试也是同一个结果）。"""
+        只有连续两次连线数、过孔数、剩下的网络都一模一样时才提前停（说明再试也是同一个结果）。
+        试过、没有采用的做法（03 板）：剩 2 根时不推倒重来，保留已有的线、用 RoutingNets 只列那 2 个网络再布一遍。
+        结果那 2 根还是没连上，而且没列出的 GND 也被布了 36 处（RoutingNets 没有把范围限制住），所以没有做进这里。"""
         rt = self.b.cfg["routing"]
         gnd, by_pour = rt["gndNet"], rt.get("gndByPour", False)
         args = {"optimization": rt.get("optimization", 1), "existingPrimitiveMode": "remove"}
