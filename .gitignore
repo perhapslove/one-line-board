@@ -1,0 +1,8 @@
+# 原始证据（命令的原始返回里可能带本机路径）只留在本机，不进公开仓库
+_raw/
+__pycache__/
+*.pyc
+.DS_Store
+# 导出时的中间文件（UTF-16 的 CSV，已另存成 UTF-8）
+*-utf16.csv
+write-test.txt
