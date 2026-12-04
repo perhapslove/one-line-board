@@ -35,11 +35,22 @@ lceda-pro session list                    # 空，没有别人开的会话
 
 ### 2.2 选型
 
-（进行中）
+（进行中，先记下已定的）
+
+- 模组：不换，仍是 ESP32-S3-WROOM-1-N8R2（带 2 MB Quad PSRAM）。
+- 排线座：钜硕 AFC01-S24FCA-00（C262669，0.5 mm 间距 24 脚，翻盖、下接，高 2.0 mm）。
+- 2.8 V 稳压：南京微盟 ME6211C28M5G-N（C53099），和乐鑫 ESP32-S3-EYE 用的同一颗。
+- 1.3 V 稳压：TI TLV75801PDBVR（C2877852，可调输出，两颗电阻设到 1.3 V）。库里的 1.3 V 固定输出料（XC6206P132、SGM2036-1.3、TLV70013）商城库存都是 0。
+- GPIO：照乐鑫 ESP32-S3-EYE 的分配（原理图和 esp-who 代码两处一致），另给 PWDN、RESET 各一只脚。
 
 ### 2.3 核官方资料
 
-（进行中）
+（进行中，先记下取到的）
+
+- OmniVision OV2640 数据手册 v2.2（乐鑫服务器上的那份）、OmniVision「OV2640 Camera Module Hardware Application Notes」Rev 1.04（模组厂 Arducam 的服务器上公开挂着，文件自己标了 Company Confidential，只摘最少的几句）。
+- 乐鑫 ESP32-S3-EYE 主板原理图 v2.2、esp-who 的 `who_camera.h`、esp32-camera 的 README、ESP32-S3 芯片手册 v2.2。
+- 钜硕 AFC01 承认书（立创商城转存）、南京微盟 ME6211 手册 Ver07（立创商城转存，官网产品页没有下载链接）、TI TLV758P 手册 Rev D（ti.com 直接下载）。
+- 没取到：Molex、Hirose 官网（连不上或 403）；任何一家 OV2640 24 脚模组的机械图（排线金手指在哪一面、第 1 脚在哪一侧）。
 
 ## 3. 对着官方资料核过的参数
 

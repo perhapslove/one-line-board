@@ -1,0 +1,282 @@
+{
+  "_说明": "板级配置：通用入口 tools/olb.py 读这份文件。三张表（parts.json 器件、nets.json 连接、pcb-layout.json 布局）在同一目录。以第 2 级的 board.json 为起点改的：板子加高 800 mil、往左加宽 300 mil（左边界是负数，原有器件坐标不动）；布线用极速引擎、引擎间距对齐 DRC（照第 4 级）；加了 6 项板级检查；模组的两项检查直接用第 2 级的脚本和官方摘录（指过去，不复制）。所有判据在第一次跑之前写定，跑完不改。",
+  "prompt": "在第 2 级那块 ESP32-S3 最小系统板的基础上，加一个摄像头接口：24 脚排线座，接常见的 DVP 并口摄像头（例如 OV2640 一类），板上给摄像头供好它要的几路电。",
+  "project": {
+    "name": "esp32s3-camera-board",
+    "friendlyName": "ESP32-S3摄像头板",
+    "description": "板子阶梯第 5 级：在第 2 级 ESP32-S3 最小系统板上加 24 脚排线座接 OV2640 一类 DVP 摄像头，板上给 2.8 V（DOVDD、经 R/C 滤波的 AVDD）和 1.3 V（DVDD）"
+  },
+  "schematic": {
+    "stub": 20
+  },
+  "pcb": {
+    "outline_mil": [
+      -300,
+      0,
+      1320,
+      2850
+    ],
+    "keepouts": [
+      {
+        "name": "J1-hole-left-top",
+        "layer": "top",
+        "rect_mil": [
+          527,
+          209,
+          565,
+          248
+        ],
+        "rules": [
+          "no-wire"
+        ],
+        "note": "沿用第 2 级：Type-C 座的定位孔（不镀铜的通孔）周围不走线，极速布线引擎不躲这种孔。按 J1 摆在 (660,177) 算的，J1 没挪"
+      },
+      {
+        "name": "J1-hole-left-bottom",
+        "layer": "bottom",
+        "rect_mil": [
+          527,
+          209,
+          565,
+          248
+        ],
+        "rules": [
+          "no-wire"
+        ],
+        "note": "沿用第 2 级：Type-C 座的定位孔（不镀铜的通孔）周围不走线，极速布线引擎不躲这种孔。按 J1 摆在 (660,177) 算的，J1 没挪"
+      },
+      {
+        "name": "J1-hole-right-top",
+        "layer": "top",
+        "rect_mil": [
+          755,
+          209,
+          793,
+          248
+        ],
+        "rules": [
+          "no-wire"
+        ],
+        "note": "沿用第 2 级：Type-C 座的定位孔（不镀铜的通孔）周围不走线，极速布线引擎不躲这种孔。按 J1 摆在 (660,177) 算的，J1 没挪"
+      },
+      {
+        "name": "J1-hole-right-bottom",
+        "layer": "bottom",
+        "rect_mil": [
+          755,
+          209,
+          793,
+          248
+        ],
+        "rules": [
+          "no-wire"
+        ],
+        "note": "沿用第 2 级：Type-C 座的定位孔（不镀铜的通孔）周围不走线，极速布线引擎不躲这种孔。按 J1 摆在 (660,177) 算的，J1 没挪"
+      }
+    ]
+  },
+  "routing": {
+    "gndNet": "GND",
+    "gndByPour": true,
+    "optimization": 1,
+    "maxAttempts": 3,
+    "powerNets": [
+      "3V3",
+      "VBUS"
+    ],
+    "powerWidth_mil": 20,
+    "fallbackWidth_mil": 10,
+    "engine": "ultra-fast",
+    "engineConfig": {
+      "rules": {
+        "clearance": 4.5,
+        "padClearance": 6.5
+      }
+    },
+    "_engineConfig说明": "照第 4 级：极速布线引擎自己的间距规则设成不小于 DRC 规则集「嘉立创双层板工艺能力」里的两项（线到线 0.102 mm = 4.02 mil，线到贴片焊盘 0.152 mm = 5.98 mil），各留 0.5 mil 余量。摄像头的三路电电流都在 60 mA 以内，没有加粗；PCLK、XCLK 没有单独设线宽，靠布局让它们短（板级检查 camera-layout 量长度）。"
+  },
+  "checks": [
+    {
+      "name": "gate2-u2-symbol-vs-official",
+      "title": "关卡二：模组 U2 的库符号对乐鑫官方引脚表",
+      "stage": "schematic",
+      "type": "python",
+      "script": "../02-esp32s3-minimal/checks/gate2-u2-official-pins.py",
+      "args": [
+        "../02-esp32s3-minimal/evidence/official/espressif-wroom1-datasheet-v1.8-excerpts.txt",
+        "outputs/netlist/netlist-jlceda.json",
+        "U2",
+        "--allow",
+        "41:EPAD=GND"
+      ],
+      "evidence": "evidence/gate2-u2-symbol-vs-official.txt",
+      "note": "模组没换，沿用第 2 级已核的结论：脚本和官方摘录都用第 2 级目录里的那一份"
+    },
+    {
+      "name": "gate2-j2-symbol-vs-official",
+      "title": "关卡二：排线座 J2（钜硕 AFC01-S24FCA-00）的库符号和封装对厂家图纸",
+      "stage": "schematic",
+      "type": "python",
+      "script": "checks/gate2-camera-parts.py",
+      "args": [
+        "evidence/official/jushuo-afc01-s24fca-excerpts.txt",
+        "outputs/netlist/netlist-jlceda.json",
+        "J2",
+        "--format",
+        "afc01",
+        "--footprint",
+        "evidence/libfp-J2-C262669.json"
+      ],
+      "evidence": "evidence/gate2-j2-symbol-vs-official.txt",
+      "note": "封装一侧读的是 olb.py libfp C262669 --json 存下的焊盘表（evidence/libfp-J2-C262669.json），核焊盘大小、间距、第 1 脚在哪一端、开口在哪一侧；容差 0.10 mm 是我定的"
+    },
+    {
+      "name": "gate2-u3-symbol-vs-official",
+      "title": "关卡二：2.8 V 稳压芯片 U3（ME6211C28）的库符号对南京微盟手册引脚表",
+      "stage": "schematic",
+      "type": "python",
+      "script": "checks/gate2-camera-parts.py",
+      "args": [
+        "evidence/official/microne-me6211-ver07-excerpts.txt",
+        "outputs/netlist/netlist-jlceda.json",
+        "U3",
+        "--format",
+        "me6211"
+      ],
+      "evidence": "evidence/gate2-u3-symbol-vs-official.txt"
+    },
+    {
+      "name": "gate2-u4-symbol-vs-official",
+      "title": "关卡二：1.3 V 稳压芯片 U4（TLV75801P）的库符号对 TI 手册引脚表",
+      "stage": "schematic",
+      "type": "python",
+      "script": "checks/gate2-camera-parts.py",
+      "args": [
+        "evidence/official/ti-tlv758p-sbvs351d-excerpts.txt",
+        "outputs/netlist/netlist-jlceda.json",
+        "U4",
+        "--format",
+        "tlv758p"
+      ],
+      "evidence": "evidence/gate2-u4-symbol-vs-official.txt"
+    },
+    {
+      "name": "camera-connector",
+      "title": "排线座逐脚核对：J2 每一脚接的网络，对 OmniVision 和乐鑫两份官方的摄像头排线脚定义",
+      "stage": "schematic",
+      "type": "python",
+      "script": "checks/camera-connector-check.py",
+      "args": [
+        "outputs/netlist/netlist-jlceda.json",
+        "evidence/official/omnivision-ov2640-module-hw-appnote-r1.04-excerpts.txt",
+        "evidence/official/espressif-esp32-s3-eye-camera-excerpts.txt",
+        "J2"
+      ],
+      "evidence": "evidence/check-camera-connector.txt"
+    },
+    {
+      "name": "camera-wiring",
+      "title": "摄像头接法：GPIO 避开启动脚、USB、闪存和 PSRAM；三路电的电压和容差、电容、上下拉、电平、稳压芯片的电流和发热",
+      "stage": "schematic",
+      "type": "python",
+      "script": "checks/camera-wiring-check.py",
+      "args": [
+        "outputs/netlist/netlist-jlceda.json",
+        "evidence/official/espressif-esp32-s3-eye-camera-excerpts.txt"
+      ],
+      "evidence": "evidence/check-camera-wiring.txt"
+    },
+    {
+      "name": "antenna-keepout",
+      "title": "天线禁布：天线区里不能有铜",
+      "stage": "pcb",
+      "type": "eda",
+      "script": "../02-esp32s3-minimal/checks/antenna-keepout-check.js",
+      "args": {
+        "module": "U2",
+        "antenna": {
+          "halfW": 354.33,
+          "y0": 407.69,
+          "y1": 645.47
+        }
+      },
+      "numbers": [
+        "copperInAntennaZone",
+        "antennaOutsideBoard",
+        "antennaStartsAboveBoardTopBy_mil"
+      ]
+    },
+    {
+      "name": "camera-layout",
+      "title": "摄像头摆放：排线座靠板边、开口朝外；三路电的电源脚旁边有去耦电容；PCLK、XCLK 够短、没有支线",
+      "stage": "pcb",
+      "type": "eda",
+      "script": "checks/camera-layout-check.js",
+      "args": {
+        "conn": "J2",
+        "signalPads": 24,
+        "nailPads": [
+          "25",
+          "26"
+        ],
+        "maxEdgeGap_mil": 20,
+        "maxOverhang_mil": 40,
+        "maxAngle_deg": 10,
+        "supplyPins": [
+          {
+            "pin": "4",
+            "net": "CAM_AVDD"
+          },
+          {
+            "pin": "10",
+            "net": "CAM_DVDD"
+          },
+          {
+            "pin": "11",
+            "net": "CAM_DOVDD"
+          }
+        ],
+        "maxCapDistance_mm": 5,
+        "shortNets": [
+          "CAM_XCLK",
+          "CAM_PCLK"
+        ],
+        "maxShortNetLength_mm": 25
+      },
+      "numbers": [
+        "edge",
+        "edgeGap_mil",
+        "openingAngle_deg",
+        "capDistance_mm",
+        "netLength_mm",
+        "netPads",
+        "problemCount"
+      ],
+      "note": "判据的出处：排线座前沿离板边 ≤ 20 mil、最多伸出板边 40 mil、开口方向和板边法线夹角 ≤ 10°，去耦电容焊盘离排线座电源脚 ≤ 5 mm，PCLK、XCLK 每根走线总长 ≤ 25 mm——这些数都是我定的，官方资料没给数（OmniVision 应用笔记只说电容 close to 模组的脚）"
+    }
+  ],
+  "unverified": [
+    "电路没仿真、没打样、没人复核，线是自动布的（极速布线引擎）",
+    "（沿自第 3 级）极速布线引擎的布线规则只对齐了 DRC 的两项间距，别的规则项没有逐项核对；依据只是布完后 DRC 0 条",
+    "（沿自第 3 级）极速引擎补布地线时不认铺出来的铜皮，接地除了铜皮还多连了很多段地线，没有清理",
+    "（沿自第 2 级）Type-C 座（C2765186）的厂家图纸没核到，接口伸出板边 0.5 mm 是按封装外形定的",
+    "（沿自第 2 级）轻触按键（C318884）内部哪两只脚相连没核到，所以只接了对角两只脚",
+    "（沿自第 2 级）LED 的压降和亮度没核，限流电阻 1 kΩ 是保守取值",
+    "（沿自第 2 级的料）C5（1 µF，C28323）立创商城 2026-12-04 查到库存 0，这次没换",
+    "排线怎么插：钜硕图纸核到了座子一侧（下接，排线导体面朝下插；第 1 脚在哪一端；配套排线的第 1 路在哪一侧）。但没取到任何一家 OV2640 24 脚模组的机械图：模组排线的第 1 脚在哪一侧、金手指在哪一面、插好后镜头朝上还是朝下，没核实。插反时板上 CAM_DVDD 会直接碰到模组的地，板级检查 camera-connector 给了通电前用万用表的测法",
+    "乐鑫 ESP32-S3-EYE 的原理图没写排线座的料号，不知道它用的是上接还是下接，所以「同一个模组插这块板和插乐鑫的板子方向相同」没核实",
+    "DVDD 取 1.3 V，依据是 OmniVision 的手册（VDD-D 1.24～1.36 V）和应用笔记（DVDD is 1.3V）；乐鑫 ESP32-S3-EYE 给的是 1.5 V，原因没查到（推断是为了兼容 OV3660、OV5640 一类模组）。要接 DVDD 要 1.5 V 的模组得改 R10、R11，没算没核",
+    "模组排线第 10 脚 DVDD 是直接接传感器的 DVDD，还是先进模组上的稳压（传感器有 EVDD「Power for internal regulator」），各家模组不一样，没核实",
+    "摄像头输出高电平：OV2640 手册只给了 1.8 V IO 时的 VOH；DOVDD = 2.8 V 时按「接近 DOVDD」假设，ESP32 的 VIH 余量约 0.27 V",
+    "上电先后：OmniVision 应用笔记说三路电可以同时上，分开上要 DOVDD → DVDD → AVDD；这块板两颗稳压芯片都从 VBUS 取电、常开，实际谁先谁后没测。RESET 接了 IO21，程序可以在上电稳定后再复位一次",
+    "ME6211 手册和钜硕承认书是立创商城转存的厂家原件（官网没有直接下载）；OmniVision 的两份是乐鑫、Arducam 服务器上挂的原件（OmniVision 官网没找到 OV2640）；OmniVision 应用笔记原件标着 Company Confidential",
+    "AVDD 的滤波电阻用 4.7 Ω（库里有货的、最接近应用笔记 5 Ω 的）：40 mA 时掉 0.19 V，AVDD 最坏 2.55 V，离手册下限 2.5 V 只差 0.05 V",
+    "稳压芯片的发热按 VBUS 5.25 V（USB 2.0 规定的上限，不出自本板的资料）算：TLV75801P 在 60 mA 时约 0.24 W、环境 50 °C 时结温约 92 °C",
+    "只从排针的 3V3 脚给板子供电、不插 USB 时，摄像头没有电（两颗稳压芯片接的是 VBUS）",
+    "并口 12 根线没做等长；PCLK、XCLK 只量了总长（判据 25 mm 是我定的）",
+    "XCLK 用 esp32-camera 默认的 20 MHz，在 OV2640 手册 6～24 MHz 范围里；这是程序里的设置，板子不管",
+    "排线座两只固定脚（25、26）接地是我定的，图纸只写了 Fitting Nail",
+    "2 MB Quad PSRAM 够不够看用法：esp32-camera 说 CIF 以上的分辨率要 PSRAM；高分辨率 RGB、多帧缓冲、跑 AI 可能不够，那时换 N8R8（这张 GPIO 分配表不用改）",
+    "板子从 33.5 x 52.1 mm 变成 41.1 x 72.4 mm（排线座要靠板边），左排针 H1 不再在板边"
+  ]
+}

@@ -1,0 +1,111 @@
+来源（实际文件）: https://datasheet.lcsc.com/datasheet/pdf/9d2921049f60470683cf40648b87ef79.pdf?productCode=C53099 （立创商城为 ME6211C28M5G-N 挂的厂家手册）
+官网: 南京微盟 https://www.microne.com.cn/product/20.html 列了 ME6211，但页面上没有可直接下载的手册链接（2026-12-04 看过页面源码）
+文件: 南京微盟电子「高精度、高纹波抑制比、低噪声、超快响应线性稳压器 ME6211 系列」Ver07（PDF 标题 ME6211系列-C7.0.doc，12 页）
+取回: 2026-12-04 curl；SHA-256 1d8126fbc091b11411756780f845a8773cd4be657d00d080bfbced20550e6965
+转换: pdftotext -layout 原样截取；第 1 页「典型电路」是图，看图抄录
+
+===== 第 1 页 特点 =====
+        高精度、高纹波抑制比、低噪声、超快响应线性稳压器 ME6211 系列
+                                                                 Ver07
+
+          高精度、高纹波抑制比、低噪声、超快响应 LDO
+
+描述：                                   特点：
+ME6211 系列是以 CMOS 工艺制造的      z         最大输出电流：500mA（VIN＝5V，VOUT＝3.3V）
+                            z         低压差：100mV@ IOUT =100mA
+高精度，高纹波抑制比，低噪音，超快响应
+                            z         工作电压范围：2V～6.0V
+低压差线性稳压器。ME6211 系列稳压器稳
+                            z         输出电压范围：1.2V～5.0V（步长 0.1V）
+压器内置固定的参考电压源，误差修正电路，
+                            z         高输出精度：±2％
+限流电路，相位补偿电路以及低内阻的
+                            z         低静态电流：50uA（TYP.）
+MOSFET，达到高纹波抑制，低输出噪音，
+                            z         关断电流：0.1uA（TPY.）
+超快响应低压差的性能。
+                            z         高纹波抑制比：70dB@1KHz（ME6211C33）
+   ME6211 系列兼容体积比钽电容更小的
+                            z         低输出噪声：50uVrms
+陶瓷电容，而且不需使用 0.1μF 的 By-pass
+                            z         输入稳定性好：0.05％（TYP.）
+电容，更能节省空间。
+                            z         封 装 形 式 ： SOT-89-3 ， SOT-23-3 ， SOT-23-5,
+   ME6211 系列的高速响应特性能应付负
+                                      DFN-6，SOT-353
+载电流的波动，所以特别适合使用于手持及
+射频产品上。通过控制芯片上的 CE 脚可将
+输出关断，在关断后的功耗只有 1μA 以下。
+                                      典型应用：
+                                  z   手机
+
+===== 第 1 页 典型电路（看图抄录）=====
+VIN(1) 和 CE(3) 接在一起接电源，CIN 1μF 对地；VSS(2) 接地；NC(4) 不接；VOUT(5) 输出，CL 1μF 对地。
+选型指南：ME 62 11 X XX X X，X = 版本「A-无使能 C-有使能」，XX = 输出电压「15-1.5V 30-3.0V 33-3.3V」，封装「M-SOT-23」
+
+===== 第 2 页 引脚分配 / 极限参数 =====
+
+
+ SOT-23-5/SOT-353            SOT-23-3              SOT-89-3                       DFN6L
+
+引脚分配：
+ME6211AXX
+                 引脚号
+                                         符号                   引脚描述
+      SOT-23-3         SOT-89-3
+         1                1              VSS                   接地引脚
+         2                3              VOUT                 电压输出端
+         3                2              VIN                  电压输入端
+ME6211CXX
+                 引脚号
+                                          符号                  引脚描述
+    SOT-23-5/SOT-353      DFN-6
+           1                3              VIN                电压输入端
+            2               2              VSS                接地引脚
+            3               1              CE                  使能端
+            4               5,6           NC                    空
+            5                4            VOUT                电压输出端
+
+极限参数：
+          参数                      符号            极限值                    单位
+       输入脚电压                      VIN             6.5                   V
+       输出脚电流                      IOUT            600                  mA
+       输出脚电压                      VOUT     Vss-0.3～VIN +0.3             V
+       CE 脚电压                     VCE      Vss-0.3～VIN +0.3             V
+             SOT-23                               250
+             SOT-353                              250
+    允许最大功率                         PD                                      mW
+             DFN                                  300
+             SOT-89                               500
+        工作温度                      TOPR       －40～＋85                       ℃
+        存储温度                      TSTG       －40～＋125                      ℃
+
+
+
+===== 第 4 页 ME6211C28 主要参数 =====
+ME6211C28
+(VIN= VOUT+1V，VCE = VIN，CIN=CL=1uF，Ta=25OC,除特别指定)
+     特性            符号               条件               最小值        典型值       最大值        单位
+                 VOUT(E)         IOUT=30mA,                    VOUT (T)
+   输出电压                                              X 0.98               X 1.02      V
+                 (Note 2)       VIN= VOUT+1V                   (Note 1)
+  最大输出电流         IOUTMAX        VIN= VOUT+1V                      450                 mA
+                               VIN= VOUT+1V ,
+   负载特性           ∆VOUT                                            7                  mV
+                              1mA≤IOUT≤100mA
+     压差            VDIF1        IOUT =100mA                       110                 mV
+    (Note 3)       VDIF2        IOUT =200mA                       220                 mV
+   静态电流             ISS         VIN= VOUT+1V                      55                  μA
+   关断电流            ICEL           VCE＝0V                           0                  μA
+                  ∆VOUT
+                                 IOUT =40mA
+ 电源电压调整率        ∆VIN • VOUT                                       0.04               %/V
+                              VOUT+1V ≤VIN≤6.5V
+ CE 端“高”电平        VCEH             Start up            1.0                           V
+ CE 端“低”电平        VCEL            Shut down                                0.7       V
+                                 IOUT =40mA，
+   输出噪声             EN                                            50                 uVrms
+                                 300Hz~50kHz
+                               VIN = [VOUT +1]V
+  纹波抑制比           PSRR             +1Vp-pAC                       70                  dB
+                              IOUT =50mA,f=1kHz

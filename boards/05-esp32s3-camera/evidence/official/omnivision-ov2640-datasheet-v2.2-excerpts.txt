@@ -1,0 +1,175 @@
+来源（实际文件）: https://dl.espressif.com/dl/schematics/Camera_OV2640.pdf （乐鑫服务器上挂的 OmniVision 原件；OmniVision 官网 ovt.com 上 OV2640 的产品页 2026-12-04 返回 404，没找到官网下载入口）
+文件: OmniVision「OV2640 Color CMOS UXGA (2.0 MegaPixel) CAMERACHIP Sensor with OmniPixel2 Technology」Preliminary Datasheet, Version 2.2, February 23, 2007（PDF 标题 OV2640_DS (2.2).fm）
+取回: 2026-12-04，curl 直接下载；SHA-256 7b88a029c84342779fccc106e27d2bbda8165144e10ac8e6584b73e5dbf46abd
+转换: pdftotext -layout；下面按行原样截取（版权归 OmniVision，只为核对出处而引用）
+
+===== 第 1 页 Key Specifications（供电）=====
+    Control Bus (SCCB) interface.                                                  Array Size               UXGA 1600 x 1200
+    This product has an image array capable of operating at up                                               Core 1.3VDC + 5%
+    to 15 frames per second (fps) in UXGA resolution with                   Power Supply                   Analog 2.5 ~ 3.0VDC
+    complete user control over image quality, formatting and                                                   I/O 1.7V to 3.3V
+    output data transfer. All required image processing functions,                                                 125 mW (for 15 fps, UXGA
+    including exposure control, gamma, white balance, color                                                        YUV mode)
+    saturation, hue control, white pixel canceling, noise                          Power                    Active
+                                                                                                                   140 mW (for 15 fps, UXGA
+    canceling, and more, are also programmable through the                  Requirements                           compressed mode)
+    SCCB interface. The OV2640 also includes a compression                                                Standby 900 µA
+    engine for increased processing power. In addition,
+    OmniVision CAMERACHIP sensors use proprietary sensor                      Temperature
+                                                                                                  Stable Image 0°C to 50°C
+    technology to improve image quality by reducing or                             Range
+    eliminating common lighting/electrical sources of image                                                • YUV(422/420)/YCbCr422
+
+===== Reset / Power Down Mode（第 6 页）=====
+
+Reset                                                                         Line/Pixel Timing
+    The OV2640 includes a RESETB pin (pin C6) that forces                     The OV2640 digital video port can be programmed to
+    a complete hardware reset when it is pulled low (GND).                    work in either master or slave mode.
+    The OV2640 clears all registers and resets them to their
+                                                                              In both master and slave modes, pixel data output is
+    default values when a hardware reset occurs. A reset can
+                                                                              synchronous with PCLK (or MCLK if port is a slave),
+    also be initiated through the SCCB interface.
+                                                                              HREF, and VSYNC. The default PCLK edge for valid data
+                                                                              is the negative edge but may be programmed using
+                                                                              register COM10[4] for the positive edge. Basic line/pixel
+Power Down Mode                                                               output timing and pixel timing specifications are shown in
+                                                                              Figure 12 and Table 10.
+    Two methods are available to place the OV2640 into
+    power-down mode: hardware power-down and SCCB                             Also, using register COM10[5], PCLK output can be gated
+    software power-down.                                                      by the active video period defined by the HREF signal.
+                                                                              See Figure 9 for details.
+    To initiate hardware power-down, the PWDN pin (pin B6)
+    must be tied to high. When this occurs, the OV2640                  Figure 9 PCLK Output Only at Valid Pixels
+    internal device clock is halted and all internal counters are
+    reset.                                                                PCLK
+                                                                                   PCLK active edge negative
+    Executing a software power-down through the SCCB
+
+===== Table 3 Pin Description（摘 PWDN、SIO_C、XVCLK、RESETB、DVDD、EVDD 几行）=====
+
+                                                                     Power-down mode enable, active high
+               B6              PWDN                    Input         Note: There is no internal pull-up/pull-down resistor. If this pin is not
+                                                                     used, connect to DGND using an external pull-down resistor.
+
+               C1              SIO_D                    I/O          SCCB serial interface data I/O
+
+                                                                     SCCB serial interface clock input
+               C2              SIO_C                   Input
+                                                                     Note: There is no internal pull-up/pull-down resistor.
+
+                                                                     Horizontal reference output
+               C3              HREF                     I/O          Default: Input
+                                                                     Note: There is no internal pull-up/pull-down resistor.
+
+                                                                     System clock input
+               C4              XVCLK                   Input
+                                                                     Note: There is no internal pull-up/pull-down resistor.
+
+               C5              VREFH               Reference         Internal analog reference - connect to ground using a 0.1 µF capacitor
+
+                                                                     Reset mode, active low
+               C6              RESETB                  Input         Note: There is no internal pull-up/pull-down resistor. If this pin is not
+                                                                     used, connect to DOVDD using an external pull-up resistor.
+
+...
+          E6           DGND               Ground       Ground for digital core
+
+          F1           EVDD               Power        Power for internal regulator
+
+          F2           DVDD               Power        Sensor digital power (Core)
+
+
+===== Table 5 Absolute Maximum Ratings / Table 6 DC Characteristics =====
+     Table 5          Absolute Maximum Ratings
+      Ambient Storage Temperature                                                        -40ºC to +95ºC
+
+                                                                         VDD-A           4.5V
+
+      Supply Voltages (with respect to Ground)                           VDD-C           3V
+
+                                                                         VDD-IO          4.5V
+
+      All Input/Output Voltages (with respect to Ground)                                 -0.3V to VDD-IO+1V
+
+      Lead-free Temperature, Surface-mount process                                       245ºC
+
+     NOTE:      Exceeding the Absolute Maximum ratings shown above invalidates all AC and DC electrical specifications and may
+                result in permanent device damage.
+
+
+     Table 6          DC Characteristics (-30°C < TA < 70°C)
+
+          Symbol                   Parameter                      Min              Typ                Max             Unit
+
+      Supply
+
+      VDD-A           Supply voltage                              2.5a             2.8                    3.0             V
+
+      VDD-D           Supply voltage                              1.24             1.3                1.36                V
+
+      VDD-IO          Supply voltageb                             1.71             2.8                    3.3             V
+
+      IDDA-A          Active (operating) currentc                                  30                     40           mA
+
+                                                                             30 (YUV)            40 (YUV)
+      IDDA-D          Active (operating) currentc                                                                      mA
+                                                                             45 (Compressed)     60 (Compressed)
+
+      IDDA-IO         Active (operating) currentc                                   6                     15           mA
+
+      IDDS-SCCB                                                                     1                     2            mA
+                      Standby currentd
+      IDDS-PWDN                                                                    900                2000             µA
+
+      Digital Inputs
+
+      VIL             Input voltage LOW                                                               0.54                V
+
+      VIH             Input voltage HIGH                          1.26                                                    V
+
+      CIN             Input capacitor                                                                     10           pF
+
+      Digital Outputs (standard loading 25 pF)
+
+      VOH             Output voltage HIGH                         1.62                                                    V
+
+      VOL             Output voltage LOW                                                              0.18                V
+
+      Serial Interface Inputs
+
+      VIL             SIO_C and SIO_D                             -0.5              0                 0.54                V
+
+      VIH             SIO_C and SIO_D                             1.26             1.8                    2.3             V
+
+     a.     If using internal regulator for DVDD, VDD-A requires greater than or equal to 2.65V
+     b.     1.8V I/O is supported. Contact your local OmniVision FAE for further details.
+     c.     At 25ºC, VDD-A = 2.8V, VDD-D = 1.3V, and VDD-IO = 1.8V for 15 fps in UXGA mode
+     d.     IDDS-SCCB refers to SCCB-initiated Standby, while IDDS-PWDN refers to PWDN pad-initiated Standby
+
+===== Table 7 / Table 8（复位稳定时间、XVCLK 频率）=====
+    DLE             DC differential linearity error                                        0.5                    LSB
+
+    ILE             DC integral linearity error                                            1                      LSB
+
+                    Settling time for hardware reset                                                     <1        ms
+
+                    Settling time for software reset                                                     <1        ms
+
+                    Settling time for UXGA/SVGA mode change                                              <1        ms
+
+                    Settling time for register setting                                                  <300       ms
+
+
+
+   Table 8        Timing Characteristics
+
+        Symbol                            Parameter                     Min          Typ            Max           Unit
+
+    Oscillator and Clock Input
+
+    fOSC            Frequency (XVCLK)                                    6            24                          MHz
+
+    tr, tf          Clock input rise/fall time                                                          5          ns
+
+                    Clock input duty cycle                               45           50                55         %

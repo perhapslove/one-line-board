@@ -1,0 +1,105 @@
+来源（实际文件）: https://cdn.shopify.com/s/files/1/0803/9211/files/OV2640-Hardware-Application-Notes.pdf （模组厂 Arducam 的店铺服务器上公开挂着；OmniVision 官网没找到）
+文件: OmniVision「OV2640 Camera Module Hardware Application Notes」Document Revision 1.04, Last Modified Dec 12th, 2007
+取回: 2026-12-04，curl 直接下载；SHA-256 530f83d23790b5f4a1b18ab5ef23e5c7690233b1bc1bc05a1d6052c0ea31a063
+注意: 原件每页印着「Company Confidential」水印。这里只摘核对这块板必需的几句和一张图上的脚定义，其余不引。
+转换: 文字部分 pdftotext -layout 原样截取；第 5 页的电源图和「OV2640 FLEX 24」脚定义是图，看图抄录（pdftoppm -r 250）
+
+===== 第 3 页 NOTE（模组参考设计的说明）=====
+Connector PWDN should be connected to ground if unused.
+Sensor reset pin RESETB is active low.
+AVDD is 2.8V sensor analog power.
+DVDD is 1.3V sensor digital power.
+DOVDD is 1.8V to 3.0V sensor digital IO power.
+Sensor AGND and DGND should be separated and connect to a
+single point at outside PCB (Don't connect inside module).
+C2 should close to sensor DVDD and DGND.
+C3 should close to sensor SVDD, AVDD and AGND.
+C4 should close to sensor VHRFH and AGND.
+C5 should close to sensor VREFN and AGND.
+C6 should close to sensor DOVDD and DGND.
+C1 should close to sensor EVDD and DGND.
+
+===== 2.1 Pin Definition =====
+ OV2640 has 10-bit video port, D[9:0]. For 10-bit RGB raw output, D[9:0] are used. For 8-bit
+YCbCr, 8-bit RGB raw or 8-bit RGB 565 output, only D[9:2] are used.
+   The Href and Hsync signal is on the same pin – Href pin. The function of this pin could be
+selected as either Href function or Hsync function by SCCB setting.
+   The SIO_C and SIO_D bus should have external pull up resistors, the typical value of the pull up
+resistors is about 4.7K.
+   Resetb is active low. There is no internal pull-down/pull-up resistor. It can be controlled by a
+GPIO, or connected to DOVDD using an external pull-up resistor if not used. If Resetb is connected
+to DOVDD, the OV2640 camera module could be reset by SCCB setting.
+
+                                                              ia
+   PWDN is active high. There is no internal pull-down/pull-up resistor. It can be controlled by a
+                                                                 l
+GPIO, or connected to DGND using an external pull-down resistor if not used.
+
+===== 2.2 Power Supply（文字）=====
+                                                id
+If DOVDD uses different power supply than AVDD, then 3 regulators should be used.
+If DOVDD uses the same voltage as AVDD, then only 2 regulators are required. R/C filter is used
+to separate AVDD from DOVDD.
+a. The AGND and DGND should be separate inside module and connected together on phone PCB
+very close to camera module connector.
+
+
+===== 3.2.1 Battery On, Hardware Reset（上电顺序）=====
+3.2.1 Battery On, Hardware Reset
+                                                          nt
+                                               id e
+                                          nf
+                                  Co
+                   V    T
+               O
+t1: from powers on to Reset pull high, >= 3ms
+t2: from Reset pull high to SCCB initialization, >= 3ms
+
+Step 1:
+  Reset is applied to OV2640 camera module.
+
+Step 2:
+   DOVDD, DVDD and AVDD powers are applied. The 3 powers could be applied simultaneously.
+If applied separately, the power on sequence should be DOVDD first, DVDD second and AVDD
+
+
+6                                                                        Company Confidential
+OV2640 Camera Module Hardware Application Notes
+
+last.
+
+Step 3:
+  after 3ms of last power applied, pull high Reset.
+
+===== 第 5 页电源图（看图抄录）=====
+U1（2.8V）: VIN ← VBAT，EN ← CAMERA_ON，VOUT → DOVDD；DOVDD 上 C1 4.7uF 对 DGND
+R1 5（Ω）从 DOVDD 串到 AVDD；AVDD 上 C2 4.7uF 对 AGND
+U2（1.3V）: VIN ← VBAT，EN ← CAMERA_ON，VOUT → DVDD；DVDD 上 C3 4.7uF 对 DGND
+图下注: a. The AGND and DGND should be separate inside module and connected together on phone PCB very close to camera module connector.
+
+===== 第 5 页「OV2640 FLEX 24」脚定义（看图抄录，J1 左侧网络名 / 右侧符号名）=====
+1  STRB   / STRB
+2  AGND   / AGND
+3  SIO_D  / SIO_D
+4  AVDD   / AVDD
+5  SIO_C  / SIO_C
+6  RESETB / RESETB
+7  VSYNC  / VSYNC
+8  PWDN   / PWDN
+9  HREF   / HREF
+10 DVDD   / DVDD
+11 DOVDD  / DOVDD
+12 Y9     / DATA9
+13 XCLK   / XCLK
+14 Y8     / DATA8
+15 DGND   / DGND
+16 Y7     / DATA7
+17 PCLK   / PCLK
+18 Y6     / DATA6
+19 Y2     / DATA2
+20 Y5     / DATA5
+21 Y3     / DATA3
+22 Y4     / DATA4
+23 Y1     / DATA1
+24 Y0     / DATA0
+===== FLEX 24 END

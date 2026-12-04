@@ -1,0 +1,93 @@
+乐鑫 ESP32-S3-EYE 开发板（乐鑫自己的、用 ESP32-S3 接 OV2640 的 24 脚排线摄像头）的三份官方资料：
+A. 主板原理图 ESP32-S3-EYE-MB v2.2（2021-12-01）: https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-EYE-MB_20211201_V2.2.pdf
+   取回 2026-12-04 curl；SHA-256 641383ee88582f4453e5a86cfbcf54d2922b9259ae2f1ca597056ce592ec81c5；4 页。
+   原理图的文字层排得很散（pdftotext 出来位置错乱），下面 A 的内容都是 pdftoppm -r 200 转成图后看图抄录。
+B. esp-who 仓库 idfv5.0 分支 components/modules/camera/who_camera.h: https://raw.githubusercontent.com/espressif/esp-who/idfv5.0/components/modules/camera/who_camera.h
+   取回 2026-12-04；SHA-256 3c53ba07b5bf5807b5d5e71de2ee447a93419a7d52fae3f2a8801aafeb47e7cd；按行原样截取。
+C. esp32-camera 仓库 README: https://raw.githubusercontent.com/espressif/esp32-camera/master/README.md
+   取回 2026-12-04；SHA-256 862f92f6fc654a82b3b1434d0c23265069c411316048fff786c3c58a11754f2a；按行原样截取。
+D. ESP32-S3-EYE Getting Started Guide: https://raw.githubusercontent.com/espressif/esp-who/master/docs/en/get-started/ESP32-S3-EYE_Getting_Started_Guide.md
+   取回 2026-12-04；SHA-256 c7baf4e6d371d22c78001466f623dd106651011779c8819dd3c365ab83a7d78f；按行原样截取。
+
+===== A1. 第 4 页 Camera 区：排线座 J4「FPC_24P_CAM」脚定义（看图抄录：脚号 符号名，左侧接的网络）=====
+1  NC1    （打叉，不接）
+2  AGND   AGND
+3  SDA    I2C_SDA
+4  AVDD   AVDD_2V8
+5  SCL    I2C_SCL
+6  RESET  CAM_RESET
+7  VSYNC  DVP_VSYNC
+8  PWDN   CAM_PWDN
+9  HREF   DVP_HREF
+10 DVDD   DVDD_1V5
+11 DOVDD  DOVDD_2V8
+12 Y9     DVP_Y9
+13 XCLK   XMCLK
+14 Y8     DVP_Y8
+15 DGND   DGND
+16 Y7     DVP_Y7
+17 PCLK   DVP_PCLK
+18 Y6     DVP_Y6
+19 Y2     DVP_Y2
+20 Y5     DVP_Y5
+21 Y3     DVP_Y3
+22 Y4     DVP_Y4
+23 NC2    （打叉，不接）
+24 NC3    （打叉，不接）
+===== J4 END
+J4 的 CAM_RESET 经 R57 10K(1%) 上拉到 DOVDD_2V8；CAM_PWDN 经 R63 10K(1%) 下拉到 DGND。图上注: CAM_RESET: 0:Reset 1:Normal；CAM_PWDN: 0:Normal 1:Sleep。
+（J4 的 PCB 封装有 26 个焊盘，见同一份资料的 PCB 图 PCB_ESP32-S3-EYE_MB_V2.2_20211201.pdf 里 J4x1～J4x26；原理图上没写排线座的料号，所以不知道它是上接还是下接。）
+
+===== A2. 第 4 页 Camera 区：供电（看图抄录）=====
+VDD_2V8 → R46 0(1%) → AVDD_2V8；C34 4.7uF/10V(10%) 对 AGND
+VDD_2V8 → R47 0(1%) → DOVDD_2V8；C35 4.7uF/10V(10%)、C36 0.1uF/10V(10%) 对 DGND
+VDD_1V5 → R48 0(1%) → DVDD_1V5；C37 4.7uF/10V(10%)、C38 0.1uF/10V(10%) 对 DGND
+AGND 和 GND 之间 R61 0(1%)。
+
+===== A3. 第 2 页 Camera supplies（看图抄录）=====
+U8 ME6211C28M5G-N: 1 VIN ← VDD_3V3，3 EN ← VDD_3V3，2 GND，4 NR/FB 不接，5 OUT → VDD_2V8；输入 C43 10uF/16V、C44 0.1uF/10V；输出 C48 0.1uF/10V、C47 10uF/16V
+U7 ME6211C15M5G-N: 1 VIN ← VDD_3V3，3 EN ← VDD_3V3，2 GND，4 NR/FB 不接，5 OUT → VDD_1V5；输入 C45 10uF/16V、C46 0.1uF/10V；输出 C50 0.1uF/10V、C49 10uF/16V
+（板上 3.3 V 由 SY8088AAC 降压芯片给，电感 2.2uH 3A。）
+
+===== A4. 第 4 页 Camera 区：模组 GPIO 到摄像头信号（看图抄录，中间都串 0Ω）=====
+IO4 → R49 → I2C_SDA      IO5 → R50 → I2C_SCL
+IO6 → R51 → DVP_VSYNC    IO7 → R53 → DVP_HREF
+IO15 → R55 → XMCLK       IO13 → R56 → DVP_PCLK
+IO16 → R59 → DVP_Y9      IO17 → R60 → DVP_Y8      IO18 → R64 → DVP_Y7     IO12 → R66 → DVP_Y6
+IO11 → R67 → DVP_Y2      IO10 → R68 → DVP_Y5      IO9 → R69 → DVP_Y3      IO8 → R71 → DVP_Y4
+第 4 页 IMU 区：IO4、IO5 各经 2.2K(1%)（R82、R81）上拉到 VDD_3V3（和 IMU QMA7981 共用这条总线）。
+
+===== B. who_camera.h 里 ESP_S3_EYE 的引脚表（D0～D7 对应排线上的 Y2～Y9）=====
+#elif CONFIG_CAMERA_MODULE_ESP_S3_EYE
+#define CAMERA_MODULE_NAME "ESP-S3-EYE"
+#define CAMERA_PIN_PWDN -1
+#define CAMERA_PIN_RESET -1
+
+#define CAMERA_PIN_VSYNC 6
+#define CAMERA_PIN_HREF 7
+#define CAMERA_PIN_PCLK 13
+#define CAMERA_PIN_XCLK 15
+
+#define CAMERA_PIN_SIOD 4
+#define CAMERA_PIN_SIOC 5
+
+#define CAMERA_PIN_D0 11
+#define CAMERA_PIN_D1 9
+#define CAMERA_PIN_D2 8
+#define CAMERA_PIN_D3 10
+#define CAMERA_PIN_D4 12
+#define CAMERA_PIN_D5 18
+#define CAMERA_PIN_D6 17
+#define CAMERA_PIN_D7 16
+
+
+===== C. esp32-camera README =====
+- Except when using CIF or lower resolution with JPEG, the driver requires PSRAM to be installed and activated.
+- Using YUV or RGB puts a lot of strain on the chip because writing to PSRAM is not particularly fast. The result is that image data might be missing. This is particularly true if WiFi is enabled. If you need RGB data, it is recommended that JPEG is captured and then turned into RGB using `fmt2rgb888` or `fmt2bmp`/`frame2bmp`.
+...
+    .xclk_freq_hz = 20000000,
+
+===== D. Getting Started Guide =====
+| 10  | 3.3 V to 1.5 V LDO       | Power regulator that converts a 3.3 V supply into a 1.5 V output for the camera.|
+| 11  | 3.3 V to 2.8 V LDO       | Power regulator that converts a 3.3 V supply into a 2.8 V output for the camera.|
+The ESP32-S3-EYE board features independent power supplies to the camera and the remaining components. This should reduce noise in the audio signal from module components and improve overall performance of the components.
