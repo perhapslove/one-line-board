@@ -6,18 +6,87 @@
     "friendlyName": "ESP32-S3最小系统板",
     "description": "板子阶梯第 2 级：ESP32-S3 最小系统板，Type-C 供电和下载，复位键、下载键，引出常用引脚"
   },
-  "schematic": { "stub": 20 },
+  "schematic": {
+    "stub": 20
+  },
   "pcb": {
-    "outline_mil": [0, 0, 1320, 2050]
+    "outline_mil": [
+      0,
+      0,
+      1320,
+      2050
+    ],
+    "keepouts": [
+      {
+        "name": "J1-hole-left-top",
+        "layer": "top",
+        "rect_mil": [
+          527,
+          209,
+          565,
+          248
+        ],
+        "rules": [
+          "no-wire"
+        ],
+        "note": "Type-C 座的定位孔（不镀铜的通孔，读回的外形约 28.6 mil 见方，右边那个在 x 759.5~788.1、y 214.1~242.7，左边那个按座子中心线对称）周围不走线。换成极速布线引擎后才需要：它把 VBUS、GND 的线贴着这两个孔走，DRC 报线到孔的间距错误。矩形是孔的外形外扩约 4.5 mil，按 J1 摆在 (660,177) 算的，挪了 J1 要跟着改"
+      },
+      {
+        "name": "J1-hole-left-bottom",
+        "layer": "bottom",
+        "rect_mil": [
+          527,
+          209,
+          565,
+          248
+        ],
+        "rules": [
+          "no-wire"
+        ],
+        "note": "Type-C 座的定位孔（不镀铜的通孔，读回的外形约 28.6 mil 见方，右边那个在 x 759.5~788.1、y 214.1~242.7，左边那个按座子中心线对称）周围不走线。换成极速布线引擎后才需要：它把 VBUS、GND 的线贴着这两个孔走，DRC 报线到孔的间距错误。矩形是孔的外形外扩约 4.5 mil，按 J1 摆在 (660,177) 算的，挪了 J1 要跟着改"
+      },
+      {
+        "name": "J1-hole-right-top",
+        "layer": "top",
+        "rect_mil": [
+          755,
+          209,
+          793,
+          248
+        ],
+        "rules": [
+          "no-wire"
+        ],
+        "note": "Type-C 座的定位孔（不镀铜的通孔，读回的外形约 28.6 mil 见方，右边那个在 x 759.5~788.1、y 214.1~242.7，左边那个按座子中心线对称）周围不走线。换成极速布线引擎后才需要：它把 VBUS、GND 的线贴着这两个孔走，DRC 报线到孔的间距错误。矩形是孔的外形外扩约 4.5 mil，按 J1 摆在 (660,177) 算的，挪了 J1 要跟着改"
+      },
+      {
+        "name": "J1-hole-right-bottom",
+        "layer": "bottom",
+        "rect_mil": [
+          755,
+          209,
+          793,
+          248
+        ],
+        "rules": [
+          "no-wire"
+        ],
+        "note": "Type-C 座的定位孔（不镀铜的通孔，读回的外形约 28.6 mil 见方，右边那个在 x 759.5~788.1、y 214.1~242.7，左边那个按座子中心线对称）周围不走线。换成极速布线引擎后才需要：它把 VBUS、GND 的线贴着这两个孔走，DRC 报线到孔的间距错误。矩形是孔的外形外扩约 4.5 mil，按 J1 摆在 (660,177) 算的，挪了 J1 要跟着改"
+      }
+    ]
   },
   "routing": {
     "gndNet": "GND",
     "gndByPour": true,
     "optimization": 1,
     "maxAttempts": 3,
-    "powerNets": ["3V3", "VBUS"],
+    "powerNets": [
+      "3V3",
+      "VBUS"
+    ],
     "powerWidth_mil": 20,
-    "fallbackWidth_mil": 10
+    "fallbackWidth_mil": 10,
+    "engine": "ultra-fast"
   },
   "checks": [
     {
@@ -26,8 +95,13 @@
       "stage": "schematic",
       "type": "python",
       "script": "checks/gate2-u2-official-pins.py",
-      "args": ["evidence/official/espressif-wroom1-datasheet-v1.8-excerpts.txt", "outputs/netlist/netlist-jlceda.json", "U2",
-               "--allow", "41:EPAD=GND"],
+      "args": [
+        "evidence/official/espressif-wroom1-datasheet-v1.8-excerpts.txt",
+        "outputs/netlist/netlist-jlceda.json",
+        "U2",
+        "--allow",
+        "41:EPAD=GND"
+      ],
       "evidence": "evidence/gate2-symbol-vs-official.txt",
       "note": "第 41 脚官方叫 EPAD、库里叫 GND，功能一栏写的都是接地；人看过原文后登记为只是叫法不同"
     },
@@ -37,8 +111,19 @@
       "stage": "pcb",
       "type": "eda",
       "script": "checks/antenna-keepout-check.js",
-      "args": { "module": "U2", "antenna": { "halfW": 354.33, "y0": 407.69, "y1": 645.47 } },
-      "numbers": ["copperInAntennaZone", "antennaOutsideBoard", "antennaStartsAboveBoardTopBy_mil"]
+      "args": {
+        "module": "U2",
+        "antenna": {
+          "halfW": 354.33,
+          "y0": 407.69,
+          "y1": 645.47
+        }
+      },
+      "numbers": [
+        "copperInAntennaZone",
+        "antennaOutsideBoard",
+        "antennaStartsAboveBoardTopBy_mil"
+      ]
     }
   ],
   "unverified": [

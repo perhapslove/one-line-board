@@ -20,7 +20,7 @@
  "pourOutlineMaxY": 2050.1,
  "pourOutlineInsideBoard": true,
  "pours": 2,
- "maxLineOrViaCopperY": 2009.36,
+ "maxLineOrViaCopperY": 2015.65,
  "maxPadCenterY": 2004.4,
  "copperInAntennaZone": 0,
  "hits": [],
