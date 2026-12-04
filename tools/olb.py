@@ -785,7 +785,9 @@ def cmd_search(o):
         print(f"== {g['wd']}：{g.get('n', 0)} 条" + (f"（出错：{g['err']}）" if g.get("err") else ""))
         for d in g.get("devices") or []:
             op = d.get("other") or {}
-            print(f"  {d['name']:<32} {op.get('Supplier Part', ''):<10} {op.get('Manufacturer', ''):<16} 封装 {d.get('fp')}  {op.get('JLCPCB Part Class', '')}")
+            lcsc = op.get("Supplier Part", "")
+            fake = "  ← C99 开头是社区伪编号，不是真料号，别用" if lcsc.startswith("C99") and len(lcsc) >= 10 else ""
+            print(f"  {d['name']:<32} {lcsc:<10} {op.get('Manufacturer', ''):<16} 封装 {d.get('fp')}  {op.get('JLCPCB Part Class', '')}{fake}")
     return 0
 
 
