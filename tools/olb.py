@@ -7,6 +7,7 @@
   python3 tools/olb.py steps                            列出全部步骤
   python3 tools/olb.py search "AP2112K-3.3TRG1"         到编辑器元件库里搜料
   python3 tools/olb.py libpins C51118 C967633           读元件库里几颗料的符号引脚表（写连接表之前先看一眼）
+  python3 tools/olb.py libfp C5656610                   读元件库里几颗料的封装焊盘：大小、有没有孔、孔镀不镀铜（布局之前先看一眼）
   python3 tools/olb.py pins <板子目录> U1               读工程里一颗器件的型号、封装、每只脚接到哪
   python3 tools/olb.py compare <板子目录> U1 --lcsc C47773   给一颗候选替代料，逐脚比对
   python3 tools/olb.py samepinout <questions.jsonl>     用 SamePinout 考题回归逐脚比对的判定
@@ -457,8 +458,9 @@ class Runner:
     def step_pcb_place(self):
         place = self.b.load("pcb-layout.json")["place"]
         keepouts = self.b.cfg["pcb"].get("keepouts") or []
-        v = self.invoke("12-pcb-place.js", {"place": place, "board": self.outline(), "drawOutline": True, "reset": True, "keepouts": keepouts},
-                        raw="08-pcb-place", timeout_ms=180000)
+        holes = self.b.cfg["pcb"].get("holes") or []
+        v = self.invoke("12-pcb-place.js", {"place": place, "board": self.outline(), "drawOutline": True, "reset": True, "keepouts": keepouts,
+                                            "holes": holes}, raw="08-pcb-place", timeout_ms=180000)
         ol = self.outline()
         nums = {"moved": v["moved"], "wanted": len(place), "missingInLayout": len(v["missing"]), "notOnPcb": len(v["notOnPcb"]),
                 "board_mm": f"{(ol[2] - ol[0]) * MIL:.2f} x {(ol[3] - ol[1]) * MIL:.2f}", "cleared": v.get("cleared")}
@@ -469,8 +471,14 @@ class Runner:
                        nums, ["_raw/08-pcb-place.json"])
         if keepouts and (v.get("keepoutErrors") or len(v.get("keepouts") or []) != len(keepouts)):
             raise Fail(f"board.json 里配了 {len(keepouts)} 块禁止区域，只建出 {len(v.get('keepouts') or [])} 块："
-                       f"{json.dumps(v.get('keepoutErrors'), ensure_ascii=False)[:300]}。检查 pcb.keepouts 每一项的 layer、rules、ref 或 rect_mil。",
+                       f"{json.dumps(v.get('keepoutErrors'), ensure_ascii=False)[:300]}。检查 pcb.keepouts 每一项的 layer、rules、ref、pad 或 rect_mil。",
                        nums, ["_raw/08-pcb-place.json"])
+        if holes:
+            nums.update(holesWanted=len(holes), holesMade=len(v.get("holes") or []), holesRemovedFirst=v.get("holesRemoved"))
+            if v.get("holeErrors") or len(v.get("holes") or []) != len(holes):
+                raise Fail(f"board.json 里配了 {len(holes)} 个要开的孔，只建出 {len(v.get('holes') or [])} 个："
+                           f"{json.dumps(v.get('holeErrors'), ensure_ascii=False)[:300]}。检查 pcb.holes 每一项的 pad（写成 位号.焊盘号）和 diameter_mil。",
+                           nums, ["_raw/08-pcb-place.json"])
         return {"numbers": nums, "evidence": ["_raw/08-pcb-place.json"]}
 
     def step_route(self):
@@ -856,6 +864,34 @@ def cmd_libpins(o):
     return 0
 
 
+def cmd_libfp(o):
+    """读元件库里几颗料的封装：每个焊盘的编号、大小、层、有没有孔、孔镀不镀铜（只读）。
+    为什么要有它（04 板）：底部进音的麦克风要在板上开进音孔，要先知道封装自带不带这个孔；
+    接口座上的孔镀不镀铜，决定了极速布线引擎会不会贴着它走线（02、03 板的 Type-C 定位孔）。这些在布局之前就该知道。"""
+    def fn(eda, sid):
+        out = []
+        for c in o.lcsc:
+            r = eda.invoke(sid, os.path.join(EDA, "21-lib-footprint-pads.js"), {"lcsc": c}, 120000)
+            if not r.get("ok"):
+                return r
+            out.append(r["value"])
+        return {"ok": True, "value": out}
+    r = with_session(None, fn)
+    if not r.get("ok"):
+        raise Fail(f"元件库里读不出封装：{(r.get('error') or {}).get('message')}")
+    if o.json:
+        print(json.dumps(r["value"], ensure_ascii=False, indent=1))
+        return 0
+    for v in r["value"]:
+        holes = [q for q in v["pads"] if q.get("hole")]
+        print(f"== {v['device']}（立创编号 {v.get('lcsc')}），封装 {v.get('footprint')}，{len(v['pads'])} 个焊盘，"
+              f"带孔的 {len(holes)} 个（其中不镀铜的 {sum(1 for q in holes if not q.get('plated'))} 个）。单位 mil，封装自身坐标")
+        for q in v["pads"]:
+            hole = f"  孔 {q['hole']} {q.get('holeDiameter')}{'（镀铜）' if q.get('plated') else '（不镀铜）'}" if q.get("hole") else ""
+            print(f"   焊盘 {q['pad']:<4} {q['shape']:<8} 中心 ({q['x']}, {q['y']})  {q['w']} x {q['h']}  转 {q['rot']}  层 {q['layers']}{hole}")
+    return 0
+
+
 def read_part(board, ref, offline):
     """读工程里一颗器件：型号、封装、每只脚的名字和网络。默认通过编辑器命令行现读；--offline 读已导出的网表文件。"""
     if offline:
@@ -984,6 +1020,10 @@ def main():
     p.add_argument("lcsc", nargs="+", help="立创编号，C 开头，可以给多个")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_libpins)
+    p = sub.add_parser("libfp", help="读元件库里几颗料的封装焊盘：大小、层、有没有孔、孔镀不镀铜（按立创编号）")
+    p.add_argument("lcsc", nargs="+", help="立创编号，C 开头，可以给多个")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_libfp)
     p = sub.add_parser("pins", help="读工程里一颗器件的型号、封装和每只脚的连接")
     p.add_argument("board")
     p.add_argument("ref")

@@ -89,8 +89,25 @@ def check_board(bdir):
         rect = k.get("rect_mil")
         if rect is not None and not (isinstance(rect, list) and len(rect) == 4 and all(isinstance(v, (int, float)) for v in rect) and rect[2] > rect[0] and rect[3] > rect[1]):
             E(f"board.json：禁止区域 {name} 的 rect_mil 要写成 [x0, y0, x1, y1]")
-        if rect is None and not k.get("ref"):
-            E(f"board.json：禁止区域 {name} 要么写 ref（围着哪颗器件），要么写 rect_mil（直接给矩形）")
+        if rect is None and not k.get("ref") and not k.get("pad"):
+            E(f"board.json：禁止区域 {name} 要写 ref（围着哪颗器件）、pad（以哪只焊盘为中心，配 half_mil）或 rect_mil（直接给矩形）三者之一")
+        if k.get("pad") is not None and not (re.fullmatch(r"[A-Za-z]+[0-9]+\.[A-Za-z0-9]+", str(k["pad"])) and isinstance(k.get("half_mil"), (int, float)) and k["half_mil"] > 0):
+            E(f"board.json：禁止区域 {name} 的 pad 要写成 位号.焊盘号（如 U3.3），并配一个大于 0 的 half_mil")
+    holes = (cfg.get("pcb") or {}).get("holes") or []
+    if not isinstance(holes, list):
+        E("board.json：pcb.holes 要写成列表")
+        holes = []
+    for h in holes:
+        hn = h.get("name", "?") if isinstance(h, dict) else "?"
+        if not isinstance(h, dict) or not h.get("name"):
+            E("board.json：pcb.holes 的每一项要是对象，并且有 name")
+            continue
+        if not re.fullmatch(r"[A-Za-z]+[0-9]+\.[A-Za-z0-9]+", str(h.get("pad", ""))):
+            E(f"board.json：孔 {hn} 的 pad 要写成 位号.焊盘号（如 U3.3）：孔心放在这只焊盘的中心")
+        if not (isinstance(h.get("diameter_mil"), (int, float)) and h["diameter_mil"] > 0):
+            E(f"board.json：孔 {hn} 要写 diameter_mil（孔径，单位 mil，大于 0）")
+        if not isinstance(h.get("plated", False), bool):
+            E(f"board.json：孔 {hn} 的 plated 只能是 true 或 false")
     rt = cfg.get("routing") or {}
     for k, t in (("gndNet", str), ("gndByPour", bool), ("powerNets", list)):
         if not isinstance(rt.get(k), t):
@@ -147,6 +164,11 @@ def check_board(bdir):
     for k in keepouts:
         if isinstance(k, dict) and k.get("ref") and k["ref"] not in refset:
             E(f"board.json：禁止区域 {k.get('name')} 围着的器件 {k['ref']} 不在 parts.json 里")
+        if isinstance(k, dict) and k.get("pad") and str(k["pad"]).split(".")[0] not in refset:
+            E(f"board.json：禁止区域 {k.get('name')} 用到的器件 {str(k['pad']).split('.')[0]} 不在 parts.json 里")
+    for h in holes:
+        if isinstance(h, dict) and h.get("pad") and str(h["pad"]).split(".")[0] not in refset:
+            E(f"board.json：孔 {h.get('name')} 用到的器件 {str(h['pad']).split('.')[0]} 不在 parts.json 里")
 
     # ---- nets.json
     if not isinstance(nets, dict) or not nets:

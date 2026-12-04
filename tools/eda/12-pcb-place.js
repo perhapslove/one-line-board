@@ -6,6 +6,8 @@
 //   每次跑这一步都先把 PCB 上已有的禁止区域全部删掉，再按表重建（和 reset 清走线、铺铜是一个意思：这一步之后板上只有表里写的东西）。
 //   踩过的坑：本想只删名字以 olb: 开头的。实测区域建出来时名字读得到，之后用 getAll 再读，名字是空的，按名字认不出自己建的，
 //   结果每重跑一次就多叠一份（03 板跑了 5 次，叠了 10 块）。所以改成全删。封装自带的区域不在 getAll 的返回里，不受影响。
+//   第三种写法（04 板加的）：{"pad":"U3.3","half_mil":14}，以那只焊盘的中心为中心的正方形。
+// holes（可选，04 板加的）：板上自己开的孔，见下面「板上自己开的孔」。
 const p = await eda.dmt_Project.getCurrentProjectInfo();
 if (!p) throw new Error('没有当前工程');
 const b = p.data.find(d => d.itemType === 'Board');
@@ -45,6 +47,29 @@ for (const c of await eda.pcb_PrimitiveComponent.getAll()) {
     bbox: bb && [r(bb.minX), r(bb.minY), r(bb.maxX), r(bb.maxY)],
     pads: pads.map(q => [q.getState_PadNumber(), q.getState_Net(), r(q.getState_X()), r(q.getState_Y())]) });
 }
+// 「某颗器件的某号焊盘」的中心：同一个号有好几块焊盘时（04 板麦克风的接地环是 4 段拼成的）取它们的平均位置。
+const padCenter = (spec) => {
+  const [ref, num] = String(spec).split('.');
+  const c = out.list.find(q => q.ref === ref); if (!c) return null;
+  const ps = c.pads.filter(q => String(q[0]) === num); if (!ps.length) return null;
+  return [ps.reduce((s, q) => s + q[2], 0) / ps.length, ps.reduce((s, q) => s + q[3], 0) / ps.length];
+};
+// 板上自己开的孔（04 板加的）：pcb.holes 每项 {"name":"…","pad":"U3.3","diameter_mil":24,"plated":false}，孔心落在那颗器件那号焊盘的中心。
+//   用处：底部进音的麦克风，封装里没有进音孔，要在它的进音口正下方开一个不镀铜的孔。孔是一个「没有铜环、孔径等于焊盘大小」的独立焊盘。
+//   每次跑这一步都先删掉上一次建的（焊盘编号以 olb- 开头的独立焊盘），再按表重建，所以挪了器件孔会跟着走。
+out.holesRemoved = 0; out.holes = []; out.holeErrors = [];
+const oldHoles = (await eda.pcb_PrimitivePad.getAll()).filter(q => String(q.getState_PadNumber() || '').startsWith('olb-')).map(q => q.getState_PrimitiveId());
+if (oldHoles.length) { await eda.pcb_PrimitivePad.delete(oldHoles); out.holesRemoved = oldHoles.length; }
+for (const h of __CLI__.args.holes || []) {
+  const at = padCenter(h.pad); const d = h.diameter_mil;
+  if (!at || !(d > 0)) { out.holeErrors.push({ name: h.name, e: '找不到 ' + h.pad + ' 这只焊盘，或孔径没写' }); continue; }
+  try {
+    const g = await eda.pcb_PrimitivePad.create(12, 'olb-' + h.name, at[0], at[1], 0, ['ELLIPSE', d, d], '', ['ROUND', d], 0, 0, 0, !!h.plated, 0);
+    if (!g) throw new Error('create 返回空');
+    out.holes.push({ name: h.name, id: g.getState_PrimitiveId(), padNumber: g.getState_PadNumber(), x: r(g.getState_X()), y: r(g.getState_Y()),
+      hole: g.getState_Hole(), plated: g.getState_Metallization(), layer: g.getState_Layer() });
+  } catch (e) { out.holeErrors.push({ name: h.name, e: String(e && e.message || e) }); }
+}
 // 禁止区域：器件挪到位以后再建（要用到挪完之后的外形范围）
 const RULE = { 'no-component': 2, 'no-wire': 5, 'no-fill': 6, 'no-pour': 7 }; const LAYER = { top: 1, bottom: 2 };
 const oldRegions = (await eda.pcb_PrimitiveRegion.getAll()).map(q => q.getState_PrimitiveId());
@@ -52,6 +77,10 @@ if (oldRegions.length) await eda.pcb_PrimitiveRegion.delete(oldRegions);
 out.keepoutsRemoved = oldRegions.length; out.keepouts = []; out.keepoutErrors = [];
 for (const k of keepouts || []) {
   let rect = k.rect_mil;
+  if (!rect && k.pad) {   // 以某只焊盘的中心为中心、边长 2 × half_mil 的正方形（04 板：围着麦克风进音孔）
+    const at = padCenter(k.pad); const hh = k.half_mil || 0;
+    if (at && hh > 0) rect = [at[0] - hh, at[1] - hh, at[0] + hh, at[1] + hh];
+  }
   if (!rect && k.ref) {
     const c = out.list.find(q => q.ref === k.ref); const m = k.margin_mil || 0;
     if (c && c.bbox) rect = [c.bbox[0] - m, c.bbox[1] - m, c.bbox[2] + m, c.bbox[3] + m];
