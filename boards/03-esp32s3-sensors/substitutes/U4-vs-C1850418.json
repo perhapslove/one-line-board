@@ -1,0 +1,204 @@
+{
+ "board": "03-esp32s3-sensors",
+ "designator": "U4",
+ "original": {
+  "device": "LSM6DS3TR-C",
+  "manufacturer": "ST(意法半导体)",
+  "lcsc": "C967633",
+  "footprint": "LGA-14_L3.0-W2.5-P0.50-TL",
+  "source": "编辑器命令行现读（SCH_Netlist.getNetlist）"
+ },
+ "candidate": {
+  "device": "ICM-42688-P",
+  "manufacturer": "TDK InvenSense(应美盛)",
+  "lcsc": "C1850418",
+  "footprint": "LGA-14_L3.0-W2.5-P0.50-TL",
+  "source": "编辑器元件库现读（LIB_Device + LIB_Symbol.getGeometry）"
+ },
+ "rule": "引脚名转大写、去掉空白后逐脚比，别的字符都算数，不用别名表（同 SamePinout）",
+ "verdict": "引脚排列不同",
+ "same_pinout": false,
+ "different_pins": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "7",
+  "9",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14"
+ ],
+ "footprint_name_same": true,
+ "rows": [
+  {
+   "pin": "1",
+   "original": "SDO/SA0",
+   "candidate": "AP_SDO/AP_AD0",
+   "same": false,
+   "net": "GND"
+  },
+  {
+   "pin": "2",
+   "original": "SDx",
+   "candidate": "RESV",
+   "same": false,
+   "net": "GND"
+  },
+  {
+   "pin": "3",
+   "original": "SCx",
+   "candidate": "RESV",
+   "same": false,
+   "net": "GND"
+  },
+  {
+   "pin": "4",
+   "original": "INT1",
+   "candidate": "INT1/INT",
+   "same": false,
+   "net": "IMU_INT1"
+  },
+  {
+   "pin": "5",
+   "original": "VDDIO",
+   "candidate": "VDDIO",
+   "same": true,
+   "net": "3V3"
+  },
+  {
+   "pin": "6",
+   "original": "GND",
+   "candidate": "GND",
+   "same": true,
+   "net": "GND"
+  },
+  {
+   "pin": "7",
+   "original": "GND",
+   "candidate": "RESV",
+   "same": false,
+   "net": "GND"
+  },
+  {
+   "pin": "8",
+   "original": "VDD",
+   "candidate": "VDD",
+   "same": true,
+   "net": "3V3"
+  },
+  {
+   "pin": "9",
+   "original": "INT2",
+   "candidate": "INT2/FSYNC/CLKIN",
+   "same": false,
+   "net": ""
+  },
+  {
+   "pin": "10",
+   "original": "NC",
+   "candidate": "RESV",
+   "same": false,
+   "net": ""
+  },
+  {
+   "pin": "11",
+   "original": "NC",
+   "candidate": "RESV",
+   "same": false,
+   "net": ""
+  },
+  {
+   "pin": "12",
+   "original": "CS",
+   "candidate": "AP_CS",
+   "same": false,
+   "net": "3V3"
+  },
+  {
+   "pin": "13",
+   "original": "SCL",
+   "candidate": "AP_SCL/AP_SCLK",
+   "same": false,
+   "net": "SCL"
+  },
+  {
+   "pin": "14",
+   "original": "SDA",
+   "candidate": "AP_SDA/AP_SDIO/AP_SDI",
+   "same": false,
+   "net": "SDA"
+  }
+ ],
+ "to_change": [
+  {
+   "pin": "1",
+   "original": "SDO/SA0",
+   "candidate": "AP_SDO/AP_AD0",
+   "net_in_project": "GND"
+  },
+  {
+   "pin": "2",
+   "original": "SDx",
+   "candidate": "RESV",
+   "net_in_project": "GND"
+  },
+  {
+   "pin": "3",
+   "original": "SCx",
+   "candidate": "RESV",
+   "net_in_project": "GND"
+  },
+  {
+   "pin": "4",
+   "original": "INT1",
+   "candidate": "INT1/INT",
+   "net_in_project": "IMU_INT1"
+  },
+  {
+   "pin": "7",
+   "original": "GND",
+   "candidate": "RESV",
+   "net_in_project": "GND"
+  },
+  {
+   "pin": "9",
+   "original": "INT2",
+   "candidate": "INT2/FSYNC/CLKIN",
+   "net_in_project": "（没接）"
+  },
+  {
+   "pin": "10",
+   "original": "NC",
+   "candidate": "RESV",
+   "net_in_project": "（没接）"
+  },
+  {
+   "pin": "11",
+   "original": "NC",
+   "candidate": "RESV",
+   "net_in_project": "（没接）"
+  },
+  {
+   "pin": "12",
+   "original": "CS",
+   "candidate": "AP_CS",
+   "net_in_project": "3V3"
+  },
+  {
+   "pin": "13",
+   "original": "SCL",
+   "candidate": "AP_SCL/AP_SCLK",
+   "net_in_project": "SCL"
+  },
+  {
+   "pin": "14",
+   "original": "SDA",
+   "candidate": "AP_SDA/AP_SDIO/AP_SDI",
+   "net_in_project": "SDA"
+  }
+ ],
+ "not_claimed": "本工具只比引脚号和引脚名，结论只有「引脚排列相同 / 不同」。它不判断电气参数、封装尺寸、功能是否等价，不断言「可以直接替换」。"
+}

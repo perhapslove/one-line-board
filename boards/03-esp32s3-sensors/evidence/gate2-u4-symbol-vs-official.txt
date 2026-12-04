@@ -1,0 +1,15 @@
+ 1  官方=SDO/SA0  库符号=SDO/SA0  一致  官方功能: （功能说明在 PDF 里折到了上下行）
+ 2  官方=SDx      库符号=SDx      一致  官方功能: Connect to VDDIO or GND                I2C serial data maste
+ 3  官方=SCx      库符号=SCx      一致  官方功能: Connect to VDDIO or GND                I2C serial clock mast
+ 4  官方=INT1     库符号=INT1     一致  官方功能: Programmable interrupt 1
+ 5  官方=VDDIO    库符号=VDDIO    一致  官方功能: Power supply for I/O pins
+ 6  官方=GND      库符号=GND      一致  官方功能: 0 V supply
+ 7  官方=GND      库符号=GND      一致  官方功能: 0 V supply
+ 8  官方=VDD      库符号=VDD      一致  官方功能: Power supply
+ 9  官方=INT2     库符号=INT2     一致  官方功能: （功能说明在 PDF 里折到了上下行）
+10  官方=NC       库符号=NC       一致  官方功能: Leave unconnected
+11  官方=NC       库符号=NC       一致  官方功能: Leave unconnected
+12  官方=CS       库符号=CS       一致  官方功能: communication enabled; 0: SPI          enabled;
+13  官方=SCL      库符号=SCL      一致  官方功能: （功能说明在 PDF 里折到了上下行）
+14  官方=SDA      库符号=SDA      一致  官方功能: （功能说明在 PDF 里折到了上下行）
+U4（lsm6ds3tr-c）：官方表解析出 14 脚 | 库符号 14 脚 | 一致 14 | 不一致 0（其中已登记 0，没登记 0）

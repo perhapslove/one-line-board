@@ -1,0 +1,118 @@
+{
+ "problems": [
+  "铜皮的形状没读明白（没有铺铜、有不认识的图形，或在板上别处也找不到铜），不能据此说传感器下面没有铜",
+  "U3 正下方有 2 处不该有的铜"
+ ],
+ "distances_mm": {
+  "U3-U1": 26.38,
+  "U3-U2外形": 42.02
+ },
+ "minDistanceToHeat_mm": 26.38,
+ "caps_mm": {
+  "C6→U3.2": 3.46,
+  "C7→U4.8": 2.31,
+  "C8→U4.5": 1.61
+ },
+ "maxCapDistance_mm": 3.46,
+ "noCopperZone_mil": {
+  "x0": 107.05,
+  "y0": 107.05,
+  "x1": 252.87,
+  "y1": 232.96
+ },
+ "poured": {
+  "pieces": 0,
+  "fills": 0,
+  "rings": 0,
+  "unknownTokens": 0,
+  "samplePointsPerLayer": 169,
+  "pointsInCopper": {
+   "top": 0,
+   "bottom": 0
+  },
+  "sanityPointsInCopperElsewhere": {
+   "top": 0,
+   "bottom": 0
+  }
+ },
+ "copperUnderSensor": 2,
+ "hits": [
+  {
+   "type": "顶层走线（不是接到传感器自己焊盘的）",
+   "net": "3V3"
+  },
+  {
+   "type": "顶层走线（不是接到传感器自己焊盘的）",
+   "net": "3V3"
+  }
+ ],
+ "regions": [
+  {
+   "layer": 1,
+   "rules": [
+    7
+   ]
+  },
+  {
+   "layer": 2,
+   "rules": [
+    5,
+    7
+   ]
+  },
+  {
+   "layer": 1,
+   "rules": [
+    7
+   ]
+  },
+  {
+   "layer": 2,
+   "rules": [
+    5,
+    7
+   ]
+  },
+  {
+   "layer": 1,
+   "rules": [
+    7
+   ]
+  },
+  {
+   "layer": 2,
+   "rules": [
+    5,
+    7
+   ]
+  },
+  {
+   "layer": 1,
+   "rules": [
+    7
+   ]
+  },
+  {
+   "layer": 2,
+   "rules": [
+    5,
+    7
+   ]
+  },
+  {
+   "layer": 1,
+   "rules": [
+    7
+   ]
+  },
+  {
+   "layer": 2,
+   "rules": [
+    5,
+    7
+   ]
+  }
+ ],
+ "problemCount": 2,
+ "pass": false
+}

@@ -1,0 +1,7 @@
+ 1  官方=NC       库符号=NC       一致  官方功能: Remain suspended
+ 2  官方=VDD      库符号=VDD      一致  官方功能: Power supply voltage
+ 3  官方=SCL      库符号=SCL      一致  官方功能: Serial clock
+ 4  官方=SDA      库符号=SDA      一致  官方功能: Serial data, bidirectional
+ 5  官方=GND      库符号=GND      一致  官方功能: Power ground
+ 6  官方=NC       库符号=NC       一致  官方功能: Remain suspended
+U3（aht20）：官方表解析出 6 脚 | 库符号 6 脚 | 一致 6 | 不一致 0（其中已登记 0，没登记 0）

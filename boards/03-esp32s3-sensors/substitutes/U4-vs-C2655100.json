@@ -1,0 +1,141 @@
+{
+ "board": "03-esp32s3-sensors",
+ "designator": "U4",
+ "original": {
+  "device": "LSM6DS3TR-C",
+  "manufacturer": "ST(意法半导体)",
+  "lcsc": "C967633",
+  "footprint": "LGA-14_L3.0-W2.5-P0.50-TL",
+  "source": "编辑器命令行现读（SCH_Netlist.getNetlist）"
+ },
+ "candidate": {
+  "device": "LSM6DSOTR",
+  "manufacturer": "ST(意法半导体)",
+  "lcsc": "C2655100",
+  "footprint": "LGA-14_L3.0-W2.5-P0.50-TL",
+  "source": "编辑器元件库现读（LIB_Device + LIB_Symbol.getGeometry）"
+ },
+ "rule": "引脚名转大写、去掉空白后逐脚比，别的字符都算数，不用别名表（同 SamePinout）",
+ "verdict": "引脚排列不同",
+ "same_pinout": false,
+ "different_pins": [
+  "10",
+  "11"
+ ],
+ "footprint_name_same": true,
+ "rows": [
+  {
+   "pin": "1",
+   "original": "SDO/SA0",
+   "candidate": "SDO/SA0",
+   "same": true,
+   "net": "GND"
+  },
+  {
+   "pin": "2",
+   "original": "SDx",
+   "candidate": "SDX",
+   "same": true,
+   "net": "GND"
+  },
+  {
+   "pin": "3",
+   "original": "SCx",
+   "candidate": "SCX",
+   "same": true,
+   "net": "GND"
+  },
+  {
+   "pin": "4",
+   "original": "INT1",
+   "candidate": "INT1",
+   "same": true,
+   "net": "IMU_INT1"
+  },
+  {
+   "pin": "5",
+   "original": "VDDIO",
+   "candidate": "VDDIO",
+   "same": true,
+   "net": "3V3"
+  },
+  {
+   "pin": "6",
+   "original": "GND",
+   "candidate": "GND",
+   "same": true,
+   "net": "GND"
+  },
+  {
+   "pin": "7",
+   "original": "GND",
+   "candidate": "GND",
+   "same": true,
+   "net": "GND"
+  },
+  {
+   "pin": "8",
+   "original": "VDD",
+   "candidate": "VDD",
+   "same": true,
+   "net": "3V3"
+  },
+  {
+   "pin": "9",
+   "original": "INT2",
+   "candidate": "INT2",
+   "same": true,
+   "net": ""
+  },
+  {
+   "pin": "10",
+   "original": "NC",
+   "candidate": "OCS_AUX",
+   "same": false,
+   "net": ""
+  },
+  {
+   "pin": "11",
+   "original": "NC",
+   "candidate": "SDO_AUX",
+   "same": false,
+   "net": ""
+  },
+  {
+   "pin": "12",
+   "original": "CS",
+   "candidate": "CS",
+   "same": true,
+   "net": "3V3"
+  },
+  {
+   "pin": "13",
+   "original": "SCL",
+   "candidate": "SCL",
+   "same": true,
+   "net": "SCL"
+  },
+  {
+   "pin": "14",
+   "original": "SDA",
+   "candidate": "SDA",
+   "same": true,
+   "net": "SDA"
+  }
+ ],
+ "to_change": [
+  {
+   "pin": "10",
+   "original": "NC",
+   "candidate": "OCS_AUX",
+   "net_in_project": "（没接）"
+  },
+  {
+   "pin": "11",
+   "original": "NC",
+   "candidate": "SDO_AUX",
+   "net_in_project": "（没接）"
+  }
+ ],
+ "not_claimed": "本工具只比引脚号和引脚名，结论只有「引脚排列相同 / 不同」。它不判断电气参数、封装尺寸、功能是否等价，不断言「可以直接替换」。"
+}

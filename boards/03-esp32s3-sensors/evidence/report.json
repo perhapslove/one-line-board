@@ -1,0 +1,313 @@
+{
+ "board": "03-esp32s3-sensors",
+ "prompt": "在第 2 级那块 ESP32-S3 最小系统板的基础上，加上一颗温湿度传感器和一颗六轴运动传感器，都走 I2C。",
+ "client": {
+  "cli": "lceda-pro",
+  "version": "4.1.123",
+  "mode": "HALF_OFFLINE"
+ },
+ "lastRun": {
+  "started": "2026-12-04T20:33:57",
+  "finished": "2026-12-04T20:33:58",
+  "steps": [
+   "detect"
+  ],
+  "fresh": false,
+  "stoppedAt": null,
+  "why": null
+ },
+ "allGatesPassed": false,
+ "missingSteps": [
+  "widen",
+  "pour",
+  "route-gnd",
+  "export",
+  "shots"
+ ],
+ "failedSteps": [
+  "route",
+  "drc",
+  "checks-pcb"
+ ],
+ "unverified": [
+  "这块板没走通：PCB 自动布线换了三版布局都没布通，没有走线、没有铺铜、没过 DRC、没有生产文件；电路没仿真、没打样、没人复核",
+  "AHT20 的 10 µF 滤波电容接在串联电阻靠传感器的一侧，官方参考电路图上画在靠电源的一侧，是我的判断，没人复核",
+  "PCB 阶段的两项板级检查没有在布完的板上跑过；传感器摆放检查里读铜皮形状的那段代码从没在有铜皮的板上跑过",
+  "禁止区域（温湿度传感器周围不铺铜、底下不走线）建出来了，但铺铜和布线器认不认它们没有验证",
+  "（沿自第 2 级）Type-C 座（C2765186）的厂家图纸没核到，接口伸出板边 0.5 mm 是按封装外形定的",
+  "（沿自第 2 级）轻触按键（C318884）内部哪两只脚相连没核到，所以只接了对角两只脚",
+  "（沿自第 2 级）LED 的压降和亮度没核，限流电阻 1 kΩ 是保守取值",
+  "I2C 规范原文（NXP UM10204）没取到（官网地址 404）；上升时间、低电平电压这几个数用的是 TI 应用报告 SLVA689A 里转述的",
+  "总线电容没有实测也没有估算依据；上拉取 4.7 kΩ 时 400 kHz 允许的总线电容约 75 pF，这块板线短、只挂两颗器件，我推断够用，没验证",
+  "AHT20 官方引脚表在 PDF 里是图片，「官方」一侧是看图抄的，不是程序解析的",
+  "AHT20 手册推荐焊盘图上两列焊盘之间标的 2.0 mm，我读作两列的中心距（把图放大后看的），没法从文字确认；按这个读法，库封装的焊盘大小和间距与厂家推荐的一致",
+  "ST 的 LGA 焊盘设计建议（手册说在 st.com/mems 上）没有去取；LSM6DS3TR-C 的焊盘用的是元件库封装",
+  "两颗传感器都是底部焊盘（看不见焊点）的封装，手工烙铁焊不了，要贴片或热风；LGA-14 的焊接良率没有依据",
+  "六轴传感器离按键、板边多远才不受应力影响，没有核官方的摆放建议",
+  "温湿度传感器离发热件 20 mm、去耦电容 5 mm 以内这两个判据是我定的，不是官方数字；实际温升没测"
+ ],
+ "steps": [
+  {
+   "step": "detect",
+   "title": "探测客户端",
+   "ok": true,
+   "numbers": {
+    "cli": "lceda-pro",
+    "version": "4.1.123",
+    "mode": "HALF_OFFLINE",
+    "connected": true,
+    "versionMatch": true
+   },
+   "evidence": [],
+   "note": "",
+   "why": "",
+   "seconds": 1.1,
+   "time": "2026-12-04T20:33:58"
+  },
+  {
+   "step": "project",
+   "title": "建工程",
+   "ok": true,
+   "numbers": {
+    "created": true,
+    "attempts": 1,
+    "waitedForDefaultBoard_s": 1,
+    "selfCreatedBoard": false,
+    "duplicateBoardRemoved": false,
+    "boards": 1,
+    "schematic": "Schematic1",
+    "pages": 1,
+    "pcb": "PCB1",
+    "projectFile": "project/ESP32-S3传感器板.eprj3"
+   },
+   "evidence": [
+    "_raw/02-project-create.json",
+    "_raw/02-project-context.json",
+    "project/ESP32-S3传感器板.eprj3"
+   ],
+   "note": "",
+   "why": "",
+   "seconds": 11.2,
+   "time": "2026-12-04T19:04:18"
+  },
+  {
+   "step": "place",
+   "title": "放器件",
+   "ok": true,
+   "numbers": {
+    "wanted": 30,
+    "placed": 30,
+    "replaced": 0,
+    "errors": 0,
+    "offGridPins": 0
+   },
+   "evidence": [
+    "_raw/03-place.json"
+   ],
+   "note": "",
+   "why": "",
+   "seconds": 11.6,
+   "time": "2026-12-04T19:04:30"
+  },
+  {
+   "step": "wire",
+   "title": "连线",
+   "ok": true,
+   "numbers": {
+    "pins": 170,
+    "wires": 158,
+    "noConnect": 12,
+    "failed": 0,
+    "netsTable": 170
+   },
+   "evidence": [
+    "_raw/04-wire.json"
+   ],
+   "note": "",
+   "why": "",
+   "seconds": 1.1,
+   "time": "2026-12-04T19:04:31"
+  },
+  {
+   "step": "erc",
+   "title": "电气规则检查 ERC",
+   "ok": true,
+   "numbers": {
+    "violations": 0,
+    "passed": true,
+    "saved": true
+   },
+   "evidence": [
+    "_raw/05-erc.json"
+   ],
+   "note": "",
+   "why": "",
+   "seconds": 1.1,
+   "time": "2026-12-04T19:04:32"
+  },
+  {
+   "step": "gate1",
+   "title": "关卡一：逐脚对账",
+   "ok": true,
+   "numbers": {
+    "pins": 170,
+    "mismatches": 0,
+    "components": 30,
+    "componentsWanted": 30,
+    "lcscChecked": 30,
+    "lcscMismatches": 0
+   },
+   "evidence": [
+    "evidence/gate1-whole-board.txt",
+    "outputs/netlist/netlist-jlceda.json",
+    "outputs/netlist/pin-to-net.json",
+    "outputs/schematic.png"
+   ],
+   "note": "",
+   "why": "",
+   "seconds": 0.8,
+   "time": "2026-12-04T19:04:33"
+  },
+  {
+   "step": "checks-sch",
+   "title": "板级检查（原理图阶段）",
+   "ok": true,
+   "numbers": {
+    "checks": 4,
+    "gate2-u2-symbol-vs-official": "官方表解析出 41 脚 | 库符号 41 脚 | 一致 40 | 不一致 1（其中已登记 1，没登记 0）",
+    "gate2-u3-symbol-vs-official": "U3（aht20）：官方表解析出 6 脚 | 库符号 6 脚 | 一致 6 | 不一致 0（其中已登记 0，没登记 0）",
+    "gate2-u4-symbol-vs-official": "U4（lsm6ds3tr-c）：官方表解析出 14 脚 | 库符号 14 脚 | 一致 14 | 不一致 0（其中已登记 0，没登记 0）",
+    "i2c-bus": "I2C 总线检查：上拉 2/2 条合格 | 地址 0x38, 0x6a | 问题 0 个"
+   },
+   "evidence": [
+    "evidence/gate2-u2-symbol-vs-official.txt",
+    "evidence/gate2-u3-symbol-vs-official.txt",
+    "evidence/gate2-u4-symbol-vs-official.txt",
+    "evidence/check-i2c-bus.txt"
+   ],
+   "note": "",
+   "why": "",
+   "seconds": 0.1,
+   "time": "2026-12-04T19:04:33"
+  },
+  {
+   "step": "pcb-import",
+   "title": "原理图导入 PCB",
+   "ok": true,
+   "numbers": {
+    "components": 30,
+    "componentsWanted": 30,
+    "nets": 47
+   },
+   "evidence": [
+    "_raw/07-pcb-import.json"
+   ],
+   "note": "",
+   "why": "",
+   "seconds": 7.2,
+   "time": "2026-12-04T19:05:03"
+  },
+  {
+   "step": "pcb-place",
+   "title": "PCB 布局和板框",
+   "ok": true,
+   "numbers": {
+    "moved": 30,
+    "wanted": 30,
+    "missingInLayout": 0,
+    "notOnPcb": 0,
+    "board_mm": "33.53 x 66.04",
+    "cleared": {
+     "lines": 0,
+     "vias": 0,
+     "pours": 0,
+     "outlines": 1
+    },
+    "keepoutsWanted": 3,
+    "keepoutsMade": 3
+   },
+   "evidence": [
+    "_raw/08-pcb-place.json"
+   ],
+   "note": "",
+   "why": "",
+   "seconds": 6.7,
+   "time": "2026-12-04T20:29:08"
+  },
+  {
+   "step": "route",
+   "title": "自动布线",
+   "ok": false,
+   "numbers": {
+    "attempts": 5,
+    "state": "completed",
+    "seconds": 125,
+    "lines": 338,
+    "vias": 32,
+    "unrouted": 2,
+    "gndLeftForPour": 40,
+    "skipGnd": true
+   },
+   "evidence": [
+    "_raw/09-route-5.json"
+   ],
+   "note": "",
+   "why": "自动布线试了 5 次，还有 2 根线没连上（{\"SDA\": 1, \"IO36\": 1}）。两块板的经验：布不通是布局的问题，不是布线参数的问题。请改 pcb-layout.json：给引脚密的器件两侧留出走线通道、别让小器件挡在引脚去排针的路上、接地留给铺铜（board.json 里 routing.gndByPour 设成 true），还不行就把 board.json 的 pcb.outline_mil 放大。改完从布局重跑：--from pcb-place",
+   "seconds": 607.6,
+   "time": "2026-12-04T20:23:19"
+  },
+  {
+   "step": "drc",
+   "title": "设计规则检查 DRC",
+   "ok": false,
+   "numbers": {
+    "rule": "JLCPCB Capability(Two Layers Board)",
+    "passed": false,
+    "state": "failed",
+    "total": 11,
+    "ratlines": 6,
+    "groupsWithErrors": {
+     "Connection Error": 3
+    },
+    "onReopenedProject": true
+   },
+   "evidence": [
+    "_raw/13-drc.json",
+    "outputs/pcb-2d.png"
+   ],
+   "note": "",
+   "why": "设计规则检查没过：共 11 条（{\"Connection Error\": 3}），没连上的线 6 根。间距类的错一般要挪布局（--from pcb-place）；明细在 _raw/13-drc.json。",
+   "seconds": 9.3,
+   "time": "2026-12-04T20:26:09"
+  },
+  {
+   "step": "checks-pcb",
+   "title": "板级检查（PCB 阶段）",
+   "ok": false,
+   "numbers": {
+    "checks": 2,
+    "antenna-keepout": {
+     "copperInAntennaZone": 0,
+     "antennaOutsideBoard": true,
+     "antennaStartsAboveBoardTopBy_mil": 2.69,
+     "pass": true
+    },
+    "sensor-placement": {
+     "minDistanceToHeat_mm": 26.38,
+     "maxCapDistance_mm": 3.46,
+     "copperUnderSensor": 2,
+     "problemCount": 2,
+     "pass": false
+    }
+   },
+   "evidence": [
+    "evidence/check-antenna-keepout.json",
+    "evidence/check-sensor-placement.json"
+   ],
+   "note": "",
+   "why": "板级检查「传感器摆放：温湿度传感器离发热件够远、去耦电容够近、传感器正下方没有多余的铜」没过：{\"minDistanceToHeat_mm\": 26.38, \"maxCapDistance_mm\": 3.46, \"copperUnderSensor\": 2, \"problemCount\": 2, \"pass\": false}。完整读数在 evidence/check-sensor-placement.json。",
+   "seconds": 6.4,
+   "time": "2026-12-04T20:28:12"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+# python3 tools/olb.py run 03-esp32s3-sensors --only detect    （2026-12-04T20:33:57 开始）
+[ 1/17] detect  探测客户端 …
+      过  {"cli": "lceda-pro", "version": "4.1.123", "mode": "HALF_OFFLINE", "connected": true, "versionMatch": true}
+
+这次要跑的 1 步全部通过。报告：boards/03-esp32s3-sensors/evidence/REPORT.md

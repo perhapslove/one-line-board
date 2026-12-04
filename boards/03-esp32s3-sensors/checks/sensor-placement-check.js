@@ -1,6 +1,6 @@
 // 传感器摆放核对（这块板特有，PCB 阶段）：读回板上的实际位置，查三件事。
 // 1. 温湿度传感器离发热件够远：到稳压芯片中心、到模组外形最近一条边的距离都不小于 minDistance_mm。
-// 2. 去耦电容离它服务的电源脚够近：电容离得最近的那个焊盘中心，到那只电源脚焊盘中心的距离不大于 max_mm。
+// 2. 去耦电容离它服务的电源脚够近：电容上和那只电源脚同一个网络的焊盘中心，到电源脚焊盘中心的距离不大于 max_mm。
 // 3. 温湿度传感器正下方没有多余的铜：外形范围（noCopperZone）里，两面都没有铺出来的铜皮、没有过孔、底层没有走线、
 //    没有别的器件的焊盘；顶层只允许接到它自己焊盘的走线。依据是奥松手册 4.5 6)：传感器底下不要走线、不要铺铜。
 // 判据里的毫米数是设计时定的（官方资料只说「尽量近」「隔离热源」，没有给数字），开跑前就写在 board.json 里，不看结果改。
@@ -38,7 +38,9 @@ out.caps_mm = {};
 for (const k of a.caps) {
   const target = padsOf[k.ref].find(q => q.n === String(k.pad));
   if (!target) { out.problems.push(`${k.ref} 上没有第 ${k.pad} 号焊盘`); continue; }
-  const d = Math.min(...padsOf[k.cap].map(q => Math.hypot(q.x - target.x, q.y - target.y))) * MM;
+  const same = padsOf[k.cap].filter(q => q.net && q.net === target.net);   // 电容上和这只电源脚同一个网络的那个焊盘
+  if (!same.length) { out.problems.push(`${k.cap} 没有焊盘和 ${k.ref} 第 ${k.pad} 脚（${target.net}）在同一个网络上`); continue; }
+  const d = Math.min(...same.map(q => Math.hypot(q.x - target.x, q.y - target.y))) * MM;
   out.caps_mm[`${k.cap}→${k.ref}.${k.pad}`] = r(d);
   if (d > k.max_mm) out.problems.push(`${k.cap} 离 ${k.ref} 第 ${k.pad} 脚 ${r(d)} mm，判据是不大于 ${k.max_mm} mm`);
 }

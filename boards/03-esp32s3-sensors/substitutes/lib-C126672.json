@@ -1,0 +1,72 @@
+{
+ "device": "LSM6DSLTR",
+ "manufacturer": "ST(意法半导体)",
+ "mpn": "LSM6DSLTR",
+ "lcsc": "C126672",
+ "footprint": "LGA-14_L3.0-W2.5-P0.50-TL",
+ "symbol": "LSM6DSLTR",
+ "datasheet": "https://item.szlcsc.com/datasheet/LSM6DSLTR/137952.html",
+ "deviceUuid": "6ff32cc75a9747e19c711a449d930c8b",
+ "symbolUuid": "fb0592b396d94b88b2a687b0779236b7",
+ "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+ "editorVersion": "4.1.123",
+ "pins": [
+  {
+   "pin": "1",
+   "name": "SDO/SA0"
+  },
+  {
+   "pin": "2",
+   "name": "SDX"
+  },
+  {
+   "pin": "3",
+   "name": "SCX"
+  },
+  {
+   "pin": "4",
+   "name": "INT1"
+  },
+  {
+   "pin": "5",
+   "name": "VDDIO"
+  },
+  {
+   "pin": "6",
+   "name": "GND"
+  },
+  {
+   "pin": "7",
+   "name": "GND"
+  },
+  {
+   "pin": "8",
+   "name": "VDD"
+  },
+  {
+   "pin": "9",
+   "name": "INT2"
+  },
+  {
+   "pin": "10",
+   "name": "NC"
+  },
+  {
+   "pin": "11",
+   "name": "NC"
+  },
+  {
+   "pin": "12",
+   "name": "CS"
+  },
+  {
+   "pin": "13",
+   "name": "SCL"
+  },
+  {
+   "pin": "14",
+   "name": "SDA"
+  }
+ ],
+ "fetched": "2026-12-04T20:27:32"
+}

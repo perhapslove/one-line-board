@@ -1,0 +1,72 @@
+{
+ "device": "ICM-42688-P",
+ "manufacturer": "TDK InvenSense(应美盛)",
+ "mpn": "ICM-42688-P",
+ "lcsc": "C1850418",
+ "footprint": "LGA-14_L3.0-W2.5-P0.50-TL",
+ "symbol": "ICM-42688-P",
+ "datasheet": "https://item.szlcsc.com/datasheet/ICM-42688-P/1941231.html",
+ "deviceUuid": "443ba5de268a403d978bf2f06e3d8d0e",
+ "symbolUuid": "a02f7d561635477b818ac29e8603e37c",
+ "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+ "editorVersion": "4.1.123",
+ "pins": [
+  {
+   "pin": "1",
+   "name": "AP_SDO/AP_AD0"
+  },
+  {
+   "pin": "2",
+   "name": "RESV"
+  },
+  {
+   "pin": "3",
+   "name": "RESV"
+  },
+  {
+   "pin": "4",
+   "name": "INT1/INT"
+  },
+  {
+   "pin": "5",
+   "name": "VDDIO"
+  },
+  {
+   "pin": "6",
+   "name": "GND"
+  },
+  {
+   "pin": "7",
+   "name": "RESV"
+  },
+  {
+   "pin": "8",
+   "name": "VDD"
+  },
+  {
+   "pin": "9",
+   "name": "INT2/FSYNC/CLKIN"
+  },
+  {
+   "pin": "10",
+   "name": "RESV"
+  },
+  {
+   "pin": "11",
+   "name": "RESV"
+  },
+  {
+   "pin": "12",
+   "name": "AP_CS"
+  },
+  {
+   "pin": "13",
+   "name": "AP_SCL/AP_SCLK"
+  },
+  {
+   "pin": "14",
+   "name": "AP_SDA/AP_SDIO/AP_SDI"
+  }
+ ],
+ "fetched": "2026-12-04T20:27:54"
+}

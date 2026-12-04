@@ -1,0 +1,12 @@
+{
+  "_说明": "替代料逐脚比对的测试案例：把六轴运动传感器 U4（LSM6DS3TR-C）换成元件库里另外三颗料。三颗在库里用的都是同一个封装（LGA-14_L3.0-W2.5-P0.50-TL）。候选料的引脚表（lib-*.json）是 2026-12-04 从编辑器元件库读出来存下的。tools/selftest.py 会不开编辑器把每个案例重算一遍；要对着元件库现读重算，用 python3 tools/olb.py compare <板子目录> U4 --lcsc <立创编号>。结论只说引脚排列相同还是不同，不说能不能换。",
+  "cases": [
+    { "ref": "U4", "candidate_file": "lib-C126672.json", "candidate": "LSM6DSLTR（ST，C126672）", "expect": "same", "different_pins": [],
+      "note": "库符号上第 2、3 脚写的是 SDX、SCX，原料是 SDx、SCx；规则先转大写再比，所以判相同" },
+    { "ref": "U4", "candidate_file": "lib-C2655100.json", "candidate": "LSM6DSOTR（ST，C2655100）", "expect": "different", "different_pins": ["10", "11"],
+      "note": "第 10、11 脚原料是 NC，候选料是 OCS_AUX、SDO_AUX；这两只脚在工程里没接。候选料这两只脚不用时该怎么处理，要看它自己的手册" },
+    { "ref": "U4", "candidate_file": "lib-C1850418.json", "candidate": "ICM-42688-P（TDK InvenSense，C1850418）", "expect": "different",
+      "different_pins": ["1", "2", "3", "4", "7", "9", "10", "11", "12", "13", "14"],
+      "note": "封装名相同、引脚名 14 只里有 11 只不同。其中有的看上去只是叫法不同（SCL 对 AP_SCL/AP_SCLK），有的是真不同（第 7 脚原料是 GND，候选料是 RESV，在工程里接着地）。只比名字的规则分不出这两种，要人去看两边的手册" }
+  ]
+}
