@@ -95,6 +95,10 @@ def check_board(bdir):
     for k, t in (("gndNet", str), ("gndByPour", bool), ("powerNets", list)):
         if not isinstance(rt.get(k), t):
             E(f"board.json：routing.{k} 没写或类型不对")
+    if rt.get("engine", "completion") not in ("completion", "ultra-fast"):
+        E("board.json：routing.engine 只能是 completion（常规引擎，默认）或 ultra-fast（极速引擎）")
+    if "engineConfig" in rt and not isinstance(rt["engineConfig"], dict):
+        E("board.json：routing.engineConfig 要写成对象（只在 routing.engine 是 ultra-fast 时用）")
     for c in cfg.get("checks") or []:
         name = c.get("name", "?")
         if c.get("stage") not in ("schematic", "pcb"):

@@ -30,6 +30,12 @@ for (let round = 0; round < 6; round++) {
 }
 for (const l of await eda.pcb_PrimitiveLine.getAll()) { const layer = l.getState_Layer(); if (layer === 1 || layer === 2) { const k = l.getState_Net() + '@' + Math.round(l.getState_LineWidth()); if (nets.includes(l.getState_Net())) out.widths[k] = (out.widths[k] || 0) + 1; } }
 out.passed = await eda.pcb_Drc.check(true, false, false);
-try { const d = await eda.pcb_Drc.checkDetailed({ includeGroups: true }); out.groups = d.groups.filter(g => g.count).map(g => ({ name: g.name, count: g.count })); } catch (e) { out.detailErr = String(e && e.message || e); }
+try {
+  const d = await eda.pcb_Drc.checkDetailed({ includeGroups: true, includeItems: true });
+  out.groups = d.groups.filter(g => g.count).map(g => ({ name: g.name, count: g.count }));
+  // 剩下的间距错误是什么对什么、在哪：退不干净时好知道是不是加粗造成的（比如「线到孔」就不是，是布线时线从不镀铜的孔上穿过去了）
+  out.spacingLeft = (d.violations || []).filter(v => v.errorType === 'Safe Spacing').slice(0, 10)
+    .map(v => ({ a: v.obj1Type, b: v.obj2Type, x: Math.round(v.position.x * 10) / 10, y: Math.round(v.position.y * 10) / 10, layers: v.layerIds, rule: v.ruleName }));
+} catch (e) { out.detailErr = String(e && e.message || e); }
 out.saved = await eda.pcb_Document.save();
 return out;

@@ -481,16 +481,14 @@ class Runner:
         结果那 2 根还是没连上，而且没列出的 GND 也被布了 36 处（RoutingNets 没有把范围限制住），所以没有做进这里。"""
         rt = self.b.cfg["routing"]
         gnd, by_pour = rt["gndNet"], rt.get("gndByPour", False)
-        args = {"optimization": rt.get("optimization", 1), "existingPrimitiveMode": "remove"}
-        if by_pour:
-            args["ignoreNets"] = [gnd]
+        args = self.route_args(skip=[gnd] if by_pour else [])
         prev, nums, v = None, {}, None
         for attempt in range(1, int(rt.get("maxAttempts", 3)) + 1):
             self.invoke("12b-pcb-clear-routes.js", raw=f"09-route-clear-{attempt}", timeout_ms=120000)
             v = self.invoke("13-pcb-autoroute.js", args, raw=f"09-route-{attempt}", timeout_ms=900000)
             by_net = v.get("ratlinesByNet") or {}
             unrouted = v.get("ratlines", 0) - (by_net.get(gnd, 0) if by_pour else 0)
-            nums = {"attempts": attempt, "state": v.get("state"), "seconds": v.get("seconds"), "lines": v.get("lines"), "vias": v.get("vias"),
+            nums = {"engine": rt.get("engine", "completion"), "attempts": attempt, "state": v.get("state"), "seconds": v.get("seconds"), "lines": v.get("lines"), "vias": v.get("vias"),
                     "unrouted": unrouted, "gndLeftForPour": by_net.get(gnd, 0) if by_pour else 0, "skipGnd": by_pour}
             self.say(f"    第 {attempt} 次布线：{v.get('state')}，{v.get('seconds')} 秒，{v.get('lines')} 段线、{v.get('vias')} 个过孔，没连上 {unrouted} 根"
                      + (f"（{json.dumps({n: k for n, k in by_net.items() if not (by_pour and n == gnd)}, ensure_ascii=False)}）" if unrouted else ""))
@@ -507,6 +505,25 @@ class Runner:
                    f"还不行就把 board.json 的 pcb.outline_mil 放大。改完从布局重跑：--from pcb-place",
                    nums, [f"_raw/09-route-{nums['attempts']}.json"])
 
+    def route_args(self, skip):
+        """按 board.json 的 routing.engine 组自动布线的参数。skip 是这一遍不布的网络（一般是留给铺铜的 GND）。
+        completion（默认）：常规引擎、优先布通率（optimization 1），不布的网络走 ignoreNets。
+        ultra-fast：客户端文档推荐命令行用的极速引擎（optimization 2），配置都在 engineConfig 里，不布的网络走 skipNets；
+                    routing.engineConfig 里写的字段会原样并进去（字段见 lceda-pro doc api --class-name IPCB_AutoRouteEngineConfig）。"""
+        rt = self.b.cfg["routing"]
+        engine = rt.get("engine", "completion")
+        if engine == "ultra-fast":
+            cfg = dict(rt.get("engineConfig") or {})
+            if skip:
+                cfg["skipNets"] = sorted(set((cfg.get("skipNets") or []) + list(skip)))
+            return {"optimization": 2, "existingPrimitiveMode": "remove", "engineConfig": cfg}
+        if engine != "completion":
+            raise Fail(f"board.json：routing.engine 只能是 completion 或 ultra-fast，现在是 {engine!r}")
+        args = {"optimization": rt.get("optimization", 1), "existingPrimitiveMode": "remove"}
+        if skip:
+            args["ignoreNets"] = list(skip)
+        return args
+
     def step_widen(self):
         rt = self.b.cfg["routing"]
         if not rt.get("powerNets"):
@@ -517,7 +534,13 @@ class Runner:
         nums = {"powerNets": rt["powerNets"], "changed": v.get("changed"), "revertedSegments": len(v.get("reverted") or []),
                 "widths": v.get("widths"), "clearanceErrorsLeft": clearance}
         if clearance:
-            raise Fail(f"电源线加粗后还有 {clearance} 处间距错误没退干净。把 board.json 里的 routing.powerWidth_mil 调小，或把挤的地方在布局里拉开。",
+            left = v.get("spacingLeft") or []
+            nums["spacingLeft"] = left
+            holes = [x for x in left if "Slot" in (x.get("a") or "") + (x.get("b") or "") or "Hole" in (x.get("a") or "") + (x.get("b") or "")]
+            hint = ("其中有「线到孔」的间距错误，这不是加粗造成的，是布线时线从器件的定位孔（不镀铜的孔）旁边穿过去了。"
+                    "在 board.json 的 pcb.keepouts 里给那个孔配一块 no-wire 的禁止区域（两面都配），从布局重跑：--from pcb-place。" if holes else
+                    "把 board.json 里的 routing.powerWidth_mil 调小，或把挤的地方在布局里拉开。")
+            raise Fail(f"电源线加粗后还有 {clearance} 处间距错误没退干净：{json.dumps(left, ensure_ascii=False)[:400]}。{hint}",
                        nums, ["_raw/10-widen.json"])
         return {"numbers": nums, "evidence": ["_raw/10-widen.json"]}
 
@@ -540,8 +563,16 @@ class Runner:
             return {"numbers": nums, "evidence": ev, "note": "铺铜后已经全部连上，不用补布"}
         if set(before) - {gnd}:
             raise Fail(f"铺铜后还有不是 {gnd} 的线没连上：{json.dumps(before, ensure_ascii=False)}。从布线重跑：--from route", nums, ev)
-        v = self.invoke("13-pcb-autoroute.js", {"optimization": self.b.cfg["routing"].get("optimization", 1), "RoutingNets": [gnd],
-                                                "existingPrimitiveMode": "keep", "rebuildPours": True}, raw="12-route-gnd", timeout_ms=900000)
+        rt = self.b.cfg["routing"]
+        if rt.get("engine", "completion") == "ultra-fast":
+            # 极速引擎不认 RoutingNets：让它保留板上已有的线（这时信号线都已经布完），剩下没连上的只有 GND
+            cfg = dict(rt.get("engineConfig") or {})
+            cfg["skipNets"] = [n for n in cfg.get("skipNets") or [] if n != gnd]
+            cfg["keepExisting"] = True
+            gargs = {"optimization": 2, "existingPrimitiveMode": "keep", "engineConfig": cfg, "rebuildPours": True}
+        else:
+            gargs = {"optimization": rt.get("optimization", 1), "RoutingNets": [gnd], "existingPrimitiveMode": "keep", "rebuildPours": True}
+        v = self.invoke("13-pcb-autoroute.js", gargs, raw="12-route-gnd", timeout_ms=900000)
         nums.update(rerouted=True, state=v.get("state"), seconds=v.get("seconds"), lines=v.get("lines"), vias=v.get("vias"), ratlines=v.get("ratlines"))
         ev.append("_raw/12-route-gnd.json")
         if v.get("state") == "completed" and v.get("ratlines", 0) != 0:

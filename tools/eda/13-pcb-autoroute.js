@@ -1,6 +1,7 @@
 // 自动布线：启动作业后每秒查一次状态，直到完成/失败；完成后保存 PCB，统计走线、过孔数量和还没连上的飞线（按网络分开数）。
 // --args 都是可选的：
-//   optimization（默认 1）
+//   optimization（默认 1 = 优先布通率；0 = 优先速度；2 = 极速引擎，这时布线配置写在 engineConfig 里，ignoreNets / RoutingNets 不起作用）
+//   engineConfig：极速引擎的配置（跳过哪些网络写 skipNets，层怎么用写 layers），字段以 lceda-pro doc api --class-name IPCB_AutoRouteEngineConfig 为准
 //   ignoreNets：这次不布的网络（比如 GND 留给铺铜）
 //   RoutingNets：只布这些网络（比如铺铜后单独补布 GND）
 //   existingPrimitiveMode：'keep' 保留已有走线 / 'remove' 推倒重布
@@ -15,7 +16,7 @@ const A = __CLI__.args || {};
 let out = { countOnly: true };
 if (!A.countOnly) {
   const props = { optimization: A.optimization != null ? A.optimization : 1 };
-  for (const k of ['ignoreNets', 'RoutingNets', 'existingPrimitiveMode']) if (A[k] != null) props[k] = A[k];
+  for (const k of ['ignoreNets', 'RoutingNets', 'existingPrimitiveMode', 'engineConfig', 'layers']) if (A[k] != null) props[k] = A[k];
   const { jobId } = await eda.pcb_Document.startAutoRouting(props);
   let status; const t0 = Date.now(); const trace = [];
   for (;;) {
