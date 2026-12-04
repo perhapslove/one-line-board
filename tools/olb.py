@@ -171,6 +171,7 @@ class Runner:
     def __init__(self, board, opts):
         self.b, self.o, self.eda = board, opts, Eda()
         self.sid = None
+        self.console = []
         self.results = {}
         ev = self.b.p("evidence", "steps.jsonl")
         if os.path.isfile(ev) and not opts.fresh:
@@ -218,6 +219,19 @@ class Runner:
                        evidence=[f"_raw/{raw}.json"] if raw else [])
         return r["value"]
 
+    def reopen(self):
+        """存盘、关掉会话，下一条命令会重新打开磁盘上的工程。
+        为什么要有它：铺铜的重建是异步的，会话里紧接着读到的飞线偶尔是旧的（01 板实测遇到过一次：
+        会话里读到 1 根地线没连上，重开工程后是 0，DRC 也是 0）。反过来也验证过：真删掉一段走线再重开，飞线和 DRC 都报得出来。
+        所以拿不准时以「重开磁盘上的工程后读到的」为准，最后那道 DRC 一律这样读。"""
+        if not self.sid:
+            return
+        self.eda.invoke(self.sid, os.path.join(EDA, "19-save-all.js"), None, 120000)
+        self.eda.close(self.sid)
+        self.b.state.pop("session", None)
+        self.b.save_state()
+        self.sid = None
+
     def finish_session(self):
         if not self.sid:
             return
@@ -226,7 +240,7 @@ class Runner:
         except Exception:  # noqa: BLE001
             pass
         if self.o.keep_open:
-            print(f"  （按 --keep-open 留着编辑器窗口，会话号 {self.sid}）")
+            self.say(f"  （按 --keep-open 留着编辑器窗口，会话号 {self.sid}）")
             return
         self.eda.close(self.sid)
         self.b.state.pop("session", None)
@@ -347,10 +361,15 @@ class Runner:
         v = self.invoke("07-erc.js", raw="05-erc", timeout_ms=180000)
         nums = {"violations": v["count"], "passed": v["passed"], "saved": v["saved"]}
         if v["count"] != 0 or v["passed"] is not True:
-            head = "；".join(json.dumps(x, ensure_ascii=False)[:200] for x in (v.get("violations") or [])[:5])
-            raise Fail(f"电气规则检查报了 {v['count']} 条。前几条：{head}。常见原因：有脚悬空没写进 nets.json、"
-                       f"两个输出接在一起、引脚不在网格上（挪 parts.json 里的坐标）。改表后从放器件重跑：--from place",
-                       nums, ["_raw/05-erc.json"])
+            by_rule = {}
+            for x in v.get("violations") or []:
+                by_rule.setdefault(x.get("rule") or "?", []).extend(q.get("name") or "?" for q in x.get("primitives") or [])
+            known = {"NETOBJECTONGRID": "不在网格上"}
+            head = "；".join(f"{known.get(r, r)}（{r}）：{'、'.join(sorted(set(n))[:8])}" for r, n in by_rule.items())
+            nums["byRule"] = {r: len(n) for r, n in by_rule.items()}
+            raise Fail(f"电气规则检查报了 {v['count']} 条。{head}。常见原因：有脚悬空没写进 nets.json、"
+                       f"两个输出接在一起、引脚不在网格上（挪 parts.json 里那颗器件的坐标，让它的引脚落回网格）。"
+                       f"改表后从放器件重跑：--from place", nums, ["_raw/05-erc.json"])
         return {"numbers": nums, "evidence": ["_raw/05-erc.json"]}
 
     def step_gate1(self):
@@ -447,7 +466,9 @@ class Runner:
         return {"numbers": nums, "evidence": ["_raw/08-pcb-place.json"]}
 
     def step_route(self):
-        """自动布线是会失败、要重试的另一处。每次先清掉旧线再布；连续两次结果一样就不再试（再试也没用，该改布局了）。"""
+        """自动布线是会失败、要重试的另一处。每次先清掉旧线再布。
+        实测布线器每次的结果不一样（同一份布局，这次剩 IO38、下次剩 USB_DN），所以没布通就再试，试满 maxAttempts 次；
+        只有连续两次连线数、过孔数、剩下的网络都一模一样时才提前停（说明再试也是同一个结果）。"""
         rt = self.b.cfg["routing"]
         gnd, by_pour = rt["gndNet"], rt.get("gndByPour", False)
         args = {"optimization": rt.get("optimization", 1), "existingPrimitiveMode": "remove"}
@@ -461,10 +482,11 @@ class Runner:
             unrouted = v.get("ratlines", 0) - (by_net.get(gnd, 0) if by_pour else 0)
             nums = {"attempts": attempt, "state": v.get("state"), "seconds": v.get("seconds"), "lines": v.get("lines"), "vias": v.get("vias"),
                     "unrouted": unrouted, "gndLeftForPour": by_net.get(gnd, 0) if by_pour else 0, "skipGnd": by_pour}
-            print(f"    第 {attempt} 次布线：{v.get('state')}，{v.get('seconds')} 秒，{v.get('lines')} 段线、{v.get('vias')} 个过孔，没连上 {unrouted} 根")
+            self.say(f"    第 {attempt} 次布线：{v.get('state')}，{v.get('seconds')} 秒，{v.get('lines')} 段线、{v.get('vias')} 个过孔，没连上 {unrouted} 根"
+                     + (f"（{json.dumps({n: k for n, k in by_net.items() if not (by_pour and n == gnd)}, ensure_ascii=False)}）" if unrouted else ""))
             if v.get("state") == "completed" and unrouted == 0:
                 return {"numbers": nums, "evidence": [f"_raw/09-route-{attempt}.json"]}
-            sig = (v.get("state"), unrouted)
+            sig = (v.get("state"), v.get("lines"), v.get("vias"), json.dumps(by_net, sort_keys=True))
             if sig == prev:
                 break
             prev = sig
@@ -512,6 +534,13 @@ class Runner:
                                                 "existingPrimitiveMode": "keep", "rebuildPours": True}, raw="12-route-gnd", timeout_ms=900000)
         nums.update(rerouted=True, state=v.get("state"), seconds=v.get("seconds"), lines=v.get("lines"), vias=v.get("vias"), ratlines=v.get("ratlines"))
         ev.append("_raw/12-route-gnd.json")
+        if v.get("state") == "completed" and v.get("ratlines", 0) != 0:
+            # 会话里的飞线读数可能是旧的：重开磁盘上的工程再数一次，以这次为准
+            self.reopen()
+            v2 = self.invoke("13-pcb-autoroute.js", {"countOnly": True}, raw="12-route-gnd-recheck", timeout_ms=120000)
+            nums.update(ratlinesInSession=v.get("ratlines"), recheckedAfterReopen=True, ratlines=v2.get("ratlines"))
+            ev.append("_raw/12-route-gnd-recheck.json")
+            v = dict(v, ratlines=v2.get("ratlines"))
         if v.get("state") != "completed" or v.get("ratlines", 0) != 0:
             raise Fail(f"铺铜够不着的 {nums['ratlinesBefore']} 处接地，补布之后还剩 {v.get('ratlines')} 处没连上。"
                        f"一般是接地焊盘被别的线围死了。在 pcb-layout.json 里把那附近的器件挪开一点，从布局重跑：--from pcb-place", nums, ev)
@@ -520,12 +549,13 @@ class Runner:
     def step_drc(self):
         shot = self.b.p("outputs", "pcb-2d.png")
         os.makedirs(self.b.p("outputs"), exist_ok=True)
+        self.reopen()   # DRC 一律对着重新打开的、磁盘上的工程跑：这就是以后任何人打开这个工程会看到的结果
         v = self.invoke("14-pcb-drc.js", {"shot": shot.replace(os.sep, "/")}, raw="13-drc", timeout_ms=300000)
         d = v.get("detail") or {}
         groups = {g["name"]: g["count"] for g in d.get("groups") or [] if g.get("count")}
         total = d.get("totalCount")
         nums = {"rule": v.get("ruleName"), "passed": v.get("passed"), "state": d.get("state"), "total": total, "ratlines": v.get("ratlines"),
-                "groupsWithErrors": groups}
+                "groupsWithErrors": groups, "onReopenedProject": True}
         ev = ["_raw/13-drc.json", "outputs/pcb-2d.png"]
         if v.get("passed") is not True or total != 0 or v.get("ratlines") != 0:
             raise Fail(f"设计规则检查没过：共 {total} 条（{json.dumps(groups, ensure_ascii=False)}），没连上的线 {v.get('ratlines')} 根。"
@@ -615,12 +645,20 @@ class Runner:
         return {"numbers": nums, "evidence": ["outputs/schematic.png", "outputs/pcb-2d.png", "outputs/pcb-3d.png"]}
 
     # ---------- 主循环与报告 ----------
+    def say(self, text):
+        """打到屏幕上，同时记下来；跑完整段存成 evidence/last-run.txt（换掉本机路径）。"""
+        print(text, flush=True)
+        self.console.append(text)
+
     def run(self, names):
         started = now()
         failed = None
+        self.console = [f"# python3 tools/olb.py run {os.path.basename(self.b.dir)}" + (" --fresh" if self.o.fresh else "")
+                        + (f" --from {self.o.from_}" if self.o.from_ else "") + (f" --to {self.o.to}" if self.o.to else "")
+                        + (f" --only {self.o.only}" if self.o.only else "") + f"    （{started} 开始）"]
         for name in names:
             t0 = time.time()
-            print(f"[{STEP_NAMES.index(name) + 1:>2}/{len(STEPS)}] {name}  {STEP_TITLE[name]} …", flush=True)
+            self.say(f"[{STEP_NAMES.index(name) + 1:>2}/{len(STEPS)}] {name}  {STEP_TITLE[name]} …")
             res = {"step": name, "title": STEP_TITLE[name], "ok": True, "numbers": {}, "evidence": [], "note": "", "why": ""}
             try:
                 out = getattr(self, "step_" + name.replace("-", "_"))()
@@ -634,17 +672,23 @@ class Runner:
             self.results[name] = res
             with open(os.path.join(self.b.raw, "run-log.jsonl"), "a", encoding="utf-8") as f:
                 f.write(json.dumps(res, ensure_ascii=False) + "\n")
-            print(f"      {'过' if res['ok'] else '不过'}  {json.dumps(res['numbers'], ensure_ascii=False)}" + (f"  {res['note']}" if res["note"] else ""), flush=True)
+            self.say(f"      {'过' if res['ok'] else '不过'}  {json.dumps(res['numbers'], ensure_ascii=False)}" + (f"  {res['note']}" if res["note"] else ""))
             if not res["ok"]:
                 failed = res
                 break
         self.finish_session()
         self.write_report(started, names, failed)
+        code = self.verdict(names, failed)
+        open(self.b.p("evidence", "last-run.txt"), "w", encoding="utf-8").write(self.b.scrub("\n".join(self.console)) + "\n")
+        return code
+
+    def verdict(self, names, failed):
         if failed:
-            print(f"\n停在「{failed['step']}（{failed['title']}）」这一步，后面的没有做。\n卡在哪：{failed['why']}\n"
-                  f"改好后接着跑：python3 tools/olb.py run {os.path.relpath(self.b.dir)} --from {failed['step']}", flush=True)
+            self.say(f"\n停在「{failed['step']}（{failed['title']}）」这一步，后面的没有做。\n卡在哪：{failed['why']}\n"
+                  f"改好以后，上面说了从哪一步重跑就照它说的；没说就从这一步接着跑："
+                  f"python3 tools/olb.py run {os.path.relpath(self.b.dir)} --from {failed['step']}")
             return 1
-        print(f"\n这次要跑的 {len(names)} 步全部通过。报告：{os.path.relpath(self.b.p('evidence', 'REPORT.md'))}", flush=True)
+        self.say(f"\n这次要跑的 {len(names)} 步全部通过。报告：{os.path.relpath(self.b.p('evidence', 'REPORT.md'))}")
         return 0
 
     def write_report(self, started, names, failed):
@@ -672,7 +716,7 @@ class Runner:
               f"- 客户端：{det.get('cli')} {det.get('version')}，{det.get('mode')} 模式",
               f"- 最近一次运行：{started} 开始，{report['lastRun']['finished']} 结束；"
               + ("从建工程开始整块重做（--fresh）" if self.o.fresh else "跑了这几步：" + "、".join(names)),
-              f"- 结论：**{'17 道闸门全部通过' if all_done else '没有全部通过'}**"
+              f"- 结论：**{f'{len(STEPS)} 道闸门全部通过' if all_done else '没有全部通过'}**"
               + ("" if all_done else f"（没过：{report['failedSteps']}；还没跑：{report['missingSteps']}）"), ""]
         if failed:
             md += [f"**停在「{failed['step']}（{failed['title']}）」**：{failed['why']}", ""]
@@ -822,7 +866,8 @@ def cmd_compare(o):
         md += [f"{len(rows)} 只脚的引脚号和引脚名全部一致。", ""]
     else:
         md += [f"{len(rows)} 只脚里有 {len(res['different_pins'])} 只不一致。要改的地方：", ""]
-        md += [f"- 第 {t['pin']} 脚：原料叫 `{t['original']}`，候选料叫 `{t['candidate']}`；这只脚在工程里接的是 {t['net_in_project']}" for t in result["to_change"]] + [""]
+        md += [f"- 第 {t['pin']} 脚：原料叫 `{t['original']}`，候选料叫 `{t['candidate']}`；这只脚在工程里"
+               + ("没有接任何网络" if t["net_in_project"] == "（没接）" else f"接的是 {t['net_in_project']}") for t in result["to_change"]] + [""]
     md += ["封装名" + ("相同。" if result["footprint_name_same"] else "不同（只是告知，本工具不判断封装能不能互换）。"), "",
            "| 引脚号 | 原料引脚名 | 候选料引脚名 | 是否一致 | 这只脚在工程里接的网络 |", "|---|---|---|---|---|"]
     md += [f"| {r['pin']} | {r['original'] if r['original'] is not None else '（没有这只脚）'} | {r['candidate'] if r['candidate'] is not None else '（没有这只脚）'} | "

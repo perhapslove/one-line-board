@@ -185,6 +185,30 @@ def check_board(bdir):
     return errs, warns, stats
 
 
+def check_substitute_cases(bdir):
+    """板子目录里有 substitutes/cases.json 时，把每个替代料比对案例离线重算一遍：
+    工程一侧读已导出的网表，候选料一侧读事先从元件库存下的引脚表，结论和不一致的脚都要和案例里写的一样。"""
+    path = os.path.join(bdir, "substitutes", "cases.json")
+    if not os.path.isfile(path):
+        return None, []
+    errs = []
+    cases = json.load(open(path, encoding="utf-8"))["cases"]
+    nl = os.path.join(bdir, "outputs", "netlist", "netlist-jlceda.json")
+    if not os.path.isfile(nl):
+        return len(cases), ["substitutes/cases.json：缺 outputs/netlist/netlist-jlceda.json，没法离线比对"]
+    parts = pincmp.load_netlist(nl)
+    for c in cases:
+        cand = json.load(open(os.path.join(bdir, "substitutes", c["candidate_file"]), encoding="utf-8"))
+        if c["ref"] not in parts:
+            errs.append(f"替代料案例 {c['ref']} 对 {c['candidate_file']}：网表里没有这个位号")
+            continue
+        r = pincmp.compare_pins({n: q["name"] for n, q in parts[c["ref"]]["pins"].items()}, {q["pin"]: q["name"] for q in cand["pins"]})
+        got = "same" if r["same_pinout"] else "different"
+        if got != c["expect"] or r["different_pins"] != c["different_pins"]:
+            errs.append(f"替代料案例 {c['ref']} 对 {cand['device']}：预期 {c['expect']} {c['different_pins']}，算出来是 {got} {r['different_pins']}")
+    return len(cases), errs
+
+
 def main(argv):
     targets = argv or sorted(os.path.join(ROOT, "boards", d) for d in os.listdir(os.path.join(ROOT, "boards"))
                              if os.path.isdir(os.path.join(ROOT, "boards", d)))
@@ -200,6 +224,10 @@ def main(argv):
         print(f"[{name}] {'过' if not errs else '不过'}  错 {len(errs)}  提醒 {len(warns)}"
               + (f"  器件 {stats['parts']} 颗、引脚 {stats['pins']} 只、网络 {stats['nets']} 个、有意不接 {stats['nc']} 只、"
                  f"板子 {stats.get('board_mm', '?')} mm、板级检查 {stats['checks']} 项" if stats else ""))
+        n_cases, case_errs = check_substitute_cases(t)
+        if n_cases is not None:
+            print(f"  替代料比对案例 {n_cases} 个：{'过' if not case_errs else '不过'}")
+            errs = errs + case_errs
         for e in errs:
             print("  错：" + e)
         for w in warns:
