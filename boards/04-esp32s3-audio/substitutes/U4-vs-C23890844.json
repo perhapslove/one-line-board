@@ -1,0 +1,146 @@
+{
+ "board": "04-esp32s3-audio",
+ "designator": "U4",
+ "original": {
+  "device": "MAX98357AETE+T",
+  "manufacturer": "ADI(亚德诺)/MAXIM(美信)",
+  "lcsc": "C910544",
+  "footprint": "TQFN-16_L3.0-W3.0-P0.50-BL-EP1.5",
+  "source": "编辑器命令行现读（SCH_Netlist.getNetlist）"
+ },
+ "candidate": {
+  "device": "MAX98357AGTE/V+",
+  "manufacturer": "ADI(亚德诺)/MAXIM(美信)",
+  "lcsc": "C23890844",
+  "footprint": "TQFN-16_L3.0-W3.0-P0.50-BL-EP1.1",
+  "source": "编辑器元件库现读（LIB_Device + LIB_Symbol.getGeometry）"
+ },
+ "rule": "引脚名转大写、去掉空白后逐脚比，别的字符都算数，不用别名表（同 SamePinout）",
+ "verdict": "引脚排列相同",
+ "same_pinout": true,
+ "different_pins": [],
+ "footprint_name_same": false,
+ "rows": [
+  {
+   "pin": "1",
+   "original": "DIN",
+   "candidate": "DIN",
+   "same": true,
+   "net": "AMP_DIN"
+  },
+  {
+   "pin": "2",
+   "original": "GAIN_SLOT",
+   "candidate": "GAIN_SLOT",
+   "same": true,
+   "net": "VBUS"
+  },
+  {
+   "pin": "3",
+   "original": "GND",
+   "candidate": "GND",
+   "same": true,
+   "net": "GND"
+  },
+  {
+   "pin": "4",
+   "original": "SD_MODE#",
+   "candidate": "SD_MODE#",
+   "same": true,
+   "net": "AMP_SDMODE"
+  },
+  {
+   "pin": "5",
+   "original": "N.C.",
+   "candidate": "N.C.",
+   "same": true,
+   "net": ""
+  },
+  {
+   "pin": "6",
+   "original": "N.C.",
+   "candidate": "N.C.",
+   "same": true,
+   "net": ""
+  },
+  {
+   "pin": "7",
+   "original": "VDD",
+   "candidate": "VDD",
+   "same": true,
+   "net": "VBUS"
+  },
+  {
+   "pin": "8",
+   "original": "VDD",
+   "candidate": "VDD",
+   "same": true,
+   "net": "VBUS"
+  },
+  {
+   "pin": "9",
+   "original": "OUTP",
+   "candidate": "OUTP",
+   "same": true,
+   "net": "SPK_P"
+  },
+  {
+   "pin": "10",
+   "original": "OUTN",
+   "candidate": "OUTN",
+   "same": true,
+   "net": "SPK_N"
+  },
+  {
+   "pin": "11",
+   "original": "GND",
+   "candidate": "GND",
+   "same": true,
+   "net": "GND"
+  },
+  {
+   "pin": "12",
+   "original": "N.C.",
+   "candidate": "N.C.",
+   "same": true,
+   "net": ""
+  },
+  {
+   "pin": "13",
+   "original": "N.C.",
+   "candidate": "N.C.",
+   "same": true,
+   "net": ""
+  },
+  {
+   "pin": "14",
+   "original": "LRCLK",
+   "candidate": "LRCLK",
+   "same": true,
+   "net": "AMP_LRCLK"
+  },
+  {
+   "pin": "15",
+   "original": "GND",
+   "candidate": "GND",
+   "same": true,
+   "net": "GND"
+  },
+  {
+   "pin": "16",
+   "original": "BCLK",
+   "candidate": "BCLK",
+   "same": true,
+   "net": "AMP_BCLK"
+  },
+  {
+   "pin": "17",
+   "original": "EP",
+   "candidate": "EP",
+   "same": true,
+   "net": "GND"
+  }
+ ],
+ "to_change": [],
+ "not_claimed": "本工具只比引脚号和引脚名，结论只有「引脚排列相同 / 不同」。它不判断电气参数、封装尺寸、功能是否等价，不断言「可以直接替换」。"
+}

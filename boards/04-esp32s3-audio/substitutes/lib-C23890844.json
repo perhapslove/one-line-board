@@ -1,0 +1,84 @@
+{
+ "device": "MAX98357AGTE/V+",
+ "manufacturer": "ADI(亚德诺)/MAXIM(美信)",
+ "mpn": "MAX98357AGTE/V+",
+ "lcsc": "C23890844",
+ "footprint": "TQFN-16_L3.0-W3.0-P0.50-BL-EP1.1",
+ "symbol": "MAX98357AGTE/V+",
+ "datasheet": "https://item.szlcsc.com/datasheet/MAX98357AGTE%252FV%252B/25620670.html",
+ "deviceUuid": "9e23d3ae60204d08afbe28fb98d12e05",
+ "symbolUuid": "2c5e165c0d724ebeadd6aacbf6040a01",
+ "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+ "editorVersion": "4.1.123",
+ "pins": [
+  {
+   "pin": "1",
+   "name": "DIN"
+  },
+  {
+   "pin": "2",
+   "name": "GAIN_SLOT"
+  },
+  {
+   "pin": "3",
+   "name": "GND"
+  },
+  {
+   "pin": "4",
+   "name": "SD_MODE#"
+  },
+  {
+   "pin": "5",
+   "name": "N.C."
+  },
+  {
+   "pin": "6",
+   "name": "N.C."
+  },
+  {
+   "pin": "7",
+   "name": "VDD"
+  },
+  {
+   "pin": "8",
+   "name": "VDD"
+  },
+  {
+   "pin": "9",
+   "name": "OUTP"
+  },
+  {
+   "pin": "10",
+   "name": "OUTN"
+  },
+  {
+   "pin": "11",
+   "name": "GND"
+  },
+  {
+   "pin": "12",
+   "name": "N.C."
+  },
+  {
+   "pin": "13",
+   "name": "N.C."
+  },
+  {
+   "pin": "14",
+   "name": "LRCLK"
+  },
+  {
+   "pin": "15",
+   "name": "GND"
+  },
+  {
+   "pin": "16",
+   "name": "BCLK"
+  },
+  {
+   "pin": "17",
+   "name": "EP"
+  }
+ ],
+ "fetched": "2026-12-04T22:50:21"
+}

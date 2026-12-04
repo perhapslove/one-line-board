@@ -1,0 +1,7 @@
+ 1  官方=WS         库符号=WS         一致  官方功能: Input Serial Data-Word Select for I²S Interface.
+ 2  官方=LR         库符号=LR         一致  官方功能: Input Left/Right
+ 3  官方=GND        库符号=GND        一致  官方功能: Ground Ground. Connect to ground on the PCB.
+ 4  官方=SCK        库符号=SCK        一致  官方功能: Input Serial Data Clock for I²S Interface.
+ 5  官方=VDD        库符号=VDD        一致  官方功能: Power Power, 1.65 to 3.63 V. This pin should be decoupled to
+ 6  官方=SD         库符号=SD         一致  官方功能: Output Serial Data Output for I²S Interface. This pin trista
+U3（ics43434）：官方表解析出 6 脚 | 库符号 6 脚 | 一致 6 | 不一致 0（其中已登记 0，没登记 0）

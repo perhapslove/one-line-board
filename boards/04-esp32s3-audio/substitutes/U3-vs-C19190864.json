@@ -1,0 +1,92 @@
+{
+ "board": "04-esp32s3-audio",
+ "designator": "U3",
+ "original": {
+  "device": "ICS-43434_C5656610",
+  "manufacturer": "TDK InvenSense(应美盛)",
+  "lcsc": "C5656610",
+  "footprint": "MIC-SMD_6P-L3.5-W2.7-P0.90-BL",
+  "source": "编辑器命令行现读（SCH_Netlist.getNetlist）"
+ },
+ "candidate": {
+  "device": "SPH0645LM4H-B-8",
+  "manufacturer": "Knowles(楼氏)",
+  "lcsc": "C19190864",
+  "footprint": "MIC-SMD_6P-L3.5-W2.7-P0.90-BL",
+  "source": "编辑器元件库现读（LIB_Device + LIB_Symbol.getGeometry）"
+ },
+ "rule": "引脚名转大写、去掉空白后逐脚比，别的字符都算数，不用别名表（同 SamePinout）",
+ "verdict": "引脚排列不同",
+ "same_pinout": false,
+ "different_pins": [
+  "2",
+  "4",
+  "6"
+ ],
+ "footprint_name_same": true,
+ "rows": [
+  {
+   "pin": "1",
+   "original": "WS",
+   "candidate": "WS",
+   "same": true,
+   "net": "MIC_WS"
+  },
+  {
+   "pin": "2",
+   "original": "LR",
+   "candidate": "SELECT",
+   "same": false,
+   "net": "GND"
+  },
+  {
+   "pin": "3",
+   "original": "GND",
+   "candidate": "GND",
+   "same": true,
+   "net": "GND"
+  },
+  {
+   "pin": "4",
+   "original": "SCK",
+   "candidate": "BCLK",
+   "same": false,
+   "net": "MIC_SCK"
+  },
+  {
+   "pin": "5",
+   "original": "VDD",
+   "candidate": "VDD",
+   "same": true,
+   "net": "3V3"
+  },
+  {
+   "pin": "6",
+   "original": "SD",
+   "candidate": "Data_Out",
+   "same": false,
+   "net": "MIC_SD"
+  }
+ ],
+ "to_change": [
+  {
+   "pin": "2",
+   "original": "LR",
+   "candidate": "SELECT",
+   "net_in_project": "GND"
+  },
+  {
+   "pin": "4",
+   "original": "SCK",
+   "candidate": "BCLK",
+   "net_in_project": "MIC_SCK"
+  },
+  {
+   "pin": "6",
+   "original": "SD",
+   "candidate": "Data_Out",
+   "net_in_project": "MIC_SD"
+  }
+ ],
+ "not_claimed": "本工具只比引脚号和引脚名，结论只有「引脚排列相同 / 不同」。它不判断电气参数、封装尺寸、功能是否等价，不断言「可以直接替换」。"
+}

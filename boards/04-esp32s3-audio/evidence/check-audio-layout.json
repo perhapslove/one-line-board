@@ -1,0 +1,118 @@
+{
+ "problems": [
+  "进音孔孔径 15.748 mil，判据 19.7 到 40.3 mil"
+ ],
+ "micPort_mil": [
+  220,
+  169.23
+ ],
+ "micToAmp_mm": 21.61,
+ "micToConnector_mm": 22.62,
+ "spkSegmentsPerNet": {
+  "SPK_N": 11,
+  "SPK_P": 7
+ },
+ "spkWidths": {
+  "SPK_N@10": 2,
+  "SPK_N@20": 9,
+  "SPK_P@10": 1,
+  "SPK_P@20": 6
+ },
+ "spkWideSegments": 15,
+ "spkArcs": 0,
+ "spkThinOutsideNeck": 0,
+ "spkThin": [],
+ "spkTrackToMic_mm": 19.6,
+ "micFootprint": {
+  "name": "MIC-SMD_6P-L3.5-W2.7-P0.90-BL",
+  "uuid": "5663463f9fd64bd5",
+  "libraryUuid": "dc0ef4837b38fc7bcb8dfef30d232350029c6862490c5e1a160ab6481b0cf88a"
+ },
+ "footprintTransformCheck_mil": 0.05,
+ "holesFound": [
+  {
+   "kind": "封装自带挖孔",
+   "x": 220,
+   "y": 169.06,
+   "hole": [
+    "ROUND",
+    15.748
+   ],
+   "plated": false
+  }
+ ],
+ "holeOffset_mil": 0.17,
+ "holeDiameter_mil": 15.75,
+ "holeKind": "封装自带挖孔",
+ "holePadSize_mil": 0,
+ "poured": {
+  "pieces": 2,
+  "rings": 53,
+  "unknownTokens": 0,
+  "coordScale": 10,
+  "coordScaleRaw": 10.296,
+  "sanityPointsInCopperElsewhere": {
+   "top": 322,
+   "bottom": 463
+  },
+  "sanityPointsPerLayer": 625
+ },
+ "noCopperRadius_mil": 11.87,
+ "copperInHole": 0,
+ "copperInHoleHits": [],
+ "controlHitsAtAmpPad": 5,
+ "controlPad": "U4.17",
+ "micRingPieceDistance_mil": [
+  26.8,
+  26.81,
+  26.6,
+  26.52
+ ],
+ "caps_mm": {
+  "C6→U3.5": 1.64,
+  "C8→U4.7": 1.95,
+  "C7→U4.8": 3.68
+ },
+ "maxCapDistance_mm": 3.68,
+ "regions": [
+  {
+   "layer": 1,
+   "rules": [
+    5
+   ]
+  },
+  {
+   "layer": 2,
+   "rules": [
+    5
+   ]
+  },
+  {
+   "layer": 1,
+   "rules": [
+    5
+   ]
+  },
+  {
+   "layer": 2,
+   "rules": [
+    5
+   ]
+  },
+  {
+   "layer": 1,
+   "rules": [
+    5
+   ]
+  },
+  {
+   "layer": 2,
+   "rules": [
+    5,
+    7
+   ]
+  }
+ ],
+ "problemCount": 1,
+ "pass": false
+}

@@ -1,0 +1,9 @@
+{
+  "_说明": "替代料逐脚比对的测试案例。候选料的引脚表（lib-*.json）是 2026-12-04 从编辑器元件库读出来存下的。tools/selftest.py 会不开编辑器把每个案例重算一遍；要对着元件库现读重算，用 python3 tools/olb.py compare <板子目录> <位号> --lcsc <立创编号>。结论只说引脚排列相同还是不同，不说能不能换。",
+  "cases": [
+    { "ref": "U3", "candidate_file": "lib-C19190864.json", "candidate": "SPH0645LM4H-B-8（Knowles，C19190864）", "expect": "different", "different_pins": ["2", "4", "6"],
+      "note": "麦克风 ICS-43434 在 TDK 官网标的是停产（EOL），这是给它找的同封装候选（元件库里两颗用的是同一个封装 MIC-SMD_6P-L3.5-W2.7-P0.90-BL）。三只不同的脚看上去都只是叫法不同：LR 对 SELECT（选左右声道）、SCK 对 BCLK（位时钟）、SD 对 Data_Out（数据输出），但只比名字的规则分不出来，要看 Knowles 的手册才能说是不是同一个意思、选声道的电平是不是一样。另外 2026-12-04 立创商城这颗的库存是 0" },
+    { "ref": "U4", "candidate_file": "lib-C23890844.json", "candidate": "MAX98357AGTE/V+（ADI，C23890844）", "expect": "same", "different_pins": [],
+      "note": "同一颗功放的车规版（-40 到 105 °C），17 只脚名字全一样（第 4 脚两边库里都叫 SD_MODE#）。但元件库给它配的封装是 TQFN-16...-EP1.1（中间散热焊盘 1.1 mm），原料是 EP1.5，封装名不同；哪个更接近 ADI 推荐焊盘图（1.23 mm）见 README。2026-12-04 立创商城这颗的库存是 0" }
+  ]
+}

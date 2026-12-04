@@ -1,0 +1,5 @@
+# python3 tools/olb.py run 04-esp32s3-audio --only shots    （2026-12-04T22:51:54 开始）
+[17/17] shots  截图 …
+      过  {"schematic.png": "1461 KB", "pcb-2d.png": "864 KB", "pcb-3d.png": "833 KB", "cameraAdjustable": false}
+
+这次要跑的 1 步全部通过。报告：boards/04-esp32s3-audio/evidence/REPORT.md

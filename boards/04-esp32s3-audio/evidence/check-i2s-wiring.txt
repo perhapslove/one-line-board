@@ -1,0 +1,18 @@
+  麦克风 WS → 模组 IO17（网络 MIC_WS）
+  麦克风 SCK → 模组 IO16（网络 MIC_SCK）
+  麦克风 SD → 模组 IO18（网络 MIC_SD）
+  麦克风 LR 接地 → 左声道
+  麦克风去耦：['C4', 'C6'] 是 100 nF（3V3 上 100 nF 的电容不只服务麦克风，离得近不近在 PCB 阶段的 audio-layout 检查里量）
+  麦克风 SD 下拉：R9 = 100 kΩ
+  功放 DIN → 模组 IO37（网络 AMP_DIN）
+  功放 BCLK → 模组 IO35（网络 AMP_BCLK）
+  功放 LRCLK → 模组 IO36（网络 AMP_LRCLK）
+  功放 VDD（两只）接 VBUS
+  VBUS 对地电容：C1=10 µF, C7=10 µF, C8=0.1 µF
+  功放 GAIN_SLOT 接 VDD（VBUS）→ 增益 6 dB
+  功放 SD_MODE ← R10（2.2 kΩ）← 模组 IO38（网络 AMP_EN）；GPIO 出 3.3 V 时 SD_MODE 约 3.22 V（内部下拉取最小 92 kΩ）> 1.5 V → 左声道；GPIO 出低 → 关断
+  功放 OUTP → J2.1（网络 SPK_P，只有这两只脚）
+  功放 OUTN → J2.2（网络 SPK_N，只有这两只脚）
+  功放三只 GND 和裸露焊盘接地
+  用到 ['IO37', 'IO35', 'IO36']：模组是 ESP32-S3-WROOM-1-N8R2（Quad PSRAM），这三只脚可用（乐鑫手册 Table 3-1 脚注 b）
+I2S 接法检查：麦克风用 ['IO16', 'IO17', 'IO18']，功放用 ['IO35', 'IO36', 'IO37', 'IO38'] | 问题 0 个
