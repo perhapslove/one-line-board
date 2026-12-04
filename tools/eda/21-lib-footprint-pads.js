@@ -14,7 +14,22 @@ const g = await eda.lib_Footprint.getGeometry(fpUuid, fpLib);
 if (!g || !Array.isArray(g.pads)) throw new Error('读不到封装的几何信息（getGeometry 返回空）');
 const r = v => (typeof v === 'number' ? Math.round(v * 100) / 100 : v);
 const op = d.otherProperty || {};
+// getGeometry 只给焊盘。封装里画在多层（layerId 12）上的 FILL 是挖孔（DRC 里叫 Slot Region，导出 Gerber 时进不镀铜钻孔文件），
+// getGeometry 不报，要读封装源码才看得到（04 板：麦克风封装自带一个 ø0.40 mm 的进音孔，就是这样漏看的）。
+const cutouts = [];
+try {
+  const src = await eda.lib_Footprint.getDocumentSource(fpUuid, fpLib);
+  for (const line of String(src || '').split('\n')) {
+    if (!line.startsWith('{"type":"FILL"')) continue;
+    const body = JSON.parse(line.split('||')[1].replace(/\|$/, ''));
+    if (body.layerId !== 12) continue;
+    const path = body.path; const flat = Array.isArray(path[0]) ? path[0] : path;
+    if (flat[0] === 'CIRCLE') cutouts.push({ shape: 'CIRCLE', x: r(flat[1]), y: r(flat[2]), diameter: r(2 * flat[3]) });
+    else cutouts.push({ shape: 'POLYGON', path: JSON.stringify(path).slice(0, 200) });
+  }
+} catch (e) { cutouts.push({ error: String(e && e.message || e) }); }
 return {
+  cutouts,
   device: d.name, lcsc: op['Supplier Part'] || d.supplierId, manufacturer: d.manufacturer || op['Manufacturer'],
   footprint: (d.footprint && d.footprint.name) || d.footprintName, footprintUuid: fpUuid,
   bodyBBox: g.bodyBBox && Object.fromEntries(Object.entries(g.bodyBBox).map(([k, v]) => [k, r(v)])),

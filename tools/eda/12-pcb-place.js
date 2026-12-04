@@ -56,15 +56,18 @@ const padCenter = (spec) => {
 };
 // 板上自己开的孔（04 板加的）：pcb.holes 每项 {"name":"…","pad":"U3.3","diameter_mil":24,"plated":false}，孔心落在那颗器件那号焊盘的中心。
 //   用处：底部进音的麦克风，封装里没有进音孔，要在它的进音口正下方开一个不镀铜的孔。孔是一个「没有铜环、孔径等于焊盘大小」的独立焊盘。
-//   每次跑这一步都先删掉上一次建的（焊盘编号以 olb- 开头的独立焊盘），再按表重建，所以挪了器件孔会跟着走。
+//   每次跑这一步都先删掉上一次建的（焊盘编号以 OLB 开头的焊盘），再按表重建，所以挪了器件孔会跟着走。
+//   踩过的坑（04 板）：建的时候传的编号 olb-U3-sound-port，存下去变成了 OLBU3SOUNDPORT（转大写、去掉了 -），按 olb- 找就找不到，会越叠越多。
+//   另外 pcb_PrimitivePad.getAll() 返回的不只是独立焊盘，器件上的焊盘也在里面，所以只能靠编号认。
+//   再一个坑：先用 olb.py libfp 看封装里有没有自带的孔。04 板的麦克风封装自带一个 ø0.40 mm 的多层挖孔，再开一个就是两孔重叠，DRC 报孔距。
 out.holesRemoved = 0; out.holes = []; out.holeErrors = [];
-const oldHoles = (await eda.pcb_PrimitivePad.getAll()).filter(q => String(q.getState_PadNumber() || '').startsWith('olb-')).map(q => q.getState_PrimitiveId());
+const oldHoles = (await eda.pcb_PrimitivePad.getAll()).filter(q => String(q.getState_PadNumber() || '').toUpperCase().startsWith('OLB')).map(q => q.getState_PrimitiveId());
 if (oldHoles.length) { await eda.pcb_PrimitivePad.delete(oldHoles); out.holesRemoved = oldHoles.length; }
 for (const h of __CLI__.args.holes || []) {
   const at = padCenter(h.pad); const d = h.diameter_mil;
   if (!at || !(d > 0)) { out.holeErrors.push({ name: h.name, e: '找不到 ' + h.pad + ' 这只焊盘，或孔径没写' }); continue; }
   try {
-    const g = await eda.pcb_PrimitivePad.create(12, 'olb-' + h.name, at[0], at[1], 0, ['ELLIPSE', d, d], '', ['ROUND', d], 0, 0, 0, !!h.plated, 0);
+    const g = await eda.pcb_PrimitivePad.create(12, 'OLB' + String(h.name).replace(/[^A-Za-z0-9]/g, '').toUpperCase(), at[0], at[1], 0, ['ELLIPSE', d, d], '', ['ROUND', d], 0, 0, 0, !!h.plated, 0);
     if (!g) throw new Error('create 返回空');
     out.holes.push({ name: h.name, id: g.getState_PrimitiveId(), padNumber: g.getState_PadNumber(), x: r(g.getState_X()), y: r(g.getState_Y()),
       hole: g.getState_Hole(), plated: g.getState_Metallization(), layer: g.getState_Layer() });

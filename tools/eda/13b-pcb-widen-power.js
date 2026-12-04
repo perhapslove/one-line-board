@@ -8,8 +8,12 @@ const { nets, width } = __CLI__.args; const out = { changed: 0, byNet: {}, width
 // 坑：改线宽后，编辑器会把首尾相接的同宽线段合并，旧的图元 ID 就失效了（报 Cannot read properties of undefined (reading 'isAsync')）。
 // 所以每一轮都重新取一遍全部走线，改到没有需要改的为止。
 out.errors = 0;
+// 坑（04 板）：极速引擎在细间距的芯片里面会故意走比默认线宽更细的「颈缩」线段（04 板功放两只电源脚之间那一段只有 5 mil）。
+// 原来这里把它们也加粗到 20，报间距后再退回 fallback（10 mil），比原来还粗，退不干净。所以比 fallback 还细的线段是引擎有意为之，不加粗、不动。
+const fallback0 = __CLI__.args.fallback || 10;
+out.necksKept = (await eda.pcb_PrimitiveLine.getAll()).filter(l => (l.getState_Layer() === 1 || l.getState_Layer() === 2) && nets.includes(l.getState_Net()) && l.getState_LineWidth() < fallback0 - 0.01).length;
 for (let round = 0; round < 20; round++) {
-  const todo = (await eda.pcb_PrimitiveLine.getAll()).filter(l => (l.getState_Layer() === 1 || l.getState_Layer() === 2) && nets.includes(l.getState_Net()) && Math.abs(l.getState_LineWidth() - width) > 0.01);
+  const todo = (await eda.pcb_PrimitiveLine.getAll()).filter(l => (l.getState_Layer() === 1 || l.getState_Layer() === 2) && nets.includes(l.getState_Net()) && Math.abs(l.getState_LineWidth() - width) > 0.01 && l.getState_LineWidth() >= fallback0 - 0.01);
   if (!todo.length) break;
   for (const l of todo) {
     try { await eda.pcb_PrimitiveLine.modify(l.getState_PrimitiveId(), { lineWidth: width }); out.changed++; out.byNet[l.getState_Net()] = (out.byNet[l.getState_Net()] || 0) + 1; }

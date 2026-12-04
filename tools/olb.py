@@ -540,7 +540,7 @@ class Runner:
                                                    "fallback": rt.get("fallbackWidth_mil", 10)}, raw="10-widen", timeout_ms=600000)
         clearance = sum(g["count"] for g in v.get("groups") or [] if "Clearance" in g["name"])
         nums = {"powerNets": rt["powerNets"], "changed": v.get("changed"), "revertedSegments": len(v.get("reverted") or []),
-                "widths": v.get("widths"), "clearanceErrorsLeft": clearance}
+                "necksKept": v.get("necksKept"), "widths": v.get("widths"), "clearanceErrorsLeft": clearance}
         if clearance:
             left = v.get("spacingLeft") or []
             nums["spacingLeft"] = left
@@ -865,7 +865,8 @@ def cmd_libpins(o):
 
 
 def cmd_libfp(o):
-    """读元件库里几颗料的封装：每个焊盘的编号、大小、层、有没有孔、孔镀不镀铜（只读）。
+    """读元件库里几颗料的封装：每个焊盘的编号、大小、层、有没有孔、孔镀不镀铜，以及封装里自带的挖孔（只读）。
+    挖孔是画在多层上的 FILL，LIB_Footprint.getGeometry 不报，这里读封装源码补上（04 板的麦克风封装自带 ø0.40 mm 进音孔，第一次没看到）。
     为什么要有它（04 板）：底部进音的麦克风要在板上开进音孔，要先知道封装自带不带这个孔；
     接口座上的孔镀不镀铜，决定了极速布线引擎会不会贴着它走线（02、03 板的 Type-C 定位孔）。这些在布局之前就该知道。"""
     def fn(eda, sid):
@@ -884,8 +885,13 @@ def cmd_libfp(o):
         return 0
     for v in r["value"]:
         holes = [q for q in v["pads"] if q.get("hole")]
+        cut = v.get("cutouts") or []
         print(f"== {v['device']}（立创编号 {v.get('lcsc')}），封装 {v.get('footprint')}，{len(v['pads'])} 个焊盘，"
-              f"带孔的 {len(holes)} 个（其中不镀铜的 {sum(1 for q in holes if not q.get('plated'))} 个）。单位 mil，封装自身坐标")
+              f"带孔的 {len(holes)} 个（其中不镀铜的 {sum(1 for q in holes if not q.get('plated'))} 个），"
+              f"封装自带的挖孔（多层 FILL）{len(cut)} 个。单位 mil，封装自身坐标")
+        for c in cut:
+            print(f"   挖孔 {c.get('shape')} " + (f"中心 ({c['x']}, {c['y']})  直径 {c['diameter']}（{round(c['diameter'] * 0.0254, 3)} mm）"
+                                                  if c.get("shape") == "CIRCLE" else json.dumps(c, ensure_ascii=False)))
         for q in v["pads"]:
             hole = f"  孔 {q['hole']} {q.get('holeDiameter')}{'（镀铜）' if q.get('plated') else '（不镀铜）'}" if q.get("hole") else ""
             print(f"   焊盘 {q['pad']:<4} {q['shape']:<8} 中心 ({q['x']}, {q['y']})  {q['w']} x {q['h']}  转 {q['rot']}  层 {q['layers']}{hole}")
