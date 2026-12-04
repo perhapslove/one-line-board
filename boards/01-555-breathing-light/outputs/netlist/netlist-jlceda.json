@@ -1,47 +1,47 @@
 {
     "version": "2.0.0",
-    "projectId": "d71336baf346c8b01875c8c549aecfee5a8c174853a0fcde5632c98d10a53086",
+    "projectId": "6efa98dd0aabb50651e4c75cb2503b64658e0eefc7f55ec106b75da1146ff5f2",
     "components": {
-        "gge31": {
+        "gge1": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "78caec83316cd05e",
-                "Footprint": "87cc447fe5ff9d1a",
+                "Device": "27e6e8434b08ff43",
+                "Footprint": "ff21ddf84f2fce23",
                 "PCB Layer": "Default",
-                "Symbol": "06f1a910de1fa3d3",
+                "Symbol": "89a5a719d3eea790",
                 "Designator": "J1",
-                "Unique ID": "gge31",
-                "LCSC Part Name": "Type-C 母 卧贴",
-                "Supplier Part": "C668623",
-                "Manufacturer": "SHOU HAN(首韩)",
-                "Manufacturer Part": "TYPE-C 6P(073)",
-                "Supplier Footprint": "SMD",
-                "JLCPCB Part Class": "Extended Part",
-                "Datasheet": "https://item.szlcsc.com/datasheet/TYPE-C%25206P(073)/698566.html",
-                "Supplier": "LCSC",
-                "3D Model": "5572357f2a5242b0b12e4512f7b213ab",
-                "3D Model Title": "TYPE-C-SMD_TYPE-C-6P-073",
-                "3D Model Transform": "351.968,281.49546,0,0,0,0,0.002,-46.967,-39.37",
-                "Connector Type": "Type-C",
-                "Protocol Standard": "-",
-                "Gender": "母",
-                "Mounting Type": "卧贴",
-                "Number of Contacts": "6P",
-                "Number of Ports": "1",
-                "Current Rating-Power": "3A",
-                "Voltage Rating": "5V",
-                "Connect-Disconnect Life": "1万次",
-                "Supplementary Features": "-",
-                "Center Height": "-",
-                "Length": "6.8mm",
-                "Detection color": "黑色",
-                "Operating Temperature": "-30℃~+80℃",
-                "Name": "={Manufacturer Part}",
-                "Description": "连接器类型:Type-C;协议标准:-;公母:母;安装方式:卧贴;触点数量:6P;端口数量:1;额定电流 - 电源:3A;工作温度:-30℃~+80℃;",
-                "Reuse Block": "",
+                "Channel ID": "$1I1",
                 "Group ID": "",
-                "Channel ID": "$1I32",
+                "Reuse Block": "",
+                "Description": "连接器类型:Type-C;协议标准:-;公母:母;安装方式:卧贴;触点数量:6P;端口数量:1;额定电流 - 电源:3A;工作温度:-30℃~+80℃;",
+                "Name": "={Manufacturer Part}",
+                "Operating Temperature": "-30℃~+80℃",
+                "Detection color": "黑色",
+                "Length": "6.8mm",
+                "Center Height": "-",
+                "Supplementary Features": "-",
+                "Connect-Disconnect Life": "1万次",
+                "Voltage Rating": "5V",
+                "Current Rating-Power": "3A",
+                "Number of Ports": "1",
+                "Number of Contacts": "6P",
+                "Mounting Type": "卧贴",
+                "Gender": "母",
+                "Protocol Standard": "-",
+                "Connector Type": "Type-C",
+                "3D Model Transform": "351.968,281.49546,0,0,0,0,0.002,-46.967,-39.37",
+                "3D Model Title": "TYPE-C-SMD_TYPE-C-6P-073",
+                "3D Model": "5572357f2a5242b0b12e4512f7b213ab",
+                "Supplier": "LCSC",
+                "Datasheet": "https://item.szlcsc.com/datasheet/TYPE-C%25206P(073)/698566.html",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "SMD",
+                "Manufacturer Part": "TYPE-C 6P(073)",
+                "Manufacturer": "SHOU HAN(首韩)",
+                "Supplier Part": "C668623",
+                "LCSC Part Name": "Type-C 母 卧贴",
+                "Unique ID": "gge1",
                 "DeviceName": "TYPE-C 6P(073)",
                 "FootprintName": "TYPE-C-SMD_TYPE-C-6P-073"
             },
@@ -122,16 +122,16 @@
                 }
             }
         },
-        "gge32": {
+        "gge2": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "b145e249fd6369e0",
-                "Footprint": "ec559f93fe813369",
+                "Device": "d58a603dc812d7b9",
+                "Footprint": "800ab330ae8d1dbb",
                 "PCB Layer": "Default",
-                "Symbol": "37ffd287b50944c7",
+                "Symbol": "0a1e1ed52c908d1a",
                 "Designator": "R1",
-                "Unique ID": "gge32",
+                "Unique ID": "gge2",
                 "LCSC Part Name": "厚膜电阻 5.1kΩ ±1%",
                 "Supplier Part": "C27834",
                 "Manufacturer": "UNI-ROYAL(厚声)",
@@ -154,7 +154,7 @@
                 "Description": "电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I33",
+                "Channel ID": "$1I2",
                 "DeviceName": "0805W8F5101T5E",
                 "FootprintName": "R0805"
             },
@@ -185,16 +185,16 @@
                 }
             }
         },
-        "gge33": {
+        "gge3": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "b145e249fd6369e0",
-                "Footprint": "ec559f93fe813369",
+                "Device": "d58a603dc812d7b9",
+                "Footprint": "800ab330ae8d1dbb",
                 "PCB Layer": "Default",
-                "Symbol": "37ffd287b50944c7",
+                "Symbol": "0a1e1ed52c908d1a",
                 "Designator": "R2",
-                "Unique ID": "gge33",
+                "Unique ID": "gge3",
                 "LCSC Part Name": "厚膜电阻 5.1kΩ ±1%",
                 "Supplier Part": "C27834",
                 "Manufacturer": "UNI-ROYAL(厚声)",
@@ -217,7 +217,7 @@
                 "Description": "电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I34",
+                "Channel ID": "$1I3",
                 "DeviceName": "0805W8F5101T5E",
                 "FootprintName": "R0805"
             },
@@ -248,16 +248,16 @@
                 }
             }
         },
-        "gge34": {
+        "gge4": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "fbabf22b31df6ad6",
-                "Footprint": "b7717c3ba271ae42",
+                "Device": "72cdc3a6f730198e",
+                "Footprint": "e40806b6f44f7341",
                 "PCB Layer": "Default",
-                "Symbol": "0422cf1674833f1f",
+                "Symbol": "a2f49589e285cbb8",
                 "Designator": "C1",
-                "Unique ID": "gge34",
+                "Unique ID": "gge4",
                 "LCSC Part Name": "10uF ±10% 25V",
                 "Supplier Part": "C15850",
                 "Manufacturer": "SAMSUNG(三星)",
@@ -277,7 +277,7 @@
                 "Description": "容值:10uF;精度:±10%;额定电压:25V;温度系数:X5R;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I35",
+                "Channel ID": "$1I4",
                 "DeviceName": "CL21A106KAYNNNE_C15850",
                 "FootprintName": "C0805"
             },
@@ -308,16 +308,16 @@
                 }
             }
         },
-        "gge35": {
+        "gge5": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "039f79e6c7bfa895",
-                "Footprint": "7ad7d3d1306eb183",
+                "Device": "fdc0c812f908c043",
+                "Footprint": "46bd3b7b1822c270",
                 "PCB Layer": "Default",
-                "Symbol": "5dde99b2b12e6a99",
+                "Symbol": "a3be184a7f5eed07",
                 "Designator": "U1",
-                "Unique ID": "gge35",
+                "Unique ID": "gge5",
                 "LCSC Part Name": "1A线性锂离子电池充电器",
                 "Supplier Part": "C16581",
                 "Manufacturer": "TOPPOWER(南京拓微)",
@@ -347,7 +347,7 @@
                 "Description": "工作电压:4V~8V;最大充电电流:1A;电池类型:锂电池;电池节数:1;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I36",
+                "Channel ID": "$1I5",
                 "DeviceName": "TP4056-42-ESOP8",
                 "FootprintName": "ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP"
             },
@@ -448,16 +448,16 @@
                 }
             }
         },
-        "gge36": {
+        "gge6": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "b145e249fd6369e0",
-                "Footprint": "ec559f93fe813369",
+                "Device": "d58a603dc812d7b9",
+                "Footprint": "800ab330ae8d1dbb",
                 "PCB Layer": "Default",
-                "Symbol": "37ffd287b50944c7",
+                "Symbol": "0a1e1ed52c908d1a",
                 "Designator": "R3",
-                "Unique ID": "gge36",
+                "Unique ID": "gge6",
                 "LCSC Part Name": "厚膜电阻 5.1kΩ ±1%",
                 "Supplier Part": "C27834",
                 "Manufacturer": "UNI-ROYAL(厚声)",
@@ -480,7 +480,7 @@
                 "Description": "电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I37",
+                "Channel ID": "$1I6",
                 "DeviceName": "0805W8F5101T5E",
                 "FootprintName": "R0805"
             },
@@ -511,16 +511,72 @@
                 }
             }
         },
-        "gge38": {
+        "gge7": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "365270924b4791cd",
-                "Footprint": "ec559f93fe813369",
+                "Device": "b7ab8348a5ed0b8d",
+                "Footprint": "75ebdee995a597da",
                 "PCB Layer": "Default",
-                "Symbol": "7d4b67ee4c04393c",
+                "Symbol": "9b35ef5551fd5521",
+                "Designator": "LED2",
+                "Unique ID": "gge7",
+                "LCSC Part Name": "0805 红灯 高亮",
+                "Supplier Part": "C2295",
+                "Manufacturer": "KENTO",
+                "Manufacturer Part": "KT-0805R",
+                "Supplier Footprint": "0805",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "",
+                "Supplier": "LCSC",
+                "3D Model": "6ccd75a2b5134d6ab756ecf3c14a7290",
+                "3D Model Title": "LED0805-RD",
+                "3D Model Transform": "79.527,49.2125,0,0,0,0,0,0,0",
+                "Name": "={Manufacturer Part}",
+                "Description": "亮度值 Iv=90~100mcd @IF=20mA",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I7",
+                "DeviceName": "KT-0805R",
+                "FootprintName": "LED0805-R-RD"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "A",
+                    "number": "1",
+                    "net": "LED2_A",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "K",
+                    "number": "2",
+                    "net": "CHRG",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge8": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "abd6fcdd2a3cce0b",
+                "Footprint": "800ab330ae8d1dbb",
+                "PCB Layer": "Default",
+                "Symbol": "3cbf9a22590afdaa",
                 "Designator": "R4",
-                "Unique ID": "gge38",
+                "Unique ID": "gge8",
                 "LCSC Part Name": "1kΩ ±1% 125mW 厚膜电阻",
                 "Supplier Part": "C17513",
                 "Manufacturer": "UNI-ROYAL(厚声)",
@@ -543,7 +599,7 @@
                 "Description": "电阻类型:厚膜电阻;阻值:1kΩ;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I39",
+                "Channel ID": "$1I8",
                 "DeviceName": "0805W8F1001T5E",
                 "FootprintName": "R0805"
             },
@@ -574,16 +630,16 @@
                 }
             }
         },
-        "gge39": {
+        "gge9": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "e2e7303740fbe817",
-                "Footprint": "3198f529cebecb8b",
+                "Device": "2b3c0ec45b849af0",
+                "Footprint": "75ebdee995a597da",
                 "PCB Layer": "Default",
-                "Symbol": "d8772f88baab8695",
+                "Symbol": "e55ff2dc6c09270c",
                 "Designator": "LED3",
-                "Unique ID": "gge39",
+                "Unique ID": "gge9",
                 "LCSC Part Name": "0805 翠绿 高亮",
                 "Supplier Part": "C2297",
                 "Manufacturer": "KENTO",
@@ -613,7 +669,7 @@
                 "Description": "灯头类型:2mmx1.25mm方形灯头;发光颜色:翠绿色;正向压降(Vf):2.6V~3.1V;功率:100mW;正向电流:5mA;波长:513nm~528nm;二极管配置:独立二极管;透镜颜色:无色透明透镜;色温:-;发光强度:430mcd;发光角度:120°;载带方式:-;工作温度:-40℃~+85℃;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I40",
+                "Channel ID": "$1I9",
                 "DeviceName": "KT-0805G",
                 "FootprintName": "LED0805-R-RD"
             },
@@ -644,16 +700,16 @@
                 }
             }
         },
-        "gge40": {
+        "gge10": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "365270924b4791cd",
-                "Footprint": "ec559f93fe813369",
+                "Device": "abd6fcdd2a3cce0b",
+                "Footprint": "800ab330ae8d1dbb",
                 "PCB Layer": "Default",
-                "Symbol": "7d4b67ee4c04393c",
+                "Symbol": "3cbf9a22590afdaa",
                 "Designator": "R5",
-                "Unique ID": "gge40",
+                "Unique ID": "gge10",
                 "LCSC Part Name": "1kΩ ±1% 125mW 厚膜电阻",
                 "Supplier Part": "C17513",
                 "Manufacturer": "UNI-ROYAL(厚声)",
@@ -676,7 +732,7 @@
                 "Description": "电阻类型:厚膜电阻;阻值:1kΩ;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I41",
+                "Channel ID": "$1I10",
                 "DeviceName": "0805W8F1001T5E",
                 "FootprintName": "R0805"
             },
@@ -707,16 +763,16 @@
                 }
             }
         },
-        "gge41": {
+        "gge11": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "fbabf22b31df6ad6",
-                "Footprint": "b7717c3ba271ae42",
+                "Device": "72cdc3a6f730198e",
+                "Footprint": "e40806b6f44f7341",
                 "PCB Layer": "Default",
-                "Symbol": "0422cf1674833f1f",
+                "Symbol": "a2f49589e285cbb8",
                 "Designator": "C2",
-                "Unique ID": "gge41",
+                "Unique ID": "gge11",
                 "LCSC Part Name": "10uF ±10% 25V",
                 "Supplier Part": "C15850",
                 "Manufacturer": "SAMSUNG(三星)",
@@ -736,7 +792,7 @@
                 "Description": "容值:10uF;精度:±10%;额定电压:25V;温度系数:X5R;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I42",
+                "Channel ID": "$1I11",
                 "DeviceName": "CL21A106KAYNNNE_C15850",
                 "FootprintName": "C0805"
             },
@@ -767,16 +823,16 @@
                 }
             }
         },
-        "gge42": {
+        "gge12": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "5e435783ab250129",
-                "Footprint": "9571ee5d7265f920",
+                "Device": "51e709a8d03f0e57",
+                "Footprint": "3c1df20a158445f0",
                 "PCB Layer": "Default",
-                "Symbol": "ffccff647ca863b9",
+                "Symbol": "8e8c18f7350259ad",
                 "Designator": "J2",
-                "Unique ID": "gge42",
+                "Unique ID": "gge12",
                 "LCSC Part Name": "1x2P 间距:2mm 直插 系列:PH",
                 "Supplier Part": "C20504437",
                 "Manufacturer": "JST",
@@ -812,7 +868,7 @@
                 "Description": "插针结构:1x2P;间距:2mm;安装方式:直插;参考系列:PH;总PIN数:2P;排数:1;每排PIN数:2;行距:-;额定电流:2A;触头材质:黄铜;触头镀层:锡;工作温度范围:-25℃~+85℃;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I43",
+                "Channel ID": "$1I12",
                 "DeviceName": "B2B-PH-K-S",
                 "FootprintName": "CONN-TH_B2B-PH-K-S"
             },
@@ -843,16 +899,16 @@
                 }
             }
         },
-        "gge43": {
+        "gge13": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "dba61b768ee611b8",
-                "Footprint": "4f9fb5370bc02758",
+                "Device": "03b9e11c71dcfa4f",
+                "Footprint": "9e693f8b92165a7b",
                 "PCB Layer": "Default",
-                "Symbol": "692b115af444676c",
+                "Symbol": "44b771c153ea1db8",
                 "Designator": "U2",
-                "Unique ID": "gge43",
+                "Unique ID": "gge13",
                 "LCSC Part Name": "单节锂离子/锂聚合物电池保护IC",
                 "Supplier Part": "C351410",
                 "Manufacturer": "PUOLOP(迪浦)",
@@ -882,7 +938,7 @@
                 "Description": "工作电压:300mV~10V;最大充电电流:-;电池类型:锂电池;电池节数:1;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I44",
+                "Channel ID": "$1I13",
                 "DeviceName": "DW01A_C351410",
                 "FootprintName": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL"
             },
@@ -953,16 +1009,16 @@
                 }
             }
         },
-        "gge44": {
+        "gge14": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "cffd608a0b6cbcbd",
-                "Footprint": "ec559f93fe813369",
+                "Device": "19f934880ab0b162",
+                "Footprint": "800ab330ae8d1dbb",
                 "PCB Layer": "Default",
-                "Symbol": "77adc473c30c6c3c",
+                "Symbol": "2b240ed92c217474",
                 "Designator": "R6",
-                "Unique ID": "gge44",
+                "Unique ID": "gge14",
                 "LCSC Part Name": "100Ω ±1% 125mW 厚膜电阻",
                 "Supplier Part": "C17408",
                 "Manufacturer": "UNI-ROYAL(厚声)",
@@ -985,7 +1041,7 @@
                 "Description": "电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I45",
+                "Channel ID": "$1I14",
                 "DeviceName": "0805W8F1000T5E",
                 "FootprintName": "R0805"
             },
@@ -1016,16 +1072,16 @@
                 }
             }
         },
-        "gge45": {
+        "gge15": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "163769240afb2952",
-                "Footprint": "b7717c3ba271ae42",
+                "Device": "94b8d43544d609ba",
+                "Footprint": "e40806b6f44f7341",
                 "PCB Layer": "Default",
-                "Symbol": "761d6a97e1b9db03",
+                "Symbol": "606eebd4b70c754b",
                 "Designator": "C3",
-                "Unique ID": "gge45",
+                "Unique ID": "gge15",
                 "LCSC Part Name": "100nF ±10% 50V",
                 "Supplier Part": "C1711",
                 "Manufacturer": "SAMSUNG(三星)",
@@ -1045,7 +1101,7 @@
                 "Description": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I46",
+                "Channel ID": "$1I15",
                 "DeviceName": "CL21B104KBCNNNC",
                 "FootprintName": "C0805"
             },
@@ -1076,16 +1132,16 @@
                 }
             }
         },
-        "gge46": {
+        "gge16": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "365270924b4791cd",
-                "Footprint": "ec559f93fe813369",
+                "Device": "abd6fcdd2a3cce0b",
+                "Footprint": "800ab330ae8d1dbb",
                 "PCB Layer": "Default",
-                "Symbol": "7d4b67ee4c04393c",
+                "Symbol": "3cbf9a22590afdaa",
                 "Designator": "R7",
-                "Unique ID": "gge46",
+                "Unique ID": "gge16",
                 "LCSC Part Name": "1kΩ ±1% 125mW 厚膜电阻",
                 "Supplier Part": "C17513",
                 "Manufacturer": "UNI-ROYAL(厚声)",
@@ -1108,7 +1164,7 @@
                 "Description": "电阻类型:厚膜电阻;阻值:1kΩ;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I47",
+                "Channel ID": "$1I16",
                 "DeviceName": "0805W8F1001T5E",
                 "FootprintName": "R0805"
             },
@@ -1139,16 +1195,16 @@
                 }
             }
         },
-        "gge47": {
+        "gge17": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "9fadb6849faaaae3",
-                "Footprint": "49a3fe21914e8b9f",
+                "Device": "6d3beda70f1be563",
+                "Footprint": "e4eec589fc561255",
                 "PCB Layer": "Default",
-                "Symbol": "a399e2a951304fb8",
+                "Symbol": "4f7cddcec2e8d430",
                 "Designator": "Q1",
-                "Unique ID": "gge47",
+                "Unique ID": "gge17",
                 "LCSC Part Name": "2个N沟道 耐压:20V 电流:6A",
                 "Supplier Part": "C908265",
                 "Manufacturer": "FUXINSEMI(富芯森美)",
@@ -1178,7 +1234,7 @@
                 "Description": "数量:2个N沟道;漏源电压(Vdss):20V;连续漏极电流(Id):6A;导通电阻(RDS(on)):18mΩ@4.5V;耗散功率(Pd):1.5W;阈值电压(Vgs(th)):1.2V;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I48",
+                "Channel ID": "$1I17",
                 "DeviceName": "FS8205A_C908265",
                 "FootprintName": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR"
             },
@@ -1249,16 +1305,16 @@
                 }
             }
         },
-        "gge48": {
+        "gge18": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "7625693f657ac931",
-                "Footprint": "c218a66c96bd70da",
+                "Device": "cf0d752c5bfa0a53",
+                "Footprint": "b0e212524fb7d2aa",
                 "PCB Layer": "Default",
-                "Symbol": "6f5f33544cff9728",
+                "Symbol": "e8dbc488e37b0983",
                 "Designator": "SW1",
-                "Unique ID": "gge48",
+                "Unique ID": "gge18",
                 "LCSC Part Name": "MSK12C02 白柄1.5编带",
                 "Supplier Part": "C431540",
                 "Manufacturer": "SHOU HAN(首韩)",
@@ -1286,7 +1342,7 @@
                 "Description": "电路结构:单刀双掷;安装方式:卧贴;开关颜色:-;额定电流:50mA;额定电压:12V;工作寿命:1万次;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I49",
+                "Channel ID": "$1I18",
                 "DeviceName": "MSK12C02",
                 "FootprintName": "SW-TH_MSK12C02"
             },
@@ -1337,16 +1393,16 @@
                 }
             }
         },
-        "gge49": {
+        "gge19": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "1bd912cd9fe1b25e",
-                "Footprint": "0aa64463ad4b86b3",
+                "Device": "3849a9440a27d093",
+                "Footprint": "e663f37ea13b3f87",
                 "PCB Layer": "Default",
-                "Symbol": "20ac89d1182c4880",
+                "Symbol": "2a89658ebfd8ef74",
                 "Designator": "U3",
-                "Unique ID": "gge49",
+                "Unique ID": "gge19",
                 "LCSC Part Name": "LinCMOS定时器",
                 "Supplier Part": "C6987",
                 "Manufacturer": "TI(德州仪器)",
@@ -1368,7 +1424,7 @@
                 "Description": "TLC555 2.1MHz、250μA、低功耗计时器",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I50",
+                "Channel ID": "$1I19",
                 "DeviceName": "TLC555IDR",
                 "FootprintName": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL"
             },
@@ -1459,16 +1515,16 @@
                 }
             }
         },
-        "gge50": {
+        "gge20": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "90e1ebc40a9d5ced",
-                "Footprint": "ec559f93fe813369",
+                "Device": "2fa41c767e503d3c",
+                "Footprint": "800ab330ae8d1dbb",
                 "PCB Layer": "Default",
-                "Symbol": "a706ad94d5073095",
+                "Symbol": "cfe7448acc583ad5",
                 "Designator": "R8",
-                "Unique ID": "gge50",
+                "Unique ID": "gge20",
                 "LCSC Part Name": "厚膜电阻 10kΩ ±1%",
                 "Supplier Part": "C17414",
                 "Manufacturer": "UNI-ROYAL(厚声)",
@@ -1491,7 +1547,7 @@
                 "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I51",
+                "Channel ID": "$1I20",
                 "DeviceName": "0805W8F1002T5E_C17414",
                 "FootprintName": "R0805"
             },
@@ -1522,16 +1578,16 @@
                 }
             }
         },
-        "gge51": {
+        "gge21": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "550d463b43495077",
-                "Footprint": "ec559f93fe813369",
+                "Device": "27bcc200ae000db2",
+                "Footprint": "800ab330ae8d1dbb",
                 "PCB Layer": "Default",
-                "Symbol": "102d13166c18b64e",
+                "Symbol": "9c4956c596bb8d19",
                 "Designator": "R9",
-                "Unique ID": "gge51",
+                "Unique ID": "gge21",
                 "LCSC Part Name": "100kΩ ±1% 125mW 厚膜电阻",
                 "Supplier Part": "C149504",
                 "Manufacturer": "UNI-ROYAL(厚声)",
@@ -1554,7 +1610,7 @@
                 "Description": "电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I52",
+                "Channel ID": "$1I21",
                 "DeviceName": "0805W8F1003T5E",
                 "FootprintName": "R0805"
             },
@@ -1585,16 +1641,16 @@
                 }
             }
         },
-        "gge52": {
+        "gge22": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "dea55936cc5a071b",
-                "Footprint": "b7717c3ba271ae42",
+                "Device": "371f8cacf26a5b0c",
+                "Footprint": "e40806b6f44f7341",
                 "PCB Layer": "Default",
-                "Symbol": "9c5c547b8e734ec5",
+                "Symbol": "1025e37cb34838f3",
                 "Designator": "C4",
-                "Unique ID": "gge52",
+                "Unique ID": "gge22",
                 "LCSC Part Name": "22uF ±20% 25V",
                 "Supplier Part": "C45783",
                 "Manufacturer": "SAMSUNG(三星)",
@@ -1614,7 +1670,7 @@
                 "Description": "容值:22uF;精度:±20%;额定电压:25V;温度系数:X5R;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I53",
+                "Channel ID": "$1I22",
                 "DeviceName": "CL21A226MAQNNNE",
                 "FootprintName": "C0805"
             },
@@ -1645,16 +1701,16 @@
                 }
             }
         },
-        "gge53": {
+        "gge23": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "163769240afb2952",
-                "Footprint": "b7717c3ba271ae42",
+                "Device": "94b8d43544d609ba",
+                "Footprint": "e40806b6f44f7341",
                 "PCB Layer": "Default",
-                "Symbol": "761d6a97e1b9db03",
+                "Symbol": "606eebd4b70c754b",
                 "Designator": "C5",
-                "Unique ID": "gge53",
+                "Unique ID": "gge23",
                 "LCSC Part Name": "100nF ±10% 50V",
                 "Supplier Part": "C1711",
                 "Manufacturer": "SAMSUNG(三星)",
@@ -1674,7 +1730,7 @@
                 "Description": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I54",
+                "Channel ID": "$1I23",
                 "DeviceName": "CL21B104KBCNNNC",
                 "FootprintName": "C0805"
             },
@@ -1705,16 +1761,16 @@
                 }
             }
         },
-        "gge54": {
+        "gge24": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "163769240afb2952",
-                "Footprint": "b7717c3ba271ae42",
+                "Device": "94b8d43544d609ba",
+                "Footprint": "e40806b6f44f7341",
                 "PCB Layer": "Default",
-                "Symbol": "761d6a97e1b9db03",
+                "Symbol": "606eebd4b70c754b",
                 "Designator": "C6",
-                "Unique ID": "gge54",
+                "Unique ID": "gge24",
                 "LCSC Part Name": "100nF ±10% 50V",
                 "Supplier Part": "C1711",
                 "Manufacturer": "SAMSUNG(三星)",
@@ -1734,7 +1790,7 @@
                 "Description": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I55",
+                "Channel ID": "$1I24",
                 "DeviceName": "CL21B104KBCNNNC",
                 "FootprintName": "C0805"
             },
@@ -1765,16 +1821,16 @@
                 }
             }
         },
-        "gge55": {
+        "gge25": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "fbabf22b31df6ad6",
-                "Footprint": "b7717c3ba271ae42",
+                "Device": "72cdc3a6f730198e",
+                "Footprint": "e40806b6f44f7341",
                 "PCB Layer": "Default",
-                "Symbol": "0422cf1674833f1f",
+                "Symbol": "a2f49589e285cbb8",
                 "Designator": "C7",
-                "Unique ID": "gge55",
+                "Unique ID": "gge25",
                 "LCSC Part Name": "10uF ±10% 25V",
                 "Supplier Part": "C15850",
                 "Manufacturer": "SAMSUNG(三星)",
@@ -1794,7 +1850,7 @@
                 "Description": "容值:10uF;精度:±10%;额定电压:25V;温度系数:X5R;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I56",
+                "Channel ID": "$1I25",
                 "DeviceName": "CL21A106KAYNNNE_C15850",
                 "FootprintName": "C0805"
             },
@@ -1825,16 +1881,16 @@
                 }
             }
         },
-        "gge56": {
+        "gge26": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "d615260072a54e70",
-                "Footprint": "c9684a06de7ea272",
+                "Device": "f958f73737121bc8",
+                "Footprint": "3a302feebc125217",
                 "PCB Layer": "Default",
-                "Symbol": "df95755a67021060",
+                "Symbol": "7720ad4b1e287e42",
                 "Designator": "Q2",
-                "Unique ID": "gge56",
+                "Unique ID": "gge26",
                 "LCSC Part Name": "hfe=100~300 NPN 电流:200mA 电压:40V",
                 "Supplier Part": "C20526",
                 "Manufacturer": "CJ(江苏长电/长晶)",
@@ -1862,7 +1918,7 @@
                 "Description": "晶体管类型:NPN;集电极电流(Ic):200mA;集射极击穿电压(Vceo):40V;耗散功率(Pd):200mW;直流电流增益(hFE):100;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I57",
+                "Channel ID": "$1I26",
                 "DeviceName": "MMBT3904(RANGE:100-300)",
                 "FootprintName": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
             },
@@ -1903,16 +1959,16 @@
                 }
             }
         },
-        "gge57": {
+        "gge27": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "d615260072a54e70",
-                "Footprint": "c9684a06de7ea272",
+                "Device": "f958f73737121bc8",
+                "Footprint": "3a302feebc125217",
                 "PCB Layer": "Default",
-                "Symbol": "df95755a67021060",
+                "Symbol": "7720ad4b1e287e42",
                 "Designator": "Q3",
-                "Unique ID": "gge57",
+                "Unique ID": "gge27",
                 "LCSC Part Name": "hfe=100~300 NPN 电流:200mA 电压:40V",
                 "Supplier Part": "C20526",
                 "Manufacturer": "CJ(江苏长电/长晶)",
@@ -1940,7 +1996,7 @@
                 "Description": "晶体管类型:NPN;集电极电流(Ic):200mA;集射极击穿电压(Vceo):40V;耗散功率(Pd):200mW;直流电流增益(hFE):100;",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I58",
+                "Channel ID": "$1I27",
                 "DeviceName": "MMBT3904(RANGE:100-300)",
                 "FootprintName": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
             },
@@ -1981,135 +2037,16 @@
                 }
             }
         },
-        "gge59": {
+        "gge28": {
             "props": {
                 "Add into BOM": "yes",
                 "Convert to PCB": "yes",
-                "Device": "cffd608a0b6cbcbd",
-                "Footprint": "ec559f93fe813369",
+                "Device": "b7ab8348a5ed0b8d",
+                "Footprint": "75ebdee995a597da",
                 "PCB Layer": "Default",
-                "Symbol": "77adc473c30c6c3c",
-                "Designator": "R10",
-                "Unique ID": "gge59",
-                "LCSC Part Name": "100Ω ±1% 125mW 厚膜电阻",
-                "Supplier Part": "C17408",
-                "Manufacturer": "UNI-ROYAL(厚声)",
-                "Manufacturer Part": "0805W8F1000T5E",
-                "Supplier Footprint": "0805",
-                "JLCPCB Part Class": "Basic Part",
-                "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
-                "Supplier": "LCSC",
-                "3D Model": "37a81e68749a4138bd2dfa6897b24b85",
-                "3D Model Title": "R0805_L2.0-W1.3-H0.6",
-                "3D Model Transform": "78.74,51.181,0,0,0,0,0,-0.0005,0",
-                "Type": "厚膜电阻",
-                "Value": "100Ω",
-                "Tolerance": "±1%",
-                "Power(Watts)": "125mW",
-                "Overload Voltage (Max)": "150V",
-                "Temperature Coefficient": "±100ppm/℃",
-                "Operating Temperature Range": "-55℃~+155℃",
-                "Name": "={Value}",
-                "Description": "电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;",
-                "Reuse Block": "",
-                "Group ID": "",
-                "Channel ID": "$1I60",
-                "DeviceName": "0805W8F1000T5E",
-                "FootprintName": "R0805"
-            },
-            "altLibs": {
-                "devices": [],
-                "footprints": []
-            },
-            "pinInfoMap": {
-                "1": {
-                    "name": "1",
-                    "number": "1",
-                    "net": "GND",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "1"
-                    }
-                },
-                "2": {
-                    "name": "2",
-                    "number": "2",
-                    "net": "Q_E",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "2"
-                    }
-                }
-            }
-        },
-        "gge60": {
-            "props": {
-                "Add into BOM": "yes",
-                "Convert to PCB": "yes",
-                "Device": "6cf55ab5b6c29bd1",
-                "Footprint": "3198f529cebecb8b",
-                "PCB Layer": "Default",
-                "Symbol": "1226686f5bcfd123",
-                "Designator": "LED2",
-                "Unique ID": "gge60",
-                "LCSC Part Name": "0805 红灯 高亮",
-                "Supplier Part": "C2295",
-                "Manufacturer": "KENTO",
-                "Manufacturer Part": "KT-0805R",
-                "Supplier Footprint": "0805",
-                "JLCPCB Part Class": "Extended Part",
-                "Datasheet": "",
-                "Supplier": "LCSC",
-                "3D Model": "6ccd75a2b5134d6ab756ecf3c14a7290",
-                "3D Model Title": "LED0805-RD",
-                "3D Model Transform": "79.527,49.2125,0,0,0,0,0,0,0",
-                "Name": "={Manufacturer Part}",
-                "Description": "亮度值 Iv=90~100mcd @IF=20mA",
-                "Reuse Block": "",
-                "Group ID": "",
-                "Channel ID": "$1I61",
-                "DeviceName": "KT-0805R",
-                "FootprintName": "LED0805-R-RD"
-            },
-            "altLibs": {
-                "devices": [],
-                "footprints": []
-            },
-            "pinInfoMap": {
-                "1": {
-                    "name": "A",
-                    "number": "1",
-                    "net": "LED2_A",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "1"
-                    }
-                },
-                "2": {
-                    "name": "K",
-                    "number": "2",
-                    "net": "CHRG",
-                    "pinClass": "",
-                    "pinDifferentialPairClass": "",
-                    "props": {
-                        "Pin Number": "2"
-                    }
-                }
-            }
-        },
-        "gge61": {
-            "props": {
-                "Add into BOM": "yes",
-                "Convert to PCB": "yes",
-                "Device": "6cf55ab5b6c29bd1",
-                "Footprint": "3198f529cebecb8b",
-                "PCB Layer": "Default",
-                "Symbol": "1226686f5bcfd123",
+                "Symbol": "9b35ef5551fd5521",
                 "Designator": "LED1",
-                "Unique ID": "gge61",
+                "Unique ID": "gge28",
                 "LCSC Part Name": "0805 红灯 高亮",
                 "Supplier Part": "C2295",
                 "Manufacturer": "KENTO",
@@ -2125,7 +2062,7 @@
                 "Description": "亮度值 Iv=90~100mcd @IF=20mA",
                 "Reuse Block": "",
                 "Group ID": "",
-                "Channel ID": "$1I62",
+                "Channel ID": "$1I28",
                 "DeviceName": "KT-0805R",
                 "FootprintName": "LED0805-R-RD"
             },
@@ -2148,6 +2085,69 @@
                     "name": "K",
                     "number": "2",
                     "net": "LED1_K",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge29": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "19f934880ab0b162",
+                "Footprint": "800ab330ae8d1dbb",
+                "PCB Layer": "Default",
+                "Symbol": "2b240ed92c217474",
+                "Designator": "R10",
+                "Unique ID": "gge29",
+                "LCSC Part Name": "100Ω ±1% 125mW 厚膜电阻",
+                "Supplier Part": "C17408",
+                "Manufacturer": "UNI-ROYAL(厚声)",
+                "Manufacturer Part": "0805W8F1000T5E",
+                "Supplier Footprint": "0805",
+                "JLCPCB Part Class": "Basic Part",
+                "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
+                "Supplier": "LCSC",
+                "3D Model": "37a81e68749a4138bd2dfa6897b24b85",
+                "3D Model Title": "R0805_L2.0-W1.3-H0.6",
+                "3D Model Transform": "78.74,51.181,0,0,0,0,0,-0.0005,0",
+                "Type": "厚膜电阻",
+                "Value": "100Ω",
+                "Tolerance": "±1%",
+                "Power(Watts)": "125mW",
+                "Overload Voltage (Max)": "150V",
+                "Temperature Coefficient": "±100ppm/℃",
+                "Operating Temperature Range": "-55℃~+155℃",
+                "Name": "={Value}",
+                "Description": "电阻类型:厚膜电阻;阻值:100Ω;精度:±1%;功率:125mW;最大工作电压:150V;温度系数:±100ppm/℃;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I29",
+                "DeviceName": "0805W8F1000T5E",
+                "FootprintName": "R0805"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "Q_E",
                     "pinClass": "",
                     "pinDifferentialPairClass": "",
                     "props": {

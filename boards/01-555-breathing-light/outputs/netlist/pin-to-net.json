@@ -1,1 +1,528 @@
-{"J1.7":"GND","J1.A12":"GND","J1.A9":"VBUS","J1.A5":"CC1","J1.B5":"CC2","J1.B9":"VBUS","J1.B12":"GND","R1.1":"GND","R1.2":"CC1","R2.1":"GND","R2.2":"CC2","C1.1":"GND","C1.2":"VBUS","U1.1":"GND","U1.2":"PROG","U1.3":"GND","U1.4":"VBUS","U1.5":"VBAT","U1.6":"STDBY","U1.7":"CHRG","U1.8":"VBUS","U1.9":"GND","R3.1":"GND","R3.2":"PROG","R4.1":"VBUS","R4.2":"LED2_A","LED3.1":"LED3_A","LED3.2":"STDBY","R5.1":"VBUS","R5.2":"LED3_A","C2.1":"GND","C2.2":"VBAT","J2.1":"VBAT","J2.2":"BATN","U2.1":"OD","U2.2":"DW_VM","U2.3":"OC","U2.4":"","U2.5":"DW_VCC","U2.6":"BATN","R6.1":"VBAT","R6.2":"DW_VCC","C3.1":"BATN","C3.2":"DW_VCC","R7.1":"GND","R7.2":"DW_VM","Q1.1":"BATN","Q1.2":"Q1_D","Q1.3":"GND","Q1.4":"OC","Q1.5":"Q1_D","Q1.6":"OD","SW1.1":"VSW","SW1.2":"VBAT","SW1.3":"","SW1.4":"GND","U3.1":"GND","U3.2":"TH","U3.3":"","U3.4":"VSW","U3.5":"CTRL","U3.6":"TH","U3.7":"DIS","U3.8":"VSW","R8.1":"DIS","R8.2":"VSW","R9.1":"TH","R9.2":"DIS","C4.1":"GND","C4.2":"TH","C5.1":"GND","C5.2":"CTRL","C6.1":"GND","C6.2":"VSW","C7.1":"GND","C7.2":"VSW","Q2.1":"TH","Q2.2":"Q_MID","Q2.3":"VSW","Q3.1":"Q_MID","Q3.2":"Q_E","Q3.3":"LED1_K","R10.1":"GND","R10.2":"Q_E","LED2.1":"LED2_A","LED2.2":"CHRG","LED1.1":"VSW","LED1.2":"LED1_K"}
+{
+ "C1": {
+  "device": "CL21A106KAYNNNE_C15850",
+  "lcsc": "C15850",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "VBUS"
+   }
+  }
+ },
+ "C2": {
+  "device": "CL21A106KAYNNNE_C15850",
+  "lcsc": "C15850",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "VBAT"
+   }
+  }
+ },
+ "C3": {
+  "device": "CL21B104KBCNNNC",
+  "lcsc": "C1711",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "BATN"
+   },
+   "2": {
+    "name": "2",
+    "net": "DW_VCC"
+   }
+  }
+ },
+ "C4": {
+  "device": "CL21A226MAQNNNE",
+  "lcsc": "C45783",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "TH"
+   }
+  }
+ },
+ "C5": {
+  "device": "CL21B104KBCNNNC",
+  "lcsc": "C1711",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "CTRL"
+   }
+  }
+ },
+ "C6": {
+  "device": "CL21B104KBCNNNC",
+  "lcsc": "C1711",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "VSW"
+   }
+  }
+ },
+ "C7": {
+  "device": "CL21A106KAYNNNE_C15850",
+  "lcsc": "C15850",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "VSW"
+   }
+  }
+ },
+ "J1": {
+  "device": "TYPE-C 6P(073)",
+  "lcsc": "C668623",
+  "pins": {
+   "7": {
+    "name": "EH",
+    "net": "GND"
+   },
+   "A12": {
+    "name": "GND",
+    "net": "GND"
+   },
+   "A5": {
+    "name": "CC1",
+    "net": "CC1"
+   },
+   "A9": {
+    "name": "VBUS",
+    "net": "VBUS"
+   },
+   "B12": {
+    "name": "GND",
+    "net": "GND"
+   },
+   "B5": {
+    "name": "CC2",
+    "net": "CC2"
+   },
+   "B9": {
+    "name": "VBUS",
+    "net": "VBUS"
+   }
+  }
+ },
+ "J2": {
+  "device": "B2B-PH-K-S",
+  "lcsc": "C20504437",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "VBAT"
+   },
+   "2": {
+    "name": "2",
+    "net": "BATN"
+   }
+  }
+ },
+ "LED1": {
+  "device": "KT-0805R",
+  "lcsc": "C2295",
+  "pins": {
+   "1": {
+    "name": "A",
+    "net": "VSW"
+   },
+   "2": {
+    "name": "K",
+    "net": "LED1_K"
+   }
+  }
+ },
+ "LED2": {
+  "device": "KT-0805R",
+  "lcsc": "C2295",
+  "pins": {
+   "1": {
+    "name": "A",
+    "net": "LED2_A"
+   },
+   "2": {
+    "name": "K",
+    "net": "CHRG"
+   }
+  }
+ },
+ "LED3": {
+  "device": "KT-0805G",
+  "lcsc": "C2297",
+  "pins": {
+   "1": {
+    "name": "A",
+    "net": "LED3_A"
+   },
+   "2": {
+    "name": "K",
+    "net": "STDBY"
+   }
+  }
+ },
+ "Q1": {
+  "device": "FS8205A_C908265",
+  "lcsc": "C908265",
+  "pins": {
+   "1": {
+    "name": "S1",
+    "net": "BATN"
+   },
+   "2": {
+    "name": "D1/D2",
+    "net": "Q1_D"
+   },
+   "3": {
+    "name": "S2",
+    "net": "GND"
+   },
+   "4": {
+    "name": "G2",
+    "net": "OC"
+   },
+   "5": {
+    "name": "D1/D2",
+    "net": "Q1_D"
+   },
+   "6": {
+    "name": "G1",
+    "net": "OD"
+   }
+  }
+ },
+ "Q2": {
+  "device": "MMBT3904(RANGE:100-300)",
+  "lcsc": "C20526",
+  "pins": {
+   "1": {
+    "name": "B",
+    "net": "TH"
+   },
+   "2": {
+    "name": "E",
+    "net": "Q_MID"
+   },
+   "3": {
+    "name": "C",
+    "net": "VSW"
+   }
+  }
+ },
+ "Q3": {
+  "device": "MMBT3904(RANGE:100-300)",
+  "lcsc": "C20526",
+  "pins": {
+   "1": {
+    "name": "B",
+    "net": "Q_MID"
+   },
+   "2": {
+    "name": "E",
+    "net": "Q_E"
+   },
+   "3": {
+    "name": "C",
+    "net": "LED1_K"
+   }
+  }
+ },
+ "R1": {
+  "device": "0805W8F5101T5E",
+  "lcsc": "C27834",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "CC1"
+   }
+  }
+ },
+ "R10": {
+  "device": "0805W8F1000T5E",
+  "lcsc": "C17408",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "Q_E"
+   }
+  }
+ },
+ "R2": {
+  "device": "0805W8F5101T5E",
+  "lcsc": "C27834",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "CC2"
+   }
+  }
+ },
+ "R3": {
+  "device": "0805W8F5101T5E",
+  "lcsc": "C27834",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "PROG"
+   }
+  }
+ },
+ "R4": {
+  "device": "0805W8F1001T5E",
+  "lcsc": "C17513",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "VBUS"
+   },
+   "2": {
+    "name": "2",
+    "net": "LED2_A"
+   }
+  }
+ },
+ "R5": {
+  "device": "0805W8F1001T5E",
+  "lcsc": "C17513",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "VBUS"
+   },
+   "2": {
+    "name": "2",
+    "net": "LED3_A"
+   }
+  }
+ },
+ "R6": {
+  "device": "0805W8F1000T5E",
+  "lcsc": "C17408",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "VBAT"
+   },
+   "2": {
+    "name": "2",
+    "net": "DW_VCC"
+   }
+  }
+ },
+ "R7": {
+  "device": "0805W8F1001T5E",
+  "lcsc": "C17513",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "DW_VM"
+   }
+  }
+ },
+ "R8": {
+  "device": "0805W8F1002T5E_C17414",
+  "lcsc": "C17414",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "DIS"
+   },
+   "2": {
+    "name": "2",
+    "net": "VSW"
+   }
+  }
+ },
+ "R9": {
+  "device": "0805W8F1003T5E",
+  "lcsc": "C149504",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "TH"
+   },
+   "2": {
+    "name": "2",
+    "net": "DIS"
+   }
+  }
+ },
+ "SW1": {
+  "device": "MSK12C02",
+  "lcsc": "C431540",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "VSW"
+   },
+   "2": {
+    "name": "2",
+    "net": "VBAT"
+   },
+   "3": {
+    "name": "3",
+    "net": ""
+   },
+   "4": {
+    "name": "4",
+    "net": "GND"
+   }
+  }
+ },
+ "U1": {
+  "device": "TP4056-42-ESOP8",
+  "lcsc": "C16581",
+  "pins": {
+   "1": {
+    "name": "TEMP",
+    "net": "GND"
+   },
+   "2": {
+    "name": "PROG",
+    "net": "PROG"
+   },
+   "3": {
+    "name": "GND",
+    "net": "GND"
+   },
+   "4": {
+    "name": "VCC",
+    "net": "VBUS"
+   },
+   "5": {
+    "name": "BAT",
+    "net": "VBAT"
+   },
+   "6": {
+    "name": "STDBY#",
+    "net": "STDBY"
+   },
+   "7": {
+    "name": "CHRG#",
+    "net": "CHRG"
+   },
+   "8": {
+    "name": "CE",
+    "net": "VBUS"
+   },
+   "9": {
+    "name": "EP",
+    "net": "GND"
+   }
+  }
+ },
+ "U2": {
+  "device": "DW01A_C351410",
+  "lcsc": "C351410",
+  "pins": {
+   "1": {
+    "name": "OD",
+    "net": "OD"
+   },
+   "2": {
+    "name": "VM",
+    "net": "DW_VM"
+   },
+   "3": {
+    "name": "OC",
+    "net": "OC"
+   },
+   "4": {
+    "name": "TD",
+    "net": ""
+   },
+   "5": {
+    "name": "VCC",
+    "net": "DW_VCC"
+   },
+   "6": {
+    "name": "GND",
+    "net": "BATN"
+   }
+  }
+ },
+ "U3": {
+  "device": "TLC555IDR",
+  "lcsc": "C6987",
+  "pins": {
+   "1": {
+    "name": "GND",
+    "net": "GND"
+   },
+   "2": {
+    "name": "TRIG",
+    "net": "TH"
+   },
+   "3": {
+    "name": "OUT",
+    "net": ""
+   },
+   "4": {
+    "name": "RESET",
+    "net": "VSW"
+   },
+   "5": {
+    "name": "CONT",
+    "net": "CTRL"
+   },
+   "6": {
+    "name": "THRES",
+    "net": "TH"
+   },
+   "7": {
+    "name": "DISCH",
+    "net": "DIS"
+   },
+   "8": {
+    "name": "VDD",
+    "net": "VSW"
+   }
+  }
+ }
+}

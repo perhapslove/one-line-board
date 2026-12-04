@@ -10,6 +10,34 @@ official_doc: https://prodocs.lceda.cn/storage/texts/api/guide/cli-for-ai.md（�
 
 # 嘉立创 EDA 命令行练习题：锂电池供电、Type-C 充电的 555 呼吸灯板
 
+## 迁移说明（2026-12-04 晚）
+
+**目录结构已迁到通用工具，下面是 12-04 第一次手工走通时的记录。**
+
+- 这块板现在只留自己的东西：`board.json`（板级配置）、三张表（`parts.json` `nets.json` `pcb-layout.json`）、`project/`、`outputs/`、`evidence/`。编辑器脚本全仓库只留一份，在 `tools/eda/`。
+- 重跑整块板只要一条命令（在仓库根目录）：`python3 tools/olb.py run boards/01-555-breathing-light --fresh`。
+- **`project/` 和 `outputs/` 里现在放的是 2026-12-04 18:37 用通用入口从建工程开始重跑（`--fresh`）的结果。** 12-04 下午第一次手工产出的那一版在 git 历史里（提交 `ab071e1`）。重跑的逐步结果在 `evidence/REPORT.md`，屏幕输出在 `evidence/last-run.txt`。
+- 下文命令里的脚本路径已经改成现在的位置。脚本在迁移时有改动（参数见各脚本开头的说明），所以下文的命令是历史记录，不保证照抄还能跑；现在也不需要逐条手敲。
+- 下文提到的 `evidence/` 下数字开头的 `.json`（每步命令的原始返回）当时没有放进公开仓库。这次重跑的原始返回在本机的 `_raw/`，里面有本机路径，同样不进仓库。
+
+回归对比（判据没有改）：
+
+| 闸门 | 第一次手工（下文） | 通用入口重跑 |
+|---|---|---|
+| ERC | 0 条（第二轮） | 0 条（一次过） |
+| 逐脚对账（88 只脚） | 差异 0 | 差异 0 |
+| 自动布线 | 布通，0 根没连上 | 布通，0 根没连上（第 1 次） |
+| DRC | 0 条 | 0 条（对着重新打开的磁盘工程跑） |
+| 生产文件 | Gerber（15 个文件、3 个钻孔文件）、BOM、坐标、STEP、PCB 网表 | 同样齐；板框 45.72 × 27.94 mm；BOM 18 行 29 颗；坐标 29 行 |
+
+不一样的地方：走线这次是 285 段、11 个过孔（第一次 266 段、8 个）。自动布线每次的结果都不一样，今天同一份布局用通用入口布了 8 次（含开发时的试跑），线段数从 248 到 285 不等，每次都布通。所以下文里的走线数、过孔数、图元编号对不上现在 `project/` 里的文件，属正常。
+
+重跑时遇到一件新的事：铺完铜马上读飞线，8 次里有 2 次读到「还有 1 根地线没连上」，把工程存盘、关掉、重新打开再读是 0，DRC 也是 0。我另外做了反向验证（真删掉一段走线再重开，飞线和 DRC 都报得出来）。通用入口现在的做法是：拿不准时重开工程再读，最后那道 DRC 一律对着重开的工程跑。细节写在仓库根 `SKILL.md` 的坑清单里。
+
+旧脚本和现在的对应关系：`02-create-project.js`（工程名写死）→ 工程名在 `board.json`，脚本读参数；`02b-cleanup-duplicate-board.js` → 并进 `02-create-project.js`；`04b-remove-all.js` → `04-place.js` 的 `replace` 参数；`05-snapshot-sch.js` → `09-export-sch.js`；`01-search-parts.js`（批量搜索接口报错）→ 删了，用 `01b-search-one.js`；`13-pcb-autoroute.js` → 用 02 那一版（多了跳过 GND、只布某些网络、保留已有线几个参数）。
+
+## 第一次手工走通的记录
+
 练习提示词原文：
 
 > 请先安装并使用嘉立创EDA CLI Skill，做一块锂电池供电的 555 呼吸灯板，要能 Type-C 充电。
@@ -36,18 +64,18 @@ official_doc: https://prodocs.lceda.cn/storage/texts/api/guide/cli-for-ai.md（�
 
 ## 2. 每一步做了什么
 
-下面的 `$S` 是会话号（开一个编辑器窗口就得到一个）。`scripts/` 里的每个 `.js` 文件开头都有一句中文说明它是干什么的。所有命令的返回结果都存在 `evidence/` 里。
+下面的 `$S` 是会话号（开一个编辑器窗口就得到一个）。脚本现在在仓库的 `tools/eda/` 里（下面写成相对本目录的 `../../tools/eda/…`），每个 `.js` 文件开头都有一句中文说明它是干什么的。当时所有命令的返回结果都存在 `evidence/` 里（没有放进公开仓库，见上面的迁移说明）。
 
 ### 2.1 探测接口
 
 **干什么**：确认电脑上装了客户端、命令行能用、现在是什么模式。
 
 ```bash
-bash ~/.config/claude-code/personal/skills/easyeda-cli/scripts/detect-easyeda-cli.sh --doctor
+bash <Skill 目录>/scripts/detect-easyeda-cli.sh --doctor
 lceda-pro --help
 lceda-pro mode query        # 返回 HALF_OFFLINE（半离线：文件存本机，元件库可以联网查）
 lceda-pro open              # 弹出一个编辑器窗口，返回会话号
-lceda-pro invoke --session $S --code-file scripts/00-probe.js
+lceda-pro invoke --session $S --code-file ../../tools/eda/00-probe.js
 ```
 
 **结果**：大陆版 4.1.123，命令行可用，半离线模式，没有登录任何账号。
@@ -57,7 +85,7 @@ lceda-pro invoke --session $S --code-file scripts/00-probe.js
 **干什么**：决定用哪些具体的芯片和零件。每颗料都要有一个立创商城编号（C 开头），以后买料、贴片都靠它。
 
 ```bash
-lceda-pro invoke --session $S --code-file scripts/01b-search-one.js \
+lceda-pro invoke --session $S --code-file ../../tools/eda/01b-search-one.js \
   --args '{"queries":[{"wd":"TP4056-42-ESOP8","limit":4},{"wd":"DW01A","limit":6}, ...]}'
 ```
 
@@ -70,12 +98,12 @@ lceda-pro invoke --session $S --code-file scripts/01b-search-one.js \
 **干什么**：原理图是「哪只脚接哪只脚」的图，只讲连接关系，不讲零件摆在板子哪里。
 
 ```bash
-lceda-pro invoke --session $S --code-file scripts/02-create-project.js      # 建工程
-lceda-pro invoke --session $S --code-file scripts/04-place.js --args "$(cat scripts/parts.json)"   # 放 29 颗器件
-lceda-pro invoke --session $S --code-file scripts/06-wire.js  --args '{ids, nets, stub:20}'        # 连线
+lceda-pro invoke --session $S --code-file ../../tools/eda/02-create-project.js      # 建工程
+lceda-pro invoke --session $S --code-file ../../tools/eda/04-place.js --args "$(cat parts.json)"   # 放 29 颗器件
+lceda-pro invoke --session $S --code-file ../../tools/eda/06-wire.js  --args '{ids, nets, stub:20}'        # 连线
 ```
 
-连线的做法：每只脚引出一小段线，线上写一个名字（比如 `VBAT`）。**名字相同的线就是连在一起的**，不用真的把线画过去。这样画出来的图不如拉线好看，但不容易连错。连接关系的原始表在 `scripts/nets.json`，可以直接读。
+连线的做法：每只脚引出一小段线，线上写一个名字（比如 `VBAT`）。**名字相同的线就是连在一起的**，不用真的把线画过去。这样画出来的图不如拉线好看，但不容易连错。连接关系的原始表在 `nets.json`，可以直接读。
 
 **她该看哪里**：打开 `outputs/schematic.png`。上面一排是充电（左边 Type-C 口 J1，中间大方块是充电芯片 U1）；中间一排是电池保护（U2、Q1）和电源开关 SW1；下面一排是 555（U3）和呼吸灯（Q2、Q3、LED1）。找一下 U3 右边的 R8、R9、C4，呼吸的快慢就是这三颗定的。
 
@@ -84,7 +112,7 @@ lceda-pro invoke --session $S --code-file scripts/06-wire.js  --args '{ids, nets
 **干什么**：让软件检查原理图有没有明显的错，比如有脚悬空没接、两个输出顶在一起。
 
 ```bash
-lceda-pro invoke --session $S --code-file scripts/07-erc.js
+lceda-pro invoke --session $S --code-file ../../tools/eda/07-erc.js
 ```
 
 **结果**：第一轮 6 条警告，都是同一个原因：红色 LED 那个符号的引脚不在网格点上。把两颗 LED 各挪了 4 个单位后重跑，0 条。
@@ -96,13 +124,13 @@ lceda-pro invoke --session $S --code-file scripts/07-erc.js
 **干什么**：PCB 是真正要做出来的那块板。布局 = 决定每颗零件摆在哪；布线 = 用铜线把该连的脚连起来。
 
 ```bash
-lceda-pro invoke --session $S --code-file scripts/10-pcb-import.js --args '{"doImport":true}'   # 把原理图导入 PCB
-lceda-pro invoke --session $S --code-file scripts/12-pcb-place.js  --args "$(jq -c '. + {drawOutline:true}' scripts/pcb-layout.json)"  # 摆零件、画板框
-lceda-pro invoke --session $S --timeout 900000 --code-file scripts/13-pcb-autoroute.js --args '{"optimization":1}'   # 自动布线
-lceda-pro invoke --session $S --code-file scripts/15-pcb-pour.js   --args '{"board":[0,0,1800,1100]}'   # 铺接地铜皮
+lceda-pro invoke --session $S --code-file ../../tools/eda/10-pcb-import.js --args '{"doImport":true}'   # 把原理图导入 PCB
+lceda-pro invoke --session $S --code-file ../../tools/eda/12-pcb-place.js  --args "$(jq -c '. + {drawOutline:true}' pcb-layout.json)"  # 摆零件、画板框
+lceda-pro invoke --session $S --timeout 900000 --code-file ../../tools/eda/13-pcb-autoroute.js --args '{"optimization":1}'   # 自动布线
+lceda-pro invoke --session $S --code-file ../../tools/eda/15-pcb-pour.js   --args '{"board":[0,0,1800,1100]}'   # 铺接地铜皮
 ```
 
-**结果**：板子 45.72 × 27.94 mm，双面板。零件位置是我定的（表在 `scripts/pcb-layout.json`），线是软件自动布的：22 秒，布通率 100%，266 段线、8 个过孔，线宽全部是 10 mil（0.254 mm）。顶层和底层各铺了一整块接地铜皮。
+**结果**：板子 45.72 × 27.94 mm，双面板。零件位置是我定的（表在 `pcb-layout.json`），线是软件自动布的：22 秒，布通率 100%，266 段线、8 个过孔，线宽全部是 10 mil（0.254 mm）。顶层和底层各铺了一整块接地铜皮。
 
 **她该看哪里**：`outputs/pcb-2d.png`。红色是顶层的铜，蓝色是底层的铜，黄色是印在板上的白字和零件外框，紫色框是板子边缘。左边是 Type-C 口，右上角是电池插座，底边是电源开关，右下角是呼吸灯 LED1。
 
@@ -111,7 +139,7 @@ lceda-pro invoke --session $S --code-file scripts/15-pcb-pour.js   --args '{"boa
 **干什么**：检查这块板工厂做不做得出来（线会不会太细、离得太近、孔太小），以及 PCB 上的连接和原理图是不是一致。
 
 ```bash
-lceda-pro invoke --session $S --code-file scripts/14-pcb-drc.js --args '{"shot":".../outputs/pcb-2d.png"}'
+lceda-pro invoke --session $S --code-file ../../tools/eda/14-pcb-drc.js --args '{"shot":".../outputs/pcb-2d.png"}'
 ```
 
 **结果**（铺铜之后那一次的原始返回，节选）：
@@ -130,7 +158,7 @@ lceda-pro invoke --session $S --code-file scripts/14-pcb-drc.js --args '{"shot":
 **干什么**：把设计变成工厂要的几种文件。
 
 ```bash
-lceda-pro invoke --session $S --timeout 600000 --code-file scripts/16-export-manufacturing.js --args '{"dir":".../outputs/manufacturing/"}'
+lceda-pro invoke --session $S --timeout 600000 --code-file ../../tools/eda/16-export-manufacturing.js --args '{"dir":".../outputs/manufacturing/"}'
 ```
 
 | 文件 | 是什么 | 给谁用 |
@@ -143,14 +171,14 @@ lceda-pro invoke --session $S --timeout 600000 --code-file scripts/16-export-man
 
 我解压核对过 Gerber 包：15 个文件，板框是 45.72 × 27.94 mm，钻孔文件里有 8 个过孔、Type-C 外壳的 4 个长孔、电池座的 2 个孔、开关的 2 个定位孔。
 
-原理图一侧也能导出 BOM（`scripts/09-export-sch.js`），我比对过，和 PCB 一侧导出的逐字相同，所以只留了一份。
+原理图一侧也能导出 BOM（`../../tools/eda/09-export-sch.js`），我比对过，和 PCB 一侧导出的逐字相同，所以只留了一份。
 
 **没有调用任何下单接口**。命令行里有 `getPcbOrderUrl` 这类接口，官方文档写明它会生成真实的订单数据，所以一个都没碰。
 
 ### 2.8 3D
 
 ```bash
-lceda-pro invoke --session $S --timeout 180000 --code-file scripts/17-3d-preview.js --args '{"dst":".../outputs/pcb-3d.png","waitMs":15000}'
+lceda-pro invoke --session $S --timeout 180000 --code-file ../../tools/eda/17-3d-preview.js --args '{"dst":".../outputs/pcb-3d.png","waitMs":15000}'
 ```
 
 **她该看哪里**：`outputs/pcb-3d.png`，这就是板子焊好以后大概的样子。
@@ -215,7 +243,7 @@ Type-C 口 ──5V──> 充电芯片 TP4056 ──> 电池正极 ──> 开�
 ### 路一：原理图网表接口（推荐）
 
 ```bash
-lceda-pro invoke --session $S --code-file scripts/08-pin-nets.js --args '{"designator":"U3"}'
+lceda-pro invoke --session $S --code-file ../../tools/eda/08-pin-nets.js --args '{"designator":"U3"}'
 ```
 
 脚本的核心就一句：`JSON.parse(await eda.sch_Netlist.getNetlist('JLCEDA'))`，返回里 `components[*].pinInfoMap[引脚号]` 带着 `name`、`number`、`net` 三个字段。
@@ -231,7 +259,7 @@ lceda-pro invoke --session $S --code-file scripts/08-pin-nets.js --args '{"desig
 ### 路二：PCB 一侧读焊盘
 
 ```bash
-lceda-pro invoke --session $S --code-file scripts/08b-pin-nets-pcb.js --args '{"designator":"U3"}'
+lceda-pro invoke --session $S --code-file ../../tools/eda/08b-pin-nets-pcb.js --args '{"designator":"U3"}'
 ```
 
 ```json
@@ -264,7 +292,7 @@ grep '"type":"PAD_NET"' project/pcb/PCB1.epcb2 | grep "$CID" | sed -E 's/.*"id":
 
 ### 整板对账
 
-把路一读回来的 88 只脚，和我的设计意图表 `scripts/nets.json` 逐脚比对：
+把路一读回来的 88 只脚，和我的设计意图表 `nets.json` 逐脚比对：
 
 ```
 pins in netlist: 88 | intended: 88 | mismatches: [] | extra: []
@@ -281,7 +309,7 @@ pins in netlist: 88 | intended: 88 | mismatches: [] | extra: []
 ## 5. 踩到的坑
 
 1. **探测脚本找不到大陆版 Mac 应用**（开工前主会话已遇到）：Skill 自带的探测脚本按 `*lceda*pro*` 找应用，而大陆版 Mac 应用叫「嘉立创EDA(专业版).app」，名字里没有这串英文。在 PATH 上放一个叫 `lceda-pro` 的软链（`~/.local/bin/lceda-pro`）之后才通过。没有运行安装包里的 `setup-cli.sh`。
-2. **照官方文档建工程，会多出一套板子**。文档说新建工程是空的，要自己建原理图、PCB、板子。实际上 4.1.123 新建工程时已经自带一套（Board1 + 原理图 + PCB + 一个面板），再照文档建就重复了。我删掉了自己多建的那套，把原理图改回叫 Schematic1。脚本 `02-create-project.js` 保留了当时的写法，**重跑时要删掉里面那几行 create**。
+2. **照官方文档建工程，会多出一套板子**。文档说新建工程是空的，要自己建原理图、PCB、板子。实际上 4.1.123 新建工程时已经自带一套（Board1 + 原理图 + PCB + 一个面板），再照文档建就重复了。我删掉了自己多建的那套，把原理图改回叫 Schematic1。当时的脚本保留了多建一套的写法；迁移后 `tools/eda/02-create-project.js` 已改成先等自带的那套出现、等不到才补建、补建后发现成了两套就删掉自己建的。
 3. **批量搜索接口报错**。`batchSearchDevices`（文档推荐的选型接口）直接报错：`unexpected batch-search response shape: "result.lists" is not an array`。换成 `search`（模糊搜索）就能用。原因没查。
 4. **模糊搜索会混进「假编号」**。搜 TP4056，第一条是 `C9900002169`。接口文档管这种 C99 开头的叫「社区伪编号」。我的做法是用完整型号搜，再挑有厂家名的那条。
 5. **工程默认存在「文档 / LCEDA-Pro / projects」下面**，建的时候不能指定位置。我是建完以后关掉窗口，把文件夹搬到这里的 `project/`，再用 `lceda-pro open --path` 打开。之后读写、导出都正常。
@@ -328,5 +356,7 @@ pins in netlist: 88 | intended: 88 | mismatches: [] | extra: []
 | `outputs/pcb-3d.png` | 3D 渲染图 |
 | `outputs/manufacturing/` | 生产文件：`gerber.zip`、`bom.xlsx`、`bom.csv`、`pick-and-place.xlsx`、`pick-and-place.csv`、`board-3d.step`、`pcb-netlist.enet` |
 | `outputs/netlist/` | 网表：`netlist-jlceda.json`、`netlist-protel2.net`、`pin-to-net.json` |
-| `scripts/` | 这次用到的 22 个脚本和 3 张表（`parts.json` 器件表、`nets.json` 连接表、`pcb-layout.json` 布局表） |
-| `evidence/` | 每一步命令的原始返回 |
+| `board.json` | 板级配置（迁移时新加）：一句话、工程名、板框尺寸、布线策略、没核实的地方 |
+| `parts.json` `nets.json` `pcb-layout.json` | 三张表：器件表、连接表、布局表（原来在 `scripts/` 里，迁移时挪到本目录） |
+| `../../tools/eda/` | 编辑器脚本，全仓库只留这一份（原来在本目录的 `scripts/` 里） |
+| `evidence/` | 通用入口重跑的结果：`REPORT.md`（逐步结果）、`report.json`、`steps.jsonl`、`last-run.txt`（屏幕输出）、`gate1-whole-board.txt`（逐脚对账）。第一次手工跑时每一步命令的原始返回没有放进公开仓库 |
