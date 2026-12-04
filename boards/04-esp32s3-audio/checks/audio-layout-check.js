@@ -3,7 +3,7 @@
 //    功放输出线（SPK_P、SPK_N）上离进音口最近的一点也不小于 minSpkTrackToMic_mm。
 // 2. 功放输出线够粗：SPK_P、SPK_N 的每一段线宽不小于 spkMinWidth_mil；唯一的例外是进出功放焊盘的那一小段（两端都在功放某个焊盘中心
 //    spkNeckRadius_mm 以内），因为功放焊盘只有 0.25 mm 宽、间距 0.5 mm，粗线进不去。两根线都要真的布出来（至少一段）。
-// 3. 进音孔开对了：进音口中心（麦克风第 micPortPad 号焊盘的平均位置）maxOffset_mil 以内正好有一个带孔的独立焊盘；孔径在
+// 3. 进音孔开对了：进音口中心（麦克风第 micPortPad 号焊盘的平均位置）maxOffset_mil 以内正好有一个孔（板上自己开的独立焊盘孔，或封装自带的挖孔）；孔径在
 //    [minDiameter_mil, maxDiameter_mil] 里；镀不镀铜和 hole.plated 一致；焊盘外形不比孔大（不镀铜的孔不该带铜环）。
 // 4. 进音孔里没有铜：以孔心为圆心、孔半径 + noCopperRadiusExtra_mil 为半径的圆里，两面都没有铺出来的铜皮、没有走线、没有过孔、
 //    没有别的焊盘。反向验证：同一套判断拿到功放中间的散热焊盘上必须读得出铜；麦克风自己的接地环每一段的中心离孔心要在 20–32 mil
@@ -57,10 +57,41 @@ for (const n of a.spkNets) if (!perNet[n]) P(`功放输出线 ${n} 一段走线�
 if (thin.length) P(`功放输出线有 ${thin.length} 段比 ${a.spkMinWidth_mil} mil 细，而且不在功放焊盘 ${a.spkNeckRadius_mm} mm 以内`);
 out.spkTrackToMic_mm = r(spkMin * MM);
 if (spkMin * MM < a.minSpkTrackToMic_mm) P(`功放输出线离麦克风进音口最近 ${out.spkTrackToMic_mm} mm，判据不小于 ${a.minSpkTrackToMic_mm} mm`);
-// 3. 进音孔
-const H = a.hole; const free = await eda.pcb_PrimitivePad.getAll();
-const holes = free.filter(q => q.getState_Hole()).map(q => ({ id: q.getState_PrimitiveId(), no: q.getState_PadNumber(), x: q.getState_X(), y: q.getState_Y(), hole: q.getState_Hole(), pad: q.getState_Pad(), plated: q.getState_Metallization(), net: q.getState_Net() }));
-out.freeHoles = holes.map(q => ({ no: q.no, x: r(q.x), y: r(q.y), hole: q.hole, pad: q.pad, plated: q.plated }));
+// 3. 进音孔。孔有两种来源，两种都读：
+//   ① 板上自己开的独立焊盘孔（board.json 的 pcb.holes）。pcb_PrimitivePad.getAll() 连器件焊盘也返回，所以先把器件焊盘按编号排除；
+//   ② 封装里自带的挖孔：封装源码里画在多层（layerId 12）上的 FILL（DRC 里叫 Slot Region，导出时进不镀铜钻孔文件）。
+//      PCB 接口拿不到封装内部的这种图元，所以读封装源码，按器件的位置和角度换算到板上；换算对不对，拿同一个封装的焊盘位置核一遍。
+//   第一版只读了 ①，因为当时以为封装里没有孔（libfp 只报焊盘）。这是读法的修改，判据（孔径、偏移、镀不镀铜、孔里没铜）没动。
+const H = a.hole; const compPadIds = new Set(Object.values(padsOf).flat().map(q => q.id));
+const free = (await eda.pcb_PrimitivePad.getAll()).filter(q => !compPadIds.has(q.getState_PrimitiveId()));
+const holes = free.filter(q => q.getState_Hole()).map(q => ({ kind: '独立焊盘孔', id: q.getState_PrimitiveId(), no: q.getState_PadNumber(), x: q.getState_X(), y: q.getState_Y(), hole: q.getState_Hole(), pad: q.getState_Pad(), plated: q.getState_Metallization() }));
+{
+  const mc = (await eda.pcb_PrimitiveComponent.getAll()).find(c => c.getState_Designator() === a.mic);
+  const fp = mc.getState_Footprint(); out.micFootprint = fp && { name: fp.name, uuid: fp.uuid, libraryUuid: fp.libraryUuid };
+  const src = fp ? await eda.lib_Footprint.getDocumentSource(fp.uuid, fp.libraryUuid) : '';
+  const th = (mc.getState_Rotation() || 0) * Math.PI / 180; const cx0 = mc.getState_X(), cy0 = mc.getState_Y();
+  const T = (x, y) => [cx0 + x * Math.cos(th) - y * Math.sin(th), cy0 + x * Math.sin(th) + y * Math.cos(th)];
+  const fpPads = []; let k = 0;
+  for (const line of String(src || '').split('\n')) {
+    const head = line.split('||')[0]; if (!head.includes('"type":"FILL"') && !head.includes('"type":"PAD"')) continue;
+    const body = JSON.parse(line.split('||')[1].replace(/\|$/, ''));
+    if (head.includes('"type":"PAD"')) { fpPads.push(body); continue; }
+    if (body.layerId !== 12) continue;
+    const flat = Array.isArray(body.path[0]) ? body.path[0] : body.path;
+    if (flat[0] !== 'CIRCLE') { holes.push({ kind: '封装自带挖孔（不是圆的，没法判孔径）', id: 'fp-cutout-' + (k++), x: NaN, y: NaN, hole: null, plated: false }); continue; }
+    const [x, y] = T(flat[1], flat[2]);
+    holes.push({ kind: '封装自带挖孔', id: 'fp-cutout-' + (k++), x, y, hole: ['ROUND', 2 * flat[3]], pad: null, plated: false });
+  }
+  // 换算自检：封装源码里第一个焊盘换算到板上的位置，和 PCB 上读回的同号焊盘对得上（差 1 mil 以内）
+  const p0 = fpPads.find(q => q.num && padsOf[a.mic].some(z => z.n === String(q.num)));
+  if (p0) {
+    const [x, y] = T(p0.centerX, p0.centerY);
+    const dd = Math.min(...padsOf[a.mic].filter(z => z.n === String(p0.num)).map(z => Math.hypot(z.x - x, z.y - y)));
+    out.footprintTransformCheck_mil = r(dd);
+    if (dd > 1) P(`封装源码换算到板上的焊盘位置和读回的差 ${r(dd)} mil，换算不对，不能据此判封装自带的孔`);
+  } else if (src) P('封装源码里找不到能对上的焊盘，没法核对换算');
+}
+out.holesFound = holes.map(q => ({ kind: q.kind, no: q.no, x: r(q.x), y: r(q.y), hole: q.hole, plated: q.plated }));
 const atPort = holes.filter(q => Math.hypot(q.x - port[0], q.y - port[1]) <= H.maxOffset_mil);
 let hc = null, hr = 0;
 if (atPort.length !== 1) P(`进音口 ${H.maxOffset_mil} mil 以内应该正好有 1 个孔，实际 ${atPort.length} 个`);
@@ -70,6 +101,7 @@ else {
   const d = Array.isArray(h.hole) ? h.hole[1] : null; out.holeDiameter_mil = d === null ? null : r(d); hr = (d || 0) / 2;
   if (!Array.isArray(h.hole) || h.hole[0] !== 'ROUND') P(`进音孔不是圆孔：${JSON.stringify(h.hole)}`);
   if (!(d >= H.minDiameter_mil && d <= H.maxDiameter_mil)) P(`进音孔孔径 ${d} mil，判据 ${H.minDiameter_mil} 到 ${H.maxDiameter_mil} mil`);
+  out.holeKind = h.kind;
   if (!!h.plated !== !!H.plated) P(`进音孔${h.plated ? '镀了铜' : '没镀铜'}，判据是${H.plated ? '镀铜' : '不镀铜'}`);
   const padW = Array.isArray(h.pad) ? Math.max(Number(h.pad[1]) || 0, Number(h.pad[2]) || 0) : 0;
   out.holePadSize_mil = r(padW);
@@ -113,7 +145,7 @@ const copperIn = (cx, cy, R, skipRef, skipFreeId) => {
     if (ref === skipRef) continue;
     for (const q of ps) { const bb = padBox[q.id]; if (!bb) continue; const dx = Math.max(bb.minX - cx, 0, cx - bb.maxX), dy = Math.max(bb.minY - cy, 0, cy - bb.maxY); if (Math.hypot(dx, dy) < R) hits.push({ type: '焊盘', ref, pad: q.n }); }
   }
-  for (const q of free) { if (q.getState_PrimitiveId() === skipFreeId) continue; if (Math.hypot(q.getState_X() - cx, q.getState_Y() - cy) < R) hits.push({ type: '别的独立焊盘', no: q.getState_PadNumber() }); }
+  for (const q of free) { if (q.getState_PrimitiveId() === skipFreeId) continue; const pw = Array.isArray(q.getState_Pad()) ? (Number(q.getState_Pad()[1]) || 0) / 2 : 0; if (Math.hypot(q.getState_X() - cx, q.getState_Y() - cy) - pw < R) hits.push({ type: '别的独立焊盘', no: q.getState_PadNumber() }); }
   const N = 9; const pts = { top: 0, bottom: 0 }; let n = 0;
   for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
     const x = cx - R + 2 * R * (i + 0.5) / N, y = cy - R + 2 * R * (j + 0.5) / N; if (Math.hypot(x - cx, y - cy) > R) continue; n++;
