@@ -1,0 +1,50 @@
+{
+  "_说明": "板级配置：通用入口 tools/olb.py 读这份文件。三张表（parts.json 器件、nets.json 连接、pcb-layout.json 布局）在同一目录。",
+  "prompt": "做一块 ESP32-S3 最小系统板：Type-C 供电和下载程序，有复位键和下载键，引出常用引脚。",
+  "project": {
+    "name": "esp32s3-minimal-board",
+    "friendlyName": "ESP32-S3最小系统板",
+    "description": "板子阶梯第 2 级：ESP32-S3 最小系统板，Type-C 供电和下载，复位键、下载键，引出常用引脚"
+  },
+  "schematic": { "stub": 20 },
+  "pcb": {
+    "outline_mil": [0, 0, 1320, 2050]
+  },
+  "routing": {
+    "gndNet": "GND",
+    "gndByPour": true,
+    "optimization": 1,
+    "maxAttempts": 3,
+    "powerNets": ["3V3", "VBUS"],
+    "powerWidth_mil": 20,
+    "fallbackWidth_mil": 10
+  },
+  "checks": [
+    {
+      "name": "gate2-u2-symbol-vs-official",
+      "title": "关卡二：模组 U2 的库符号对乐鑫官方引脚表",
+      "stage": "schematic",
+      "type": "python",
+      "script": "checks/gate2-u2-official-pins.py",
+      "args": ["evidence/official/espressif-wroom1-datasheet-v1.8-excerpts.txt", "outputs/netlist/netlist-jlceda.json", "U2",
+               "--allow", "41:EPAD=GND"],
+      "evidence": "evidence/gate2-symbol-vs-official.txt",
+      "note": "第 41 脚官方叫 EPAD、库里叫 GND，功能一栏写的都是接地；人看过原文后登记为只是叫法不同"
+    },
+    {
+      "name": "antenna-keepout",
+      "title": "天线禁布：天线区里不能有铜",
+      "stage": "pcb",
+      "type": "eda",
+      "script": "checks/antenna-keepout-check.js",
+      "args": { "module": "U2", "antenna": { "halfW": 354.33, "y0": 407.69, "y1": 645.47 } },
+      "numbers": ["copperInAntennaZone", "antennaOutsideBoard", "antennaStartsAboveBoardTopBy_mil"]
+    }
+  ],
+  "unverified": [
+    "电路没仿真、没打样、没人复核，线是自动布的",
+    "Type-C 座（C2765186）的厂家图纸没核到，接口伸出板边 0.5 mm 是按封装外形定的",
+    "轻触按键（C318884）内部哪两只脚相连没核到，所以只接了对角两只脚",
+    "LED 的压降和亮度没核，限流电阻 1 kΩ 是保守取值"
+  ]
+}

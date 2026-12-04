@@ -1,0 +1,28 @@
+{
+  "_说明": "板级配置：通用入口 tools/olb.py 读这份文件。三张表（parts.json 器件、nets.json 连接、pcb-layout.json 布局）在同一目录。",
+  "prompt": "请先安装并使用嘉立创EDA CLI Skill，做一块锂电池供电的 555 呼吸灯板，要能 Type-C 充电。",
+  "project": {
+    "name": "lipo-555-breathing-led",
+    "friendlyName": "锂电555呼吸灯练习",
+    "description": "嘉立创EDA CLI 练习题：锂电池供电、Type-C 充电的 555 呼吸灯板"
+  },
+  "schematic": { "stub": 20 },
+  "pcb": {
+    "outline_mil": [0, 0, 1800, 1100]
+  },
+  "routing": {
+    "gndNet": "GND",
+    "gndByPour": false,
+    "optimization": 1,
+    "maxAttempts": 3,
+    "powerNets": [],
+    "powerWidth_mil": 20,
+    "fallbackWidth_mil": 10
+  },
+  "checks": [],
+  "unverified": [
+    "电路没仿真、没打样、没人复核",
+    "阈值、公式等参数没有对着官方手册核（见 README 第 3 节标「没核实」的地方）",
+    "电池插座 J2 的正负极要对着实物电池核"
+  ]
+}
