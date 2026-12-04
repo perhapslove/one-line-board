@@ -1,0 +1,260 @@
+# TDK InvenSense ICS-43434 数据手册原文摘录（只摘这块板用到的段落）
+# 文档：DS-000069 ICS-43434 Datasheet, Revision 1.2（文件内注明 Revision 1.2；PDF 元数据标题「DS-000069 ICS-43434 v1.2」，生成于 2016-08-30），21 页
+# 官方地址（TDK 产品页 https://www.invensense.tdk.com/en-us/products/microphone/ics-43434 上的下载入口）：
+#   https://invensense.tdk.com/download-resource/ds-000069-ics-43434-datasheet  —— 是要跑脚本的页面，命令行和网页抓取都拿不到 PDF
+#   https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/ds-000069-ics-43434-v1.2.pdf  —— curl 和网页抓取工具都返回 403
+#   https://invensense.tdk.com/wp-content/uploads/2016/02/DS-000069-ICS-43434-v1.2.pdf  —— 跳转到上面那个脚本页面
+# 实际用的这份：立创商城给这颗料（C5656610）挂的手册 https://datasheet.lcsc.com/datasheet/pdf/71ad5077f354aad3d252d8bdaf2401d5.pdf?productCode=C5656610
+#   是经销商转存的厂家原件：标题、版本号、页数和 TDK 官网列出的这份一致；SHA-256 6f87312bec5078aef44866f4e765137aad0a085b144f3a4f27d697f28f68b0c8。
+#   所以：内容是厂家手册，取回的地方不是厂家官网。这一点在 board.json 的 unverified 里也写了。
+# 取回日期：2026-12-04；转换：pdftotext -layout；第 10、17 页另用 pdftoppm 转成图看过（标「看图抄录」的部分）。
+# 产品状态：TDK 产品页把 ICS-43434 标为 EOL（停产）——2026-12-04 用网页抓取工具读的产品页，原文「EOL」写在产品名下面和 Status 一栏。
+# 版权归 TDK InvenSense，只为核对出处而引用。
+
+===== Table 1 / 2 电气参数（供电电压、电流）（转出文本第 130–165 行，原样） =====
+                                                                                                                                       ICS-43434
+SPECIFICATIONS
+TABLE 1. ACOUSTICAL/ELECTRICAL CHARACTERISTICS – GENERAL
+TA = 25°C, VDD = 1.8 to 3.3 V, fS = 48 kHz, CLOAD = 30 pF unless otherwise noted. Typical specifications are not guaranteed.
+ PARAMETER                                CONDITIONS                          MIN              TYP       MAX          UNITS                                  NOTES
+ PERFORMANCE
+ Directionality                                                                               Omni
+ Output Polarity                          Input acoustic pressure vs.
+                                                                                           Non-Inverted
+                                          output data
+ Supply Voltage (VDD)                                                             1.65                       3.63         V
+ Sleep Mode Current (IS)                  fS < 3.125 kHz                                        12            20         µA
+
+TABLE 2. ACOUSTICAL/ELECTRICAL CHARACTERISTICS – HIGH-PERFORMANCE MODE
+TA = 25°C, VDD = 1.8 to 3.3 V, fS = 48 kHz, CLOAD = 30 pF unless otherwise noted. Typical specifications are not guaranteed.
+ PARAMETER                                 CONDITIONS                         MIN               TYP       MAX         UNITS                                  NOTES
+ Sensitivity                               1 kHz, 94 dB SPL                       −27           −26          −25        dB FS                                  1
+ Signal-to-Noise Ratio (SNR)               20 kHz bandwidth, A-weighted                          65                      dBA
+ Equivalent Input Noise (EIN)              20 kHz bandwidth, A-weighted                          29                    dBA SPL
+ Dynamic Range                             Derived from EIN and acoustic
+                                                                                                 91                       dB
+                                           overload point
+ Total Harmonic Distortion (THD)           105 dB SPL                                           0.2           1           %
+ Power Supply Rejection (PSR)              217 Hz, 100 mV p-p square wave
+                                           superimposed on VDD = 1.8 V, A-                      −99                     dB FS
+                                           weighted
+ Power Supply Rejection—Swept              1 kHz sine wave, VDD = 1.8 V                        −106                     dB FS
+ Sine
+ Acoustic Overload Point                   10% THD                                              120                     dB SPL
+                                           20 Hz to 20 kHz, A-weighted,
+ Noise Floor                                                                                    −90                     dB FS
+                                           rms
+ Supply Current (IS)                       VDD = 1.8 V, no load                                 490          550         µA
+Note 1: Sensitivity is relative to the RMS level of a sine wave with positive amplitude equal to 100% 1s density and negative amplitude equal to 0% 1s density.
+===== Table 1 / 2 电气参数（供电电压、电流） END
+
+===== Table 4 数字输入输出电平（转出文本第 250–262 行，原样） =====
+                                                 level)
+                                                 SCK fall time (90% to 10%                           25
+   tFALL                                                                                                        ns       1
+                                                 level)
+   DIGITAL INPUT
+   Voltage Input Low (VIL)                                                               0        0.3 × VDD     V
+   Voltage Input High (VIH)                                                          0.7 × VDD       VDD        V
+   SD DIGITAL OUTPUT
+   Voltage Output Low (VOL)                                                              0        0.35 × VDD    V
+   Voltage Output High (VOH)                                                         0.65 × VDD      VDD        V
+   Maximum Load                                  fS = 48 kHz                                         85         pF
+    Note 1: Guaranteed by design
+===== Table 4 数字输入输出电平 END
+
+===== Absolute Maximum Ratings（转出文本第 287–300 行，原样） =====
+extended periods may affect device reliability.
+
+TABLE 6. ABSOLUTE MAXIMUM RATINGS
+
+            PARAMETER                                        RATING
+
+            Supply Voltage (VDD)                             −0.3 V to +3.63 V
+
+            Digital Pin Input Voltage                        −0.3 V to VDD + 0.3 V or 3.63 V, whichever is less
+
+            Sound Pressure Level                             160 dB
+
+            Mechanical Shock                                 10,000 g
+===== Absolute Maximum Ratings END
+
+===== Table 8. Pin Function Descriptions（第 10 页）（转出文本第 392–431 行，原样） =====
+PIN CONFIGURATIONS AND FUNCTION DESCRIPTIONS
+
+
+
+
+                                      Figure 3. Pin Configuration (top view, terminal side down)
+
+
+TABLE 8. PIN FUNCTION DESCRIPTIONS
+   PIN      NAME             TYPE     FUNCTION
+   1        WS               Input    Serial Data-Word Select for I²S Interface.
+   2        LR               Input    Left/Right
+                                      This       channel
+                                           pin includes  anselect. When
+                                                            internal 100 set
+                                                                         kΩ low,  the resistor.
+                                                                             pull-down microphone   outputs
+                                                                                                 If the pin isitspulled
+                                                                                                                  signaltoinVDD
+                                                                                                                             theinleft
+                                      channel
+                                      standby of  the I²S
+                                               mode,      frame.
+                                                       then V     When
+                                                              DD/100  kΩset high, will
+                                                                         current  the sink
+                                                                                       microphone   outputs
+                                                                                           through the  pin. its signal in the right
+                                      channel.
+   3        GND              Ground   Ground. Connect to ground on the PCB.
+
+   4        SCK              Input    Serial Data Clock for I²S Interface.
+   5        VDD              Power    Power, 1.65 to 3.63 V. This pin should be decoupled to GND with a 0.1 μF capacitor.
+   6        SD               Output   Serial Data Output for I²S Interface. This pin tristates when not actively driving the
+                                      appropriate output channel. The SD trace should have a 100 kΩ pull-down resistor to
+                                      discharge the line during the time that all microphones on the bus have tristated their
+                                      outputs.
+===== Table 8. Pin Function Descriptions（第 10 页） END
+
+===== Table 8 第 2 脚（LR）看图抄录（第 10 页转成图后照着抄；pdftotext 转出的这一格字是叠在一起的） =====
+2    LR    Input    Left/Right channel select. When set low, the microphone outputs its signal in the left channel of the I²S frame. When set high, the microphone outputs its signal in the right channel.
+（PDF 的文字层在这一格还叠着一段页面上看不见的话，从上面的乱序文字能拼出「This pin includes an internal 100 kΩ pull-down resistor. If the pin is pulled to VDD in standby mode, then VDD/100 kΩ current will sink through the pin」，是我拼的，不算原文。）
+===== Table 8 第 2 脚 END
+
+===== Figure 3. Pin Configuration（top view, terminal side down）看图抄录 =====
+第 3 脚 GND 是一圈环形焊盘，围着进音口（图上环中间画着一个圆，就是进音口）；第二排左 4（SCK）、右 2（LR）；最下一排从左到右 5（VDD）、6（SD）、1（WS）。
+===== Figure 3 END
+
+===== Theory of Operation：上电、待机、I²S 接口、左右声道、SD 的下拉电阻（转出文本第 513–560 行，原样） =====
+
+Startup and Normal Operation
+                                                             2
+The start-up time of the ICS-43434 is less than 20 ms. The I S data from the microphone is valid to be used as soon as the data is
+being output. The part is in normal operation (high-performance and low-power modes) when SCK and WS are active.
+
+Standby Mode
+The microphone enters standby mode when the frequency of SCK falls below about 200 kHz. It is recommended to enter standby
+mode by stopping both the SCK and WS clock signals and pulling those signals to ground to avoid drawing current through the WS
+pin’s internal pull-down resistor. The timing for exiting standby mode is the same as normal startup.
+
+It is not recommended to supply active clocks (WS and SCK) to the ICS-43434 while there is no power supplied to VDD. Doing this
+continuously turns on ESD protection diodes, which may affect long-term reliability of the microphone.
+
+SYNCHRONIZING MICROPHONES
+Stereo ICS-43434 microphones are synchronized by the WS signal, so audio captured from two microphones sharing the same clock
+                                                                                                             2
+will be in sync. The two microphones will synchronously sample the acoustic signals at the beginning of the I S frame (WS falling
+edge).
+
+I²S DATA INTERFACE
+The slave serial data port’s format is I²S, 24-bit, twos complement. There must be 64 SCK cycles in each WS stereo frame. The LR
+control pin determines whether the ICS-43434 outputs data in the left or right channel. When set to the left channel, the data will be
+output following WS’s falling edge and when set to output on the right channel, data will be output following WS’s rising edge.
+
+For a stereo application, the SD pins of the left and right ICS-43434 microphones should be tied together as shown in Figure 8. The
+format of a stereo I²S data stream is shown in Figure 9. Figure 10 and Figure 11 show the formats of a mono microphone data
+stream for left and right microphones, respectively.
+
+Data Output Mode
+The output data pin (SD) is tristated when it is not actively driving I²S output data. SD immediately tristates after the LSB
+is output so that another microphone can drive the common data line.
+
+The SD trace should have a pull-down resistor to discharge the line during the time that all microphones on the bus have tristated
+their outputs. A 100 kΩ resistor is sufficient for this, as shown in Figure 8. If the SD line needs to be discharged faster than a 100 kΩ
+resistor can, a smaller resistor, such as 10 kΩ, can be used.
+
+Data Word Length
+The output data word length is 24 bits per channel.
+
+Data Word Format
+The default data format is I²S (twos complement), MSB-first. In this format, the MSB of each word is delayed by one SCK cycle from
+the start of each half-frame.
+
+
+
+
+                                                                 Page 12 of 21
+===== Theory of Operation：上电、待机、I²S 接口、左右声道、SD 的下拉电阻 END
+
+===== SD 驱动能力、电源去耦（转出文本第 700–716 行，原样） =====
+The wake-up time (Table 5) indicates the time from when the clock is enabled to when the ICS-43434 outputs data within 1 dB of its
+settled sensitivity.
+
+SD OUTPUT DRIVE STRENGTH
+The SD data output pin must drive a load that includes the PCB trace and the tri-stated inputs of the other ICS-43434 SD pins
+connected to that same trace. The tri-stated load capacitance of the ICS-43434 SD pin is about 6 pF. The ICS-43434 has been
+designed to drive a load of 85 pF.
+
+POWER SUPPLY DECOUPLING
+For best performance and to avoid potential parasitic artifacts, placing a 0.1 µF ceramic type X7R or better capacitor between
+Pin 5 (VDD) and ground is strongly recommended. The capacitor should be placed as close to Pin 3 as possible.
+
+The connections to each side of the capacitor should be as short as possible, and the trace should stay on a single layer with no vias.
+For maximum effectiveness, locate the capacitor equidistant from the power and ground pins or, when equidistant placement is not
+possible, slightly closer to the power pin. Thermal connections to the ground planes should be made on the far side of the capacitor,
+as shown in Figure 12.
+===== SD 驱动能力、电源去耦 END
+
+===== PCB Design and Land Pattern Layout（第 17 页）（转出文本第 762–786 行，原样） =====
+PCB DESIGN AND LAND PATTERN LAYOUT
+The recommended PCB land pattern for the ICS-43434 should be laid out to a 1:1 ratio to the solder pads on the microphone
+package, as shown in Figure 13. Take care to avoid applying solder paste to the sound hole in the PCB. A suggested solder paste
+stencil pattern layout is shown in Figure 14. The diameter of the sound hole in the PCB should be larger than the diameter of the
+sound port of the microphone. A minimum diameter of 0.5 mm is recommended.
+
+
+
+
+                                                Figure 13. PCB Land Pattern Layout
+                                                   Dimensions shown in millimeters
+
+
+
+
+                                           Figure 14. Suggested Solder Paste Stencil Pattern Layout
+                                                   Dimensions shown in millimeters
+
+
+PCB MATERIAL AND THICKNESS
+The performance of the ICS-43434 is not affected by PCB thickness. The ICS-43434 can be mounted on either a rigid or flexible PCB.
+A flexible PCB with the microphone can be attached directly to the device housing with an adhesive layer. This mounting method
+offers a reliable seal around the sound port while providing the shortest acoustic path for good sound quality.
+===== PCB Design and Land Pattern Layout（第 17 页） END
+
+===== Figure 13 / 14 看图抄录（第 17 页） =====
+Figure 13 PCB Land Pattern Layout（单位 mm）：5 个方焊盘 0.522 × 0.600；竖直方向两两相距 0.900；两列中心相距 0.822；进音口那一圈：内径 ø1.025、外径 ø1.625，圆心离第二列焊盘中心 1.252。
+Figure 14 Suggested Solder Paste Stencil：环形那一圈的钢网开口是四段（内径 ø1.125、外径 ø1.625，四处断开 0.10），中间不开口。
+===== Figure 13 / 14 END
+
+===== Outline Dimensions（第 18 页；进音口直径 ø0.375 在这张图上）（转出文本第 819–846 行，原样） =====
+OUTLINE DIMENSIONS
+                                                                          0.98
+                                            2.65
+
+              PIN #1                                                    0.75                                                             PIN #1
+          REFERENCE                                                                                                0.600 (5X)            REFERENCE
+            CORNER                                                                                   0.125 0.300                         CORNER
+                                                                                          0.125
+                                                                                                                                0.522 (5X)
+                                                                                         0.300
+
+
+                             3.50                          3.20 2.88                         1.513
+
+
+
+                                                                                             1.040
+
+                                                                                                                                ø0.375
+                                                             R0.16
+                    R0.125
+                                                                                                         1.325             ø1.025
+                       R0.240                                              0.23 (REF)
+                                                                                                                      ø1.625
+                                            2.35
+                                            2.03
+===== Outline Dimensions（第 18 页；进音口直径 ø0.375 在这张图上） END
+

@@ -1,0 +1,40 @@
+# ADI（原 Maxim）16 脚 TQFN（3x3）封装外形图和推荐焊盘图摘录
+# MAX98357A 手册 Package Information 一栏：16 TQFN，Package Code T1633+4，Outline No. 21-0136，Land Pattern No. 90-0031
+# 外形图：https://pdfserv.maximintegrated.com/package_dwgs/21-0136.PDF （analog.com/packages 上的同号地址返回 404，用的是 Maxim 原来的文件服务器，curl 下载，3 页，PDF 标题「Microsoft Word - 21-0136V」）
+# 推荐焊盘：https://pdfserv.maximintegrated.com/land_patterns/90-0031.PDF （1 页，图纸，文字层是空的，下面是看图抄录）
+# 取回日期 2026-12-04。版权归 Analog Devices，只为核对出处而引用。
+
+===== 21-0136 外形图里裸露焊盘尺寸那张表（转出文本第 55–81 行，原样） =====
+                                                                                                                      EXPOSED PAD VARIATIONS
+ REF. MIN. NOM. MAX. MIN. NOM. MAX. MIN. NOM. MAX.
+                                                                                                   PKG.               D2                      E2
+   A      0.70    0.75    0.80   0.70    0.75     0.80     0.70 0.75         0.80                  CODES                                                     PIN ID           JEDEC
+                                                                                                               MIN.   NOM. MAX.       MIN.   NOM. MAX.
+   b      0.25 0.30 0.35         0.20 0.25 0.30            0.20 0.25         0.30
+                                                                                                   TQ833-1     0.25   0.70   1.25     0.25   0.70   1.25    0.35 x 45°        WEEC
+   D             3.00 BSC               3.00 BSC                 3.00 BSC
+                                                                                                   T1233-1     0.95   1.10   1.25     0.95   1.10   1.25    0.35 x 45°        WEED-1
+   E           3.00 BSC               3.00 BSC                  3.00 BSC
+                                                                                                   T1233-1C    0.95   1.10   1.25     0.95   1.10   1.25    0.35 x 45°        WEED-1
+   e           0.65 BSC.              0.50 BSC.                 0.50 BSC.
+                                                                                                   T1233-3     0.95   1.10   1.25     0.95   1.10   1.25    0.35 x 45°        WEED-1
+   L      0.35    0.55    0.75   0.45    0.55     0.65     0.30 0.40         0.50
+                                                                                                   T1233-3C    0.95   1.10   1.25     0.95   1.10   1.25    0.35 x 45°        WEED-1
+   N                8                     12                           16
+                                                                                                   T1633-2     0.95   1.10   1.25     0.95   1.10   1.25    0.35 x 45°        WEED-2
+  ND                2                      3                           4
+                                                                                                   T1633-2C    0.95   1.10   1.25     0.95   1.10   1.25    0.35 x 45°        WEED-2
+  NE                2                      3                           4
+  A1       0      0.02    0.05    0      0.02     0.05      0      0.02      0.05                  T1633F-3    0.65   0.80   0.95     0.65   0.80   0.95    0.225 x 45°       WEED-2
+
+  A2           0.20 REF               0.20 REF                  0.20 REF                          T1633FH-3    0.65   0.80   0.95     0.65   0.80   0.95    0.225 x 45°       WEED-2
+
+   k      0.25     -    -        0.25     -    -           0.25     -    -                         T1633-4     0.95   1.10   1.25     0.95   1.10   1.25    0.35 x 45°        WEED-2
+                                                                                                   T1633-4C    0.95   1.10   1.25     0.95   1.10   1.25    0.35 x 45°        WEED-2
+                                                                                                   T1633MK-5   0.95   1.10   1.25     0.95   1.10   1.25    0.35 x 45°        WEED-2
+===== END
+
+===== 90-0031 Rev C「PACKAGE LAND PATTERN, 16L TQFN, 3X3 MM」看图抄录（PKG. CODES: T1633-4 / T1633+4 / T1633-4C / T1633+4C） =====
+中间裸露焊盘 1.23 x 1.23；四边各 4 个焊盘，每个 0.30 宽、0.80 长，间距 0.50；相对两排焊盘的中心距 2.85（两个方向都是）。
+NOTES: 1. REFERENCE PKG. OUTLINE: 21-0136  2. LAND PATTERN COMPLIES TO: IPC7351A.  3. TOLERANCE: +/- 0.02 MM.  5. ALL DIMENSIONS IN MM.
+===== END

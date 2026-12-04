@@ -1,0 +1,56 @@
+# 乐鑫 ESP-IDF 编程指南 · Inter-IC Sound (I2S)，ESP32-S3 版，原文摘录
+# 地址：https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/i2s.html （latest，2026-12-04 取，curl 下载，pandoc -f html -t plain --wrap=none 转文本）
+# 版权归乐鑫，只为核对出处而引用。
+
+===== Introduction：ESP32-S3 有两个 I2S 外设；每个控制器的收、发通道各用各的时钟和引脚（转出文本第 1–36 行，原样） =====
+Inter-IC Sound (I2S)
+
+[中文]
+
+Introduction
+
+I2S (Inter-IC Sound) is a synchronous serial communication protocol usually used for transmitting audio data between two digital audio devices.
+
+ESP32-S3 contains two I2S peripheral(s). These peripherals can be configured to input and output sample data via the I2S driver.
+
+An I2S bus that communicates in standard and TDM mode consists of the following lines:
+
+- MCLK: Master clock line. It is an optional signal depending on the slave side, mainly used for offering a reference clock to the I2S slave device.
+
+- BCLK: Bit clock line. The bit clock for data line.
+
+- WS: Word (Slot) select line. It is usually used to identify the vocal tract except PDM mode.
+
+- DIN/DOUT: Serial data input/output line. Data will loopback internally if DIN and DOUT are set to a same GPIO.
+
+An I2S bus that communicates in PDM mode consists of the following lines:
+
+- CLK: PDM clock line.
+
+- DIN/DOUT: Serial data input/output line.
+
+Each I2S controller has the following features that can be configured by the I2S driver:
+
+- Operation as system master or slave
+
+- Capable of acting as transmitter or receiver
+
+- DMA controller that allows stream sampling of data without requiring the CPU to copy each data sample
+
+Each controller has separate RX and TX channels. That means they are able to work under different clocks and slot configurations with separate GPIO pins. Note that although the internal MCLKs of TX channel and RX channel are separate on a controller, the output MCLK signal can only be attached to one channel. If independent MCLK output is required for each channel, they must be allocated on different I2S controllers.
+===== Introduction：ESP32-S3 有两个 I2S 外设；每个控制器的收、发通道各用各的时钟和引脚 END
+
+===== Standard Mode：左右两个声道（slot）、Philips 格式（转出文本第 89–96 行，原样） =====
+Standard Mode
+
+In standard mode, there are always two sound channels, i.e., the left and right channels, which are called "slots". These slots support 8/16/24/32-bit width sample data. The communication format for the slots mainly includes the following:
+
+- Philips Format: Data signal has one-bit shift comparing to the WS signal, and the duty of WS signal is 50%.
+
+- MSB Format: Basically the same as Philips format, but without data shift.
+===== Standard Mode：左右两个声道（slot）、Philips 格式 END
+
+===== 单工模式：收、发通道的时钟和引脚互相独立（转出文本第 761–761 行，原样） =====
+To allocate a channel in simplex mode, i2s_new_channel() should be called for each channel. The clock and GPIO pins of TX/RX channel on ESP32-S3 are independent, so they can be configured with different modes and clocks, and are able to coexist on the same I2S port in simplex mode. PDM duplex can be realized by registering PDM TX simplex and PDM RX simplex on the same I2S port. But in this way, PDM TX/RX might work with different clocks, so take care when configuring the GPIO pins and clocks.
+===== 单工模式：收、发通道的时钟和引脚互相独立 END
+

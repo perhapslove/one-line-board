@@ -1,0 +1,288 @@
+{
+  "_说明": "板级配置：通用入口 tools/olb.py 读这份文件。三张表（parts.json 器件、nets.json 连接、pcb-layout.json 布局）在同一目录。以第 2 级的 board.json 为起点改的：板子加长 550 mil、布线用极速引擎、功放两根输出线加进要加粗的网络、加了 1 个进音孔和 6 块禁止区域、加了 4 项板级检查；模组的两项检查直接用第 2 级的脚本和官方摘录（指过去，不复制）。所有判据（距离、线宽、孔径）在第一次跑之前写定，跑完不改。",
+  "prompt": "在第 2 级那块 ESP32-S3 最小系统板的基础上，加上一个数字麦克风和一个带功放的喇叭输出，都走 I2S。",
+  "project": {
+    "name": "esp32s3-audio-board",
+    "friendlyName": "ESP32-S3音频板",
+    "description": "板子阶梯第 4 级：在第 2 级 ESP32-S3 最小系统板上加 ICS-43434 数字麦克风和 MAX98357A D 类功放（带喇叭插座），都走 I2S"
+  },
+  "schematic": {
+    "stub": 20
+  },
+  "pcb": {
+    "outline_mil": [
+      0,
+      0,
+      1320,
+      2600
+    ],
+    "holes": [
+      {
+        "name": "U3-sound-port",
+        "pad": "U3.3",
+        "diameter_mil": 24,
+        "plated": false,
+        "note": "麦克风 ICS-43434 是底部进音：进音口朝下贴着板子，板上要在它正下方开孔，声音从板子背面穿过这个孔进去。元件库的封装里没有这个孔（olb.py libfp C5656610：9 个焊盘、0 个孔），所以自己开。孔心放在第 3 号焊盘（围着进音口的接地环，4 段拼成）的中心。孔径 24 mil（0.61 mm）：TDK 手册第 17 页要求「比麦克风的进音口大、最小 0.5 mm」，进音口 ø0.375 mm（第 18 页外形图）；接地环的内径 ø1.025 mm，孔边离环还有约 0.2 mm。不镀铜，避免回流焊时焊锡顺着孔壁流进进音口（TDK：不要往进音孔上加锡膏）"
+      }
+    ],
+    "keepouts": [
+      {
+        "name": "J1-hole-left-top",
+        "layer": "top",
+        "rect_mil": [
+          527,
+          209,
+          565,
+          248
+        ],
+        "rules": [
+          "no-wire"
+        ],
+        "note": "Type-C 座的定位孔（不镀铜的通孔，读回的外形约 28.6 mil 见方，右边那个在 x 759.5~788.1、y 214.1~242.7，左边那个按座子中心线对称）周围不走线。起因：极速布线引擎把 VBUS、GND 的线贴着这两个孔走，DRC 报线到孔的间距错误。矩形是孔的外形外扩约 4.5 mil，按 J1 摆在 (660,177) 算的，挪了 J1 要跟着改"
+      },
+      {
+        "name": "J1-hole-left-bottom",
+        "layer": "bottom",
+        "rect_mil": [
+          527,
+          209,
+          565,
+          248
+        ],
+        "rules": [
+          "no-wire"
+        ],
+        "note": "Type-C 座的定位孔（不镀铜的通孔，读回的外形约 28.6 mil 见方，右边那个在 x 759.5~788.1、y 214.1~242.7，左边那个按座子中心线对称）周围不走线。起因：极速布线引擎把 VBUS、GND 的线贴着这两个孔走，DRC 报线到孔的间距错误。矩形是孔的外形外扩约 4.5 mil，按 J1 摆在 (660,177) 算的，挪了 J1 要跟着改"
+      },
+      {
+        "name": "J1-hole-right-top",
+        "layer": "top",
+        "rect_mil": [
+          755,
+          209,
+          793,
+          248
+        ],
+        "rules": [
+          "no-wire"
+        ],
+        "note": "Type-C 座的定位孔（不镀铜的通孔，读回的外形约 28.6 mil 见方，右边那个在 x 759.5~788.1、y 214.1~242.7，左边那个按座子中心线对称）周围不走线。起因：极速布线引擎把 VBUS、GND 的线贴着这两个孔走，DRC 报线到孔的间距错误。矩形是孔的外形外扩约 4.5 mil，按 J1 摆在 (660,177) 算的，挪了 J1 要跟着改"
+      },
+      {
+        "name": "J1-hole-right-bottom",
+        "layer": "bottom",
+        "rect_mil": [
+          755,
+          209,
+          793,
+          248
+        ],
+        "rules": [
+          "no-wire"
+        ],
+        "note": "Type-C 座的定位孔（不镀铜的通孔，读回的外形约 28.6 mil 见方，右边那个在 x 759.5~788.1、y 214.1~242.7，左边那个按座子中心线对称）周围不走线。起因：极速布线引擎把 VBUS、GND 的线贴着这两个孔走，DRC 报线到孔的间距错误。矩形是孔的外形外扩约 4.5 mil，按 J1 摆在 (660,177) 算的，挪了 J1 要跟着改"
+      },
+      {
+        "name": "U3-port-top-no-wire",
+        "layer": "top",
+        "pad": "U3.3",
+        "half_mil": 14,
+        "rules": [
+          "no-wire"
+        ],
+        "note": "顶层进音孔上不走线、不打过孔。28 mil 见方，落在接地环里面（环的内径约 40 mil）。起因：极速布线引擎不躲不镀铜的孔（第 2、3 级的 Type-C 定位孔），自己开的孔也一样要配禁布区"
+      },
+      {
+        "name": "U3-port-bottom-no-copper",
+        "layer": "bottom",
+        "pad": "U3.3",
+        "half_mil": 40,
+        "rules": [
+          "no-wire",
+          "no-pour"
+        ],
+        "note": "底层进音孔周围 80 mil 见方不走线、不铺铜：声音从这一面进来，孔口周围留干净"
+      }
+    ]
+  },
+  "routing": {
+    "gndNet": "GND",
+    "gndByPour": true,
+    "optimization": 1,
+    "maxAttempts": 3,
+    "powerNets": [
+      "3V3",
+      "VBUS",
+      "SPK_P",
+      "SPK_N"
+    ],
+    "powerWidth_mil": 20,
+    "fallbackWidth_mil": 10,
+    "engine": "ultra-fast",
+    "_powerNets说明": "SPK_P、SPK_N 是功放到喇叭的两根输出线，电流和电源线一样大，跟电源线一起加粗到 20 mil（ADI 手册：Use wide, low-resistance output traces）。功放的焊盘只有 0.25 mm 宽、间距 0.5 mm，进焊盘的那一小段加粗后会碰到旁边的焊盘，会被退回 10 mil；板级检查 audio-layout 允许这种细段只出现在离功放焊盘 1.5 mm 以内"
+  },
+  "checks": [
+    {
+      "name": "gate2-u2-symbol-vs-official",
+      "title": "关卡二：模组 U2 的库符号对乐鑫官方引脚表",
+      "stage": "schematic",
+      "type": "python",
+      "script": "../02-esp32s3-minimal/checks/gate2-u2-official-pins.py",
+      "args": [
+        "../02-esp32s3-minimal/evidence/official/espressif-wroom1-datasheet-v1.8-excerpts.txt",
+        "outputs/netlist/netlist-jlceda.json",
+        "U2",
+        "--allow",
+        "41:EPAD=GND"
+      ],
+      "evidence": "evidence/gate2-u2-symbol-vs-official.txt",
+      "note": "模组没换，沿用第 2 级已核的结论：脚本和官方摘录都用第 2 级目录里的那一份，这里只是对这块板的网表再跑一遍"
+    },
+    {
+      "name": "gate2-u3-symbol-vs-official",
+      "title": "关卡二：麦克风 U3（ICS-43434）的库符号对 TDK 官方引脚表",
+      "stage": "schematic",
+      "type": "python",
+      "script": "checks/gate2-audio-official-pins.py",
+      "args": [
+        "evidence/official/tdk-ics43434-ds000069-v1.2-excerpts.txt",
+        "outputs/netlist/netlist-jlceda.json",
+        "U3",
+        "--format",
+        "ics43434"
+      ],
+      "evidence": "evidence/gate2-u3-symbol-vs-official.txt"
+    },
+    {
+      "name": "gate2-u4-symbol-vs-official",
+      "title": "关卡二：功放 U4（MAX98357A）的库符号对 ADI 官方引脚表",
+      "stage": "schematic",
+      "type": "python",
+      "script": "checks/gate2-audio-official-pins.py",
+      "args": [
+        "evidence/official/adi-max98357a-datasheet-rev16-excerpts.txt",
+        "outputs/netlist/netlist-jlceda.json",
+        "U4",
+        "--format",
+        "max98357a",
+        "--allow",
+        "4:SD_MODE=SD_MODE#"
+      ],
+      "evidence": "evidence/gate2-u4-symbol-vs-official.txt",
+      "note": "第 4 脚官方叫 SD_MODE，库符号叫 SD_MODE#。看过原文：这只脚「Pull SD_MODE low to place the device in shutdown」，# 是库里标「低电平有效」的写法，是同一只脚，登记为只是叫法不同"
+    },
+    {
+      "name": "i2s-wiring",
+      "title": "I2S 接法：麦克风、功放各自接到哪几只 GPIO，避开启动脚和 USB 脚；声道选择、增益、关断、去耦、下拉都按官方手册接",
+      "stage": "schematic",
+      "type": "python",
+      "script": "checks/i2s-wiring-check.py",
+      "args": [
+        "outputs/netlist/netlist-jlceda.json"
+      ],
+      "evidence": "evidence/check-i2s-wiring.txt"
+    },
+    {
+      "name": "antenna-keepout",
+      "title": "天线禁布：天线区里不能有铜",
+      "stage": "pcb",
+      "type": "eda",
+      "script": "../02-esp32s3-minimal/checks/antenna-keepout-check.js",
+      "args": {
+        "module": "U2",
+        "antenna": {
+          "halfW": 354.33,
+          "y0": 407.69,
+          "y1": 645.47
+        }
+      },
+      "numbers": [
+        "copperInAntennaZone",
+        "antennaOutsideBoard",
+        "antennaStartsAboveBoardTopBy_mil"
+      ]
+    },
+    {
+      "name": "audio-layout",
+      "title": "音频摆放：麦克风离功放和喇叭座够远、功放输出线够粗、进音孔开对了且孔里没有铜、去耦电容够近",
+      "stage": "pcb",
+      "type": "eda",
+      "script": "checks/audio-layout-check.js",
+      "args": {
+        "mic": "U3",
+        "micPortPad": "3",
+        "amp": "U4",
+        "connector": "J2",
+        "minMicToAmp_mm": 15,
+        "minMicToConnector_mm": 15,
+        "minSpkTrackToMic_mm": 10,
+        "spkNets": [
+          "SPK_P",
+          "SPK_N"
+        ],
+        "spkMinWidth_mil": 20,
+        "spkNeckRadius_mm": 1.5,
+        "hole": {
+          "minDiameter_mil": 19.7,
+          "maxDiameter_mil": 40.3,
+          "maxOffset_mil": 3,
+          "plated": false,
+          "noCopperRadiusExtra_mil": 4
+        },
+        "caps": [
+          {
+            "cap": "C6",
+            "ref": "U3",
+            "pad": "5",
+            "max_mm": 3
+          },
+          {
+            "cap": "C8",
+            "ref": "U4",
+            "pad": "7",
+            "max_mm": 3
+          },
+          {
+            "cap": "C7",
+            "ref": "U4",
+            "pad": "8",
+            "max_mm": 5
+          }
+        ]
+      },
+      "numbers": [
+        "micToAmp_mm",
+        "micToConnector_mm",
+        "spkTrackToMic_mm",
+        "spkThinOutsideNeck",
+        "spkWideSegments",
+        "holeOffset_mil",
+        "holeDiameter_mil",
+        "copperInHole",
+        "maxCapDistance_mm",
+        "problemCount"
+      ],
+      "note": "判据的出处：孔径下限 0.5 mm（19.7 mil）是 TDK 手册第 17 页的数；上限 40.3 mil 是孔不能大过接地环内径 ø1.025 mm（同页 Figure 13）；20 mil 线宽是我定的（ADI 只说 wide, low-resistance，没给数）；15 mm、10 mm、去耦电容 3 / 5 mm 都是我定的（官方只说 as close as possible，没给数）。这块板宽 33.5 mm，两组放在相对的两个角能拉开 20 mm 上下，15 mm 是「不许挨着放」的底线，不是声学上算出来的"
+    }
+  ],
+  "unverified": [
+    "电路没仿真、没打样、没人复核，线是自动布的（极速布线引擎）",
+    "（沿自第 3 级）极速布线引擎用的是它自己的布线规则，没有逐项核对它和 DRC 规则集是否一致；依据只是布完后 DRC 0 条",
+    "（沿自第 3 级）极速引擎补布地线时不认铺出来的铜皮，接地除了铜皮还多连了很多段地线，没有清理。音频板上地线怎么走（模拟地、功放的大电流回路）没有懂的人看过",
+    "（沿自第 2 级）Type-C 座（C2765186）的厂家图纸没核到，接口伸出板边 0.5 mm 是按封装外形定的",
+    "（沿自第 2 级）轻触按键（C318884）内部哪两只脚相连没核到，所以只接了对角两只脚",
+    "（沿自第 2 级）LED 的压降和亮度没核，限流电阻 1 kΩ 是保守取值",
+    "ICS-43434 在 TDK 产品页上标的是 EOL（停产）。2026-12-04 立创商城还有 6196 颗；量产或以后补货要换料，替代料比对见 substitutes/",
+    "ICS-43434 的手册是立创商城转存的厂家原件（TDK 官网两条下载地址返回 403、或要跑脚本），不是从 TDK 官网直接取的",
+    "TDK 的底部进音麦克风安装说明 AN-1003 没取到（官网下载页同上）；进音孔开 0.61 mm、不镀铜，是按手册第 17 页那两句话和我的判断定的",
+    "不镀铜的孔最小能做多大、离铜要多远，只靠 DRC 用的规则集「嘉立创双层板工艺能力」判，没有另查板厂的工艺说明",
+    "功放的元件库封装（C910544，TQFN-16 EP1.5）和 ADI 推荐焊盘图 90-0031 不一样：库里焊盘 0.25 x 0.60 mm、两排中心距 3.00 mm、中间散热焊盘 1.50 mm；ADI 推荐 0.30 x 0.80 mm、2.85 mm、1.23 mm。没有改封装（工具不支持改封装），焊得好不好没有依据",
+    "功放中间的散热焊盘只连了地，底下没有打散热过孔（工具不支持在焊盘里打过孔）；ADI 手册只写了「接到整片地上散热」",
+    "喇叭的大小没定：增益 6 dB 时满幅输出约 2.54 Vrms（按 ADI 手册的公式 2.1 dBV + 6 dB 算的），接 8 Ω 约 0.8 W、接 4 Ω 约 1.6 W，是我算的，没测；USB 口能给多大电流（Type-C 只接了 5.1 kΩ 下拉）和喇叭响时会不会把电压拉低，没测",
+    "功放输出没加磁珠和电容（ADI 手册说这颗是 filterless，不需要输出滤波）；喇叭线长了会不会超电磁辐射标准，没测",
+    "功放关断脚串了 2.2 kΩ：ADI 手册说只有功放电源比控制脚电压低时才需要（约 2 kΩ），这块板是为了「只从排针 3V3 供电、USB 没插」的情况加的，是我的判断；分压后关断脚约 3.2 V，用的是 3.3 V 的标称值，ESP32-S3 引脚的高电平最低是多少没核",
+    "「I2S 能接到任意 GPIO」：依据是乐鑫硬件设计指南里「外设信号经 GPIO 交换矩阵接到引脚」那句话和 ESP-IDF 的 I2S 说明，没有找到一句直接写「I2S 可以接任意 GPIO」的原文",
+    "喇叭插座 JST PH 2 脚（C131337）的厂家图纸没核，引脚号来自元件库；喇叭的正负极接反了只是相位反，不坏东西",
+    "麦克风离功放、离喇叭座的距离判据（15 mm）、去耦电容的距离判据（3 mm、5 mm）是我定的，不是官方数字"
+  ]
+}
