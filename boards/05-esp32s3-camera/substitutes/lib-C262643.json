@@ -1,0 +1,120 @@
+{
+ "device": "AFC07-S24ECA-00",
+ "manufacturer": "JS(钜硕电子)",
+ "mpn": "AFC07-S24ECA-00",
+ "lcsc": "C262643",
+ "footprint": "FPC-SMD_AFC07-S24ECA-00",
+ "symbol": "AFC07-S24ECA-00",
+ "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20190726/C11082_A2E7B12387019CE4314BB5199EE0FDF4.pdf",
+ "deviceUuid": "14ce395e360d4bdd882f87cce4512913",
+ "symbolUuid": "83033d1e150b4021b31563a06c906933",
+ "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+ "editorVersion": "4.1.123",
+ "pins": [
+  {
+   "pin": "1",
+   "name": "1"
+  },
+  {
+   "pin": "2",
+   "name": "2"
+  },
+  {
+   "pin": "3",
+   "name": "3"
+  },
+  {
+   "pin": "4",
+   "name": "4"
+  },
+  {
+   "pin": "5",
+   "name": "5"
+  },
+  {
+   "pin": "6",
+   "name": "6"
+  },
+  {
+   "pin": "7",
+   "name": "7"
+  },
+  {
+   "pin": "8",
+   "name": "8"
+  },
+  {
+   "pin": "9",
+   "name": "9"
+  },
+  {
+   "pin": "10",
+   "name": "10"
+  },
+  {
+   "pin": "11",
+   "name": "11"
+  },
+  {
+   "pin": "12",
+   "name": "12"
+  },
+  {
+   "pin": "13",
+   "name": "13"
+  },
+  {
+   "pin": "14",
+   "name": "14"
+  },
+  {
+   "pin": "15",
+   "name": "15"
+  },
+  {
+   "pin": "16",
+   "name": "16"
+  },
+  {
+   "pin": "17",
+   "name": "17"
+  },
+  {
+   "pin": "18",
+   "name": "18"
+  },
+  {
+   "pin": "19",
+   "name": "19"
+  },
+  {
+   "pin": "20",
+   "name": "20"
+  },
+  {
+   "pin": "21",
+   "name": "21"
+  },
+  {
+   "pin": "22",
+   "name": "22"
+  },
+  {
+   "pin": "23",
+   "name": "23"
+  },
+  {
+   "pin": "24",
+   "name": "24"
+  },
+  {
+   "pin": "25",
+   "name": "25"
+  },
+  {
+   "pin": "26",
+   "name": "26"
+  }
+ ],
+ "fetched": "2026-12-04T23:42:42"
+}

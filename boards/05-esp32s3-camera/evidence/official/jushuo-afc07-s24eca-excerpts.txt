@@ -1,0 +1,14 @@
+来源（实际文件）: https://atta.szlcsc.com/upload/public/pdf/source/20190726/C11082_A2E7B12387019CE4314BB5199EE0FDF4.pdf （编辑器元件库给 AFC07-S24ECA-00 挂的手册链接，立创商城转存的厂家图纸）
+文件: 深圳市钜硕电子有限公司 CUSTOMER DRAWING，AFC07-S**E**-**，Rev A 2011/09/16（1 页）
+取回: 2026-12-04 curl；SHA-256 a7a65a0c612e851f5fab4d8baca795c50d9d4097a89ce8587ebf902b867c8c5e
+转换: pdftotext 只转出标题栏几个字，其余是图，pdftoppm -r 150 看图抄录。用途：替代料比对案例（substitutes/cases.json 的 J2 一条）
+
+===== 标题栏（pdftotext 原样）=====
+0.5Pitch H=2.0 FPC ZIF R/A Upper Type3 SMT CONN
+AFC07-S**E**-**
+
+===== 图纸（看图抄录）=====
+4. Product No: AFC07-S ** E * A - 00：CONTACTS TYPE「E:Upper」「F:Lower」
+顶视图: 「Circuit 1」标在左端，端子在后、锁扣（Latch）在前，和 AFC01 的顶视图一样的画法
+RECOMMENDED FPC/FFC DIMENSION: 「Circuit 1」在右端，和 AFC01 图纸上那张排线图一样
+===== AFC07 END

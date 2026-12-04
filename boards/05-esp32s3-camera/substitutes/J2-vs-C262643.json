@@ -1,0 +1,209 @@
+{
+ "board": "05-esp32s3-camera",
+ "designator": "J2",
+ "original": {
+  "device": "AFC01-S24FCA-00",
+  "manufacturer": "JS(钜硕电子)",
+  "lcsc": "C262669",
+  "footprint": "FPC-SMD_24P-P0.50_AFC01-S24FCA-00",
+  "source": "编辑器命令行现读（SCH_Netlist.getNetlist）"
+ },
+ "candidate": {
+  "device": "AFC07-S24ECA-00",
+  "manufacturer": "JS(钜硕电子)",
+  "lcsc": "C262643",
+  "footprint": "FPC-SMD_AFC07-S24ECA-00",
+  "source": "编辑器元件库现读（LIB_Device + LIB_Symbol.getGeometry）"
+ },
+ "rule": "引脚名转大写、去掉空白后逐脚比，别的字符都算数，不用别名表（同 SamePinout）",
+ "verdict": "引脚排列相同",
+ "same_pinout": true,
+ "different_pins": [],
+ "footprint_name_same": false,
+ "rows": [
+  {
+   "pin": "1",
+   "original": "1",
+   "candidate": "1",
+   "same": true,
+   "net": ""
+  },
+  {
+   "pin": "2",
+   "original": "2",
+   "candidate": "2",
+   "same": true,
+   "net": "GND"
+  },
+  {
+   "pin": "3",
+   "original": "3",
+   "candidate": "3",
+   "same": true,
+   "net": "CAM_SIOD"
+  },
+  {
+   "pin": "4",
+   "original": "4",
+   "candidate": "4",
+   "same": true,
+   "net": "CAM_AVDD"
+  },
+  {
+   "pin": "5",
+   "original": "5",
+   "candidate": "5",
+   "same": true,
+   "net": "CAM_SIOC"
+  },
+  {
+   "pin": "6",
+   "original": "6",
+   "candidate": "6",
+   "same": true,
+   "net": "CAM_RESET"
+  },
+  {
+   "pin": "7",
+   "original": "7",
+   "candidate": "7",
+   "same": true,
+   "net": "CAM_VSYNC"
+  },
+  {
+   "pin": "8",
+   "original": "8",
+   "candidate": "8",
+   "same": true,
+   "net": "CAM_PWDN"
+  },
+  {
+   "pin": "9",
+   "original": "9",
+   "candidate": "9",
+   "same": true,
+   "net": "CAM_HREF"
+  },
+  {
+   "pin": "10",
+   "original": "10",
+   "candidate": "10",
+   "same": true,
+   "net": "CAM_DVDD"
+  },
+  {
+   "pin": "11",
+   "original": "11",
+   "candidate": "11",
+   "same": true,
+   "net": "CAM_DOVDD"
+  },
+  {
+   "pin": "12",
+   "original": "12",
+   "candidate": "12",
+   "same": true,
+   "net": "CAM_Y9"
+  },
+  {
+   "pin": "13",
+   "original": "13",
+   "candidate": "13",
+   "same": true,
+   "net": "CAM_XCLK"
+  },
+  {
+   "pin": "14",
+   "original": "14",
+   "candidate": "14",
+   "same": true,
+   "net": "CAM_Y8"
+  },
+  {
+   "pin": "15",
+   "original": "15",
+   "candidate": "15",
+   "same": true,
+   "net": "GND"
+  },
+  {
+   "pin": "16",
+   "original": "16",
+   "candidate": "16",
+   "same": true,
+   "net": "CAM_Y7"
+  },
+  {
+   "pin": "17",
+   "original": "17",
+   "candidate": "17",
+   "same": true,
+   "net": "CAM_PCLK"
+  },
+  {
+   "pin": "18",
+   "original": "18",
+   "candidate": "18",
+   "same": true,
+   "net": "CAM_Y6"
+  },
+  {
+   "pin": "19",
+   "original": "19",
+   "candidate": "19",
+   "same": true,
+   "net": "CAM_Y2"
+  },
+  {
+   "pin": "20",
+   "original": "20",
+   "candidate": "20",
+   "same": true,
+   "net": "CAM_Y5"
+  },
+  {
+   "pin": "21",
+   "original": "21",
+   "candidate": "21",
+   "same": true,
+   "net": "CAM_Y3"
+  },
+  {
+   "pin": "22",
+   "original": "22",
+   "candidate": "22",
+   "same": true,
+   "net": "CAM_Y4"
+  },
+  {
+   "pin": "23",
+   "original": "23",
+   "candidate": "23",
+   "same": true,
+   "net": ""
+  },
+  {
+   "pin": "24",
+   "original": "24",
+   "candidate": "24",
+   "same": true,
+   "net": ""
+  },
+  {
+   "pin": "25",
+   "original": "25",
+   "candidate": "25",
+   "same": true,
+   "net": "GND"
+  },
+  {
+   "pin": "26",
+   "original": "26",
+   "candidate": "26",
+   "same": true,
+   "net": "GND"
+  }
+ ],
+ "to_change": [],
+ "not_claimed": "本工具只比引脚号和引脚名，结论只有「引脚排列相同 / 不同」。它不判断电气参数、封装尺寸、功能是否等价，不断言「可以直接替换」。"
+}

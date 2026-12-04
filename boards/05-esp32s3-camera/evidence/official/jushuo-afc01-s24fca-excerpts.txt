@@ -16,6 +16,6 @@ Product Name: 0.5Pitch H=2.0 FPC Easy-on R/A Type1 SMT CONN；Product No: AFC01-
 尺寸表 24 CKTS: DIM A 11.50，DIM B 12.60，DIM C 16.40（mm）
 顶视图: 端子（Terminal）在后面一排，「Circuit 1」标在左端；翻盖锁扣（Latch）在前面；外壳深 5.35（-Y-）；端子间距 0.50±0.05
 RECOMMENDED P.C.B PATTERN LAYOUT: 「Circuit 1」在左端；焊盘间距 0.50±0.05、焊盘宽 0.30±0.03、长 1.30；两个固定脚（Fitting Nail）焊盘在前面两侧；焊盘外端到固定脚焊盘外端 4.13；固定脚焊盘 2.00 x 1.60；Circuit 1 到固定脚焊盘外侧 2.70
-RECOMMENDED FPC/FFC DIMENSION: 金手指端朝上画、露出的导体（斜线）朝向读者时，「Circuit 1」在右端；导体宽 0.35±0.03、间距 0.50±0.03，露铜长 3.0Min，补强后总厚 0.30±0.01，补强长 6.0
+RECOMMENDED FPC/FFC DIMENSION: 金手指端朝上画，「Circuit 1」标在右端（图上没写这张图是从排线的哪一面看的）；导体宽 0.35±0.03、间距 0.50±0.03，露铜长 3.0Min，补强后总厚 0.30±0.01，补强长 6.0
 ===== AFC01 END
-（看图的判断：下接 = 排线的导体面朝下、朝着电路板插进去；把上面那张排线图翻过来、导体朝下从上往下看，Circuit 1 就到了左端，正好对着座子的 Circuit 1。这是按图推的，不是图上写的字。）
+（看图的判断，已订正：我第一次写的是「把排线图翻过来、导体朝下从上往下看，Circuit 1 就到了左端，正好对着座子的 Circuit 1」。之后看到钜硕上接型号 AFC07-S24ECA-00 的图纸，「RECOMMENDED FPC/FFC DIMENSION」那张排线图和这里一模一样（也是 Circuit 1 在右端），而上接要导体朝上插。一上一下用同一张排线图，说明这张图看不出排线导体在哪一面，不能拿来推「模组第 1 脚落在座子哪一端」。这一条只能靠模组的机械图或实物核，见 README。）

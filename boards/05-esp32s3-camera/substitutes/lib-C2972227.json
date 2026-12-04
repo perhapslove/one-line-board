@@ -1,0 +1,36 @@
+{
+ "device": "RT9013-28GB",
+ "manufacturer": "RICHTEK(立锜)",
+ "mpn": "RT9013-28GB",
+ "lcsc": "C2972227",
+ "footprint": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR",
+ "symbol": "RT9013-28GB",
+ "datasheet": "https://item.szlcsc.com/datasheet/RT9013-28GB/3366520.html",
+ "deviceUuid": "ffc6bc450ce14d90905658e50739c3be",
+ "symbolUuid": "782057164c234722b116f4d90d47c79a",
+ "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+ "editorVersion": "4.1.123",
+ "pins": [
+  {
+   "pin": "1",
+   "name": "VIN"
+  },
+  {
+   "pin": "2",
+   "name": "GND"
+  },
+  {
+   "pin": "3",
+   "name": "EN"
+  },
+  {
+   "pin": "4",
+   "name": "NC"
+  },
+  {
+   "pin": "5",
+   "name": "VOUT"
+  }
+ ],
+ "fetched": "2026-12-04T23:42:54"
+}
