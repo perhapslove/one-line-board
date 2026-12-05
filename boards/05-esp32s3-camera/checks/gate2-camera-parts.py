@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""关卡二（这块板特有）：三颗新器件的库符号「引脚号 → 引脚名」，对各自厂家官方资料的引脚表，逐脚比。
+"""关卡二（这块板特有）：三颗新器件（排线座 J2、稳压芯片 U3、U4）的库符号「引脚号 → 引脚名」，对各自厂家官方资料的引脚表，逐脚比。
 
 用法（在板子目录下运行；通用入口会自动这样调）：
-  python3 checks/gate2-camera-parts.py <官方摘录.txt> <嘉立创 JSON 网表> <位号> --format afc01|me6211|tlv758p [--footprint <libfp 存下的 json>] [--allow 引脚号:官方名=库里名 ...]
+  python3 checks/gate2-camera-parts.py <官方摘录.txt> <嘉立创 JSON 网表> <位号> --format afc01|me6211 [--footprint <libfp 存下的 json>] [--allow 引脚号:官方名=库里名 ...]
 
 逐脚比对用 tools/pincmp.py 的通用函数（规则同 SamePinout：转大写、去空白后比）。
 --allow 登记的是人看过原文、确认只是叫法不同的脚；没登记的不一致会让这道关卡不过。
 
-三份资料各自的情况：
+两份资料各自的情况：
 - afc01（钜硕 AFC01-S24FCA-00 排线座）：官方图纸上的「脚名」就是回路号 Circuit 1～24（尺寸表 24 CKTS 一行），
   另有两只固定脚（Fitting Nail）没有编号。元件库把两只固定脚编成第 25、26 脚。脚本按「回路号之后」给它们记 25、26，
   并把这一步打印出来：这是约定，不是官方原文。
@@ -15,9 +15,8 @@
   对图纸上的推荐焊盘图核：信号焊盘 24 个、宽 0.30 长 1.30、间距 0.50；固定脚焊盘 2 个、2.00 x 1.60；
   信号焊盘一排在后、固定脚在前（开口一侧）；从上面看、开口朝下时第 1 脚在左端（图纸「Circuit 1」在左）；
   第 1 脚中心到同侧固定脚焊盘外侧 2.70；信号焊盘外端到固定脚焊盘外端 4.13。容差 ±0.10 mm（我定的，图纸上焊盘尺寸的公差是 ±0.03～0.05）。
-- me6211（南京微盟 ME6211 手册 Ver07）：「引脚分配」里 ME6211CXX 一表，SOT-23-5 一栏。
-- tlv758p（TI TLV758P 手册 SBVS351D）：DBV（SOT-23-5）的脚号只在 Figure 4-2 的图里，Table 4-1 的「NO.」一栏是另一种封装（DRV）的。
-  图上的字在 PDF 文字层里能转出来，按列切：每行第 90 列之后是 DBV 那张图。
+- me6211（南京微盟 ME6211 手册 Ver07）：「引脚分配」里 ME6211CXX 一表，SOT-23-5 一栏。U3（ME6211C28）、U4（ME6211C15）都用这一表。
+  12-05 之前 U4 是 TI TLV75801P，另有一种 tlv758p 格式（解析 TI 手册 Figure 4-2）；换芯片后删了，旧版在 git 历史里。
 解析出的脚数不对就直接判不过：宁可停下，也不拿半张表去比。"""
 import json
 import os
@@ -56,19 +55,7 @@ def parse_me6211(txt):
     return official, []
 
 
-def parse_tlv758p(txt):
-    sec = txt[txt.index("===== 4 Pin Configuration"):txt.index("Figure 4-1.")]
-    official = {}
-    for line in sec.split("\n"):
-        right = line[90:]
-        for name, num in re.findall(r"\b([A-Z]{2,3})\s+(\d)\b", right):
-            official[num] = name
-        for num, name in re.findall(r"\b(\d)\s+([A-Z]{2,3})\s*$", right):
-            official[num] = name
-    return official, ["DBV 的脚号取自 Figure 4-2（图里的字在文字层里），不是 Table 4-1 的 NO. 一栏（那一栏是 DRV 封装的）"]
-
-
-FORMATS = {"afc01": (parse_afc01, 26), "me6211": (parse_me6211, 5), "tlv758p": (parse_tlv758p, 5)}
+FORMATS = {"afc01": (parse_afc01, 26), "me6211": (parse_me6211, 5)}
 
 
 def check_afc01_footprint(path):

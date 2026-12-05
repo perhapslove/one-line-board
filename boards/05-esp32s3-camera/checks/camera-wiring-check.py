@@ -14,16 +14,20 @@
   3. 14 根并口和 SCCB 信号的 GPIO 和乐鑫 ESP32-S3-EYE 一样（从摘录里 who_camera.h 那一段程序解析：D0～D7 = Y2～Y9）。
      这是我定的规矩：照抄官方板子，好处是能直接用 esp-who 的 ESP_S3_EYE 配置。PWDN、RESET 乐鑫板上没接 GPIO（-1），这里不比。
   4. 并口这 12 根（VSYNC、HREF、XCLK、PCLK、Y2～Y9）只接两只脚：模组和排线座，不留去排针的支线（我定的：PCLK、XCLK 是二三十兆的时钟，线越短越好）。
-二、三路电（供电范围出自 OV2640 手册 v2.2 Table 6 和 OmniVision 应用笔记 Rev 1.04）
+二、三路电（DOVDD、AVDD 的供电范围出自 OV2640 手册 v2.2 Table 6 和 OmniVision 应用笔记 Rev 1.04；DVDD 12-05 起按乐鑫 ESP32-S3-EYE 原理图，见第 7 项）
   5. U3 是 ME6211C28：输入和 CE 接 VBUS（常开），输出 CAM_DOVDD = 2.8 V ±2%（ME6211 手册 Ver07：输出电压 X0.98～X1.02）。
      DOVDD 要落在 1.71～3.3 V（手册 VDD-IO）且 1.8～3.0 V（应用笔记）。
   6. AVDD 由 DOVDD 经一颗 1～10 Ω 的电阻得到（应用笔记第 5 页 R1 = 5 Ω）。最坏 AVDD = DOVDD 最小值 − 40 mA（手册 IDDA-A 最大）× 电阻 × 1.05，
      要 ≥ 2.5 V；DOVDD 最大值 ≤ 3.0 V（手册 VDD-A 2.5～3.0 V）。
-  7. U4 是 TLV75801P（可调）：输入和 EN 接 VBUS，VOUT = 0.55 ×（1 + R上 / R下）（TI 手册 SBVS351D 式 2）。
-     最坏范围按 VFB ±1%（–40～85 °C）、电阻 ±1% 算，要落在 1.24～1.36 V（OV2640 手册 VDD-D）。分压电阻总和 ≤ VOUT /（10 nA × 100）（同一手册式 3）。
+  7. U4 是 ME6211C15（固定 1.5 V，和 U3 同系列）：输入和 CE 接 VBUS（常开），第 4 脚 NC 不接，输出 CAM_DVDD。
+     判据：标称 1.5 V，出自乐鑫 ESP32-S3-EYE 原理图 v2.2（第 2 页 U7 ME6211C15M5G-N 出 VDD_1V5，第 4 页 VDD_1V5 经 R48 0 Ω 到 DVDD_1V5、接排线第 10 脚；
+     从摘录 A1、A2、A3 解析）：U4 型号里的电压码要和乐鑫 U7 的一样。最坏范围按 ME6211 手册 Ver07 的输出精度 ±2%（第 1 页「高输出精度：±2％」，
+     各型号参数表「X 0.98～X 1.02」）算：1.47～1.53 V。判据改动来自仓库主人 12-05 的拍板，不是为了让检查过。
+     原判据（12-04）是 TLV75801P 可调输出落在 OmniVision 手册 VDD-D 1.24～1.36 V；现在 OmniVision 的范围只打印出来对照，不作判据
+     （1.5 V 超出它的上限；能用的前提是模组排线第 10 脚先进模组上的稳压，见 board.json 的 unverified）。
   8. 电容：CAM_DOVDD、CAM_AVDD、CAM_DVDD 各至少一颗 ≥ 4.7 µF 对地（应用笔记第 5 页 C1、C2、C3 都是 4.7 µF）；
-     CAM_DOVDD、CAM_DVDD 各至少一颗 100 nF 对地（乐鑫 S3-EYE C36、C38）；CAM_DVDD 上的电容总量 1～220 µF（TI 手册 COUT）；
-     VBUS 上 ≥ 1 µF 的电容至少 3 颗（AP2112、两颗摄像头稳压芯片各要一颗输入电容：ME6211 典型电路 CIN 1 µF，TI 手册 CIN ≥ 1 µF）。
+     CAM_DOVDD、CAM_DVDD 各至少一颗 100 nF 对地（乐鑫 S3-EYE C36、C38）；CAM_DOVDD、CAM_DVDD 各自对地电容总量 ≥ 1 µF（ME6211 典型电路 CL 1 µF，手册没给上限）；
+     VBUS 上 ≥ 1 µF 的电容至少 3 颗（AP2112、两颗 ME6211 各要一颗输入电容：ME6211 典型电路 CIN 1 µF）。
 三、上下拉
   9. CAM_SIOD、CAM_SIOC 各正好一颗电阻上拉到 3V3，2.2～10 kΩ（应用笔记 2.1：typical 4.7K；乐鑫 S3-EYE 用 2.2K）。
  10. CAM_RESET 一颗电阻上拉到 CAM_DOVDD、CAM_PWDN 一颗电阻下拉到 GND，都在 4.7～100 kΩ（OV2640 手册 Table 3：RESETB「connect to DOVDD using an external pull-up」，
@@ -33,7 +37,12 @@
  12. ESP32 往摄像头送的 3.3 V（XCLK、RESET、PWDN，SCCB 上拉也到 3.3 V）不超过摄像头的绝对最大 VDD-IO + 1 V（OV2640 手册 Table 5），按 DOVDD 最小值算。
 五、电流和发热（VBUS 按 5.25 V 算，这是 USB 2.0 规定的上限，我取的，不出自本板的资料）
  13. U3 的负载 = IDDA-A 40 mA + IDDA-IO 15 mA（手册 Table 6 最大值）≤ ME6211C28 最大输出 450 mA；功耗 ≤ 250 mW（ME6211 手册 SOT-23 允许最大功率）。
- 14. U4 的负载 = IDDA-D 60 mA（压缩模式最大值）≤ 500 mA；结温 = 50 °C 环境 + 功耗 × 176.9 °C/W（TI 手册 DBV RθJA）≤ 125 °C（50 °C 环境是我定的）。
+ 14. U4 的负载 = IDDA-D 60 mA（OV2640 手册 Table 6 压缩模式最大值）≤ 300 mA（ME6211 手册没有 C15 单独的参数表，相邻的 C12、C18 两张表最大输出电流都是 300 mA，
+     取它——这是推断）；功耗 =（5.25 − DVDD 最小值）× 60 mA ≤ 250 mW（ME6211 手册 Ver07 极限参数，SOT-23 允许最大功率；和第 13 项 U3 同一条）。
+     结温：ME6211 手册（Ver07 中文、V14 英文两份）都没给热阻，也没给结温上限，按手册算不了结温，所以这一项按手册给的允许最大功率判。
+     原判据（12-04）是「50 °C 环境 + 功耗 × 176.9 °C/W（TI 手册 DBV RθJA）≤ 125 °C」，换芯片后 TI 的热阻不适用。判据改动来自仓库主人 12-05 的拍板
+     （换芯片），不是为了让检查过。另外打印两个推断出来的结温作参考、不作判据：①借 TI 同封装（DBV，SOT-23-5）的 176.9 °C/W；
+     ②假设「250 mW 是 25 °C 环境、结温上限 125 °C」反推出等效热阻 400 °C/W（这两个条件手册都没写）。
 阻值、容值从器件名里的标准编码读；读不出来的算不合格。"""
 import json
 import re
@@ -155,26 +164,32 @@ else:
     F(f"AVDD = DOVDD 经 {rav[0]}（{rv:g} Ω）→ 最坏 {av_min:.3f}～{dov[1]:.3f} V（手册 2.5～3.0 V；40 mA 时电阻上掉 {0.040 * rv * 1.05:.3f} V）")
     if av_min < 2.5 or dov[1] > 3.0:
         P(f"AVDD 最坏 {av_min:.3f}～{dov[1]:.3f} V，超出 2.5～3.0 V")
-if "TLV75801P" not in u4.get("device", ""):
-    P(f"U4 应该是 TLV75801P，实际 {u4.get('device')}")
+# 乐鑫 S3-EYE 的 DVDD：第 2 页 U7 的型号和输出网络（A3），第 4 页这条网络到排线第 10 脚（A2、A1）
+m_u7 = re.search(r"U7 ME6211C(\d\d)M5G-N:.*5 OUT → (VDD_\w+)", txt)
+eye_v = int(m_u7.group(1)) / 10 if m_u7 else None
+eye_net = m_u7.group(2) if m_u7 else None
+m_r48 = re.search(rf"{eye_net} → R48 0\(1%\) → (\w+)", txt) if eye_net else None
+m_j10 = re.search(r"^10 DVDD\s+(\w+)", txt, re.M)
+if not (m_u7 and m_r48 and m_j10 and m_r48.group(1) == m_j10.group(1)):
+    P("乐鑫 S3-EYE 摘录里没解析出「U7 → DVDD → 排线第 10 脚」这一路：" + str([bool(m_u7), bool(m_r48), m_j10.group(1) if m_j10 else None]))
+    eye_v = None
 else:
-    if pin_net("U4", "IN") != "VBUS" or pin_net("U4", "EN") != "VBUS" or pin_net("U4", "GND") != "GND" or pin_net("U4", "OUT") != "CAM_DVDD":
-        P(f"U4 接法不对：IN={pin_net('U4', 'IN')} EN={pin_net('U4', 'EN')} GND={pin_net('U4', 'GND')} OUT={pin_net('U4', 'OUT')}")
-    fb = pin_net("U4", "FB")
-    rt, rb = two_pin("R", "CAM_DVDD", fb), two_pin("R", fb, "GND")
-    if len(rt) != 1 or len(rb) != 1 or len(by_net.get(fb, [])) != 3:
-        P(f"U4 的 FB（{fb}）上应该只有上、下两颗分压电阻，实际 {by_net.get(fb)}")
-    else:
-        a, b = value_of(rt[0])[0], value_of(rb[0])[0]
-        nom = 0.55 * (1 + a / b)
-        lo = 0.55 * 0.99 * (1 + a * 0.99 / (b * 1.01))
-        hi = 0.55 * 1.01 * (1 + a * 1.01 / (b * 0.99))
-        F(f"DVDD = 0.55 ×（1 + {rt[0]} {a / 1e3:g}k / {rb[0]} {b / 1e3:g}k）= {nom:.3f} V；最坏 {lo:.3f}～{hi:.3f} V（手册 VDD-D 1.24～1.36 V，应用笔记 1.3 V）")
-        if lo < 1.24 or hi > 1.36:
-            P(f"DVDD 最坏 {lo:.3f}～{hi:.3f} V，超出 1.24～1.36 V")
-        if a + b > nom / (10e-9 * 100):
-            P(f"分压电阻总和 {a + b:g} Ω 超过 TI 手册式 3 的上限 {nom / 1e-6:g} Ω")
-        dvdd = (lo, hi)
+    F(f"乐鑫 S3-EYE（原理图 v2.2）：U7 ME6211C{m_u7.group(1)}M5G-N → {eye_net} → R48 0 Ω → {m_r48.group(1)} → 排线第 10 脚 DVDD，标称 {eye_v:g} V")
+m_u4 = re.search(r"ME6211C(\d\d)", u4.get("device", ""))
+if not m_u4:
+    P(f"U4 应该是 ME6211C15，实际 {u4.get('device')}")
+else:
+    if pin_net("U4", "VIN") != "VBUS" or pin_net("U4", "CE") != "VBUS" or pin_net("U4", "VSS") != "GND" or pin_net("U4", "VOUT") != "CAM_DVDD":
+        P(f"U4 接法不对：VIN={pin_net('U4', 'VIN')} CE={pin_net('U4', 'CE')} VSS={pin_net('U4', 'VSS')} VOUT={pin_net('U4', 'VOUT')}")
+    if pin_net("U4", "NC") not in ("", None):
+        P(f"U4 第 4 脚 NC 应该不接，实际接到 {pin_net('U4', 'NC')}")
+    nom = int(m_u4.group(1)) / 10
+    lo, hi = nom * 0.98, nom * 1.02
+    F(f"DVDD = U4 {u4['device']} 标称 {nom:g} V ±2%（ME6211 手册 Ver07）→ 最坏 {lo:.3f}～{hi:.3f} V；判据：标称和乐鑫 S3-EYE 的 {eye_v} V 一样")
+    if eye_v is None or abs(nom - eye_v) > 1e-9:
+        P(f"DVDD 标称 {nom:g} V，和乐鑫 S3-EYE 的 {eye_v} V 不一样")
+    F(f"对照（不作判据）：OmniVision OV2640 手册 VDD-D 1.24～1.36 V，最坏 {hi:.3f} V 高出上限 {hi - 1.36:.3f} V；能用的前提是模组排线第 10 脚先进模组上的稳压（没核实）")
+    dvdd = (lo, hi)
 for net in ("CAM_DOVDD", "CAM_AVDD", "CAM_DVDD"):
     cs = caps_on(net)
     big = [r for r, v in cs if v and v >= 4.7e-6 * 0.99]
@@ -183,9 +198,10 @@ for net in ("CAM_DOVDD", "CAM_AVDD", "CAM_DVDD"):
         P(f"{net} 上没有 ≥ 4.7 µF 的对地电容")
     if net != "CAM_AVDD" and not [r for r, v in cs if v and abs(v - 100e-9) < 1e-12]:
         P(f"{net} 上没有 100 nF 的对地电容")
-tot = sum(v for _, v in caps_on("CAM_DVDD") if v)
-if not (1e-6 <= tot <= 220e-6):
-    P(f"CAM_DVDD 上电容总量 {tot * 1e6:g} µF，TI 手册要 1～220 µF")
+for net in ("CAM_DOVDD", "CAM_DVDD"):
+    tot = sum(v for _, v in caps_on(net) if v)
+    if tot < 1e-6 * 0.99:
+        P(f"{net} 上电容总量 {tot * 1e6:g} µF，ME6211 典型电路 CL 1 µF")
 vb = [(r, v) for r, v in caps_on("VBUS") if v and v >= 1e-6 * 0.99]
 F(f"VBUS 上 ≥ 1 µF 的电容 {len(vb)} 颗：{[r for r, _ in vb]}")
 if len(vb) < 3:
@@ -223,10 +239,12 @@ if p3 > 0.25:
     P(f"U3 功耗 {p3 * 1e3:.0f} mW 超过 250 mW")
 if "dvdd" in dir():
     p4 = (vbus - dvdd[0]) * 0.060
-    tj = 50 + p4 * 176.9
-    F(f"U4 负载 60 mA（≤ 500 mA），功耗 {p4 * 1e3:.0f} mW，50 °C 环境下结温约 {tj:.0f} °C（≤ 125 °C）")
-    if tj > 125:
-        P(f"U4 结温约 {tj:.0f} °C 超过 125 °C")
+    F(f"U4 负载 60 mA（≤ 300 mA，推断值），功耗 ({vbus} − {dvdd[0]:.2f}) × 0.060 = {p4 * 1e3:.0f} mW（≤ 250 mW，余量 {250 - p4 * 1e3:.0f} mW）")
+    if p4 > 0.25:
+        P(f"U4 功耗 {p4 * 1e3:.0f} mW 超过 250 mW")
+    tj_a, tj_b = 50 + p4 * 176.9, 50 + p4 * 400
+    F(f"U4 结温（推断，不作判据；ME6211 手册没给热阻）：借 TI SOT-23-5 的 176.9 °C/W 约 {tj_a:.0f} °C；"
+      f"按「250 mW 是 25 °C、结温上限 125 °C」反推 400 °C/W 约 {tj_b:.0f} °C" + ("（超过 125 °C）" if tj_b > 125 else ""))
 
 for f in facts:
     print("  " + f)

@@ -109,3 +109,46 @@ ME6211C28
                                VIN = [VOUT +1]V
   纹波抑制比           PSRR             +1Vp-pAC                       70                  dB
                               IOUT =50mA,f=1kHz
+
+===== 12-05 补：给 U4（ME6211C15M5G-N，C53100）用到的几段 =====
+立创商城给 C53100 挂的手册: https://datasheet.lcsc.com/datasheet/pdf/21ba39e3bdd741eeb3319f5d3b04354d.pdf?productCode=C53100
+  取回 2026-12-05 curl；SHA-256 e5c37419befbce53fa0c3dc630b1de6fa9812fa41f1c580667c53cd9efa7f900；PDF 标题同为 ME6211系列-C7.0.doc、12 页。
+  和上面 C53099 那一份字节不同（修改时间差 48 秒），pdftotext 转出的文字逐行比（合并空白后）完全相同，所以仍按 Ver07 这一份引用。
+Ver07 里没有 ME6211C15 单独的参数表（有表的是 C12、C18、C28、C30、C33 和 A33）。C15 用到的数：
+  输出精度：第 1 页特点「高输出精度：±2％」；每张参数表的输出电压都是「X 0.98 ～ X 1.02」（见上面 C28 那张）。
+  型号里的 15 = 1.5 V：第 1 页选型指南「XX = 输出电压『15-1.5V …』」（见上面）。
+  最大输出电流：手册没有 C15 的数。相邻两档的表（C12 在第 3 页、C18 在第 4 页）原样截取如下——取 300 mA 是推断：
+ME6211C12
+(VIN= VOUT+1V，VCE = VIN，CIN=CL=1uF，Ta=25OC,除特别指定)
+     特性            符号               条件               最小值        典型值       最大值        单位
+                 VOUT(E)         IOUT=30mA,                    VOUT (T)
+   输出电压                                              X 0.98               X 1.02      V
+                 (Note 2)       VIN= VOUT+1V                   (Note 1)
+  最大输出电流         IOUTMAX        VIN= VOUT+1V                      300                 mA
+ME6211C18
+(VIN= VOUT+1V，VCE = VIN，CIN=CL=1uF，Ta=25OC,除特别指定)
+     特性            符号               条件               最小值        典型值       最大值        单位
+                 VOUT(E)         IOUT=30mA,                    VOUT (T)
+   输出电压                                              X 0.98               X 1.02      V
+                 (Note 2)       VIN= VOUT+1V                   (Note 1)
+  最大输出电流         IOUTMAX        VIN= VOUT+1V                      300                 mA
+  热阻、结温上限：Ver07 全文没有（grep 热阻 / θ / ℃/W 都是 0 条）；只有上面「极限参数」的允许最大功率 SOT-23 250 mW，没写环境温度。
+
+===== 12-05 补：英文版 V14（只用来核「有没有热阻」，判据仍按上面 Ver07）=====
+来源: 立创商城给 ME6211C33M5G-N（C82942）挂的手册 https://datasheet.lcsc.com/datasheet/pdf/d15331d096a848ac81a26b001a32d4e3.pdf?productCode=C82942
+  取回 2026-12-05 curl；SHA-256 7e33d6651f019782b16169a5b26b7cad43e9d462b5e25dc54815b458f88fd59b；PDF 标题「High Speed LDO Regulators, Low ESR Cap」、20 页、页脚 V14。
+  有表的型号是 C12、C18、C25、C28、C30、C33、C50，也没有 C15；全文同样没有热阻（grep thermal / junction / θ 0 条）。极限参数一段原样截取：
+Absolute Maximum Ratings
+             Parameter                     Symbol             Ratings                  Units
+            Input Voltage                    VIN                6.5                         V
+           Output Current                    IOUT               600                     mA
+           Output Voltage                    VOUT         Vss-0.3～VIN +0.3                  V
+           CE Pin Voltage                    VCE          Vss-0.3～VIN +0.3                  V
+                            SOT23                               300
+                            SOT353                              250
+   Power Dissipation                          PD                                        mW
+                            DFN2*2-6L                           300
+                            SOT89                               500
+    Operating Temperature Range              TOPR           －40～＋150                        ℃
+     Storage Temperature Range               TSTG           －40～＋150                        ℃
+  注意：V14 的 SOT23 允许最大功率是 300 mW、工作温度到 150 ℃，和 Ver07（250 mW、85 ℃）不一样。检查脚本取 Ver07 的 250 mW（两份里较严的那个）。
