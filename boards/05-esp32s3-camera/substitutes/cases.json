@@ -19,6 +19,20 @@
         "3"
       ],
       "note": "同样 2.8 V、SOT-23-5 的稳压芯片。第 2 脚 VSS 对 GND、第 3 脚 CE 对 EN，看上去只是叫法不同（地、使能），但只比名字的规则分不出来，要看立锜的手册（这次没取：richtek.com 上的地址返回 404）。封装名也不同（L3.0-W1.7 对 L2.9-W1.6）"
+    },
+    {
+      "ref": "U4",
+      "candidate_file": "lib-C133570.json",
+      "candidate": "LP5907MFX-1.5/NOPB（TI，C133570）",
+      "expect": "different",
+      "different_pins": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "note": "12-05 加的。同样固定 1.5 V、SOT-23-5，封装名也和 U4（ME6211C15）相同（SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR）；立创商城 2026-12-05 查到库存 3479。5 只脚名字全不一样：VIN/IN、VSS/GND、CE/EN、NC/N/C、VOUT/OUT。对 TI 手册 SNVS798Q（2025-07，https://www.ti.com/lit/ds/symlink/lp5907.pdf）Table 4-2 的 SOT-23 一栏：1 IN、2 GND、3 EN、4 N/C（No internal electrical connection）、5 OUT——功能和 ME6211 的 1～5 脚一一对得上，看上去只是叫法不同，但只比名字的规则判不出来，工具判「不同」是对的。换之前还要看的（同一份 TI 手册里读到的，没做成检查）：输入推荐最大 5.5 V（VBUS 最高 5.25 V，余量 0.25 V；ME6211 是 6 V）；VOUT < 1.8 V 的 SOT-23 输出精度 ±3%（ME6211 是 ±2%），即 1.455～1.545 V；最大输出 250 mA；EN 内部有 1 MΩ 下拉（这块板 EN 接 VBUS，不受影响）；DBV 热阻 193.4 °C/W，按 VBUS 5.25 V、60 mA、50 °C 环境算结温约 94 °C（这是 TI 手册给了热阻才算得出来的，ME6211 手册没给）。这条只记比对结果，不是建议换料"
     }
   ]
 }

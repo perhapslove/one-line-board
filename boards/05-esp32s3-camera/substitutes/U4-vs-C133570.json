@@ -1,0 +1,99 @@
+{
+ "board": "05-esp32s3-camera",
+ "designator": "U4",
+ "original": {
+  "device": "ME6211C15M5G-N",
+  "manufacturer": "MICRONE(南京微盟)",
+  "lcsc": "C53100",
+  "footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+  "source": "编辑器命令行现读（SCH_Netlist.getNetlist）"
+ },
+ "candidate": {
+  "device": "LP5907MFX-1.5/NOPB",
+  "manufacturer": "TI(德州仪器)",
+  "lcsc": "C133570",
+  "footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+  "source": "编辑器元件库现读（LIB_Device + LIB_Symbol.getGeometry）"
+ },
+ "rule": "引脚名转大写、去掉空白后逐脚比，别的字符都算数，不用别名表（同 SamePinout）",
+ "verdict": "引脚排列不同",
+ "same_pinout": false,
+ "different_pins": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "footprint_name_same": true,
+ "rows": [
+  {
+   "pin": "1",
+   "original": "VIN",
+   "candidate": "IN",
+   "same": false,
+   "net": "VBUS"
+  },
+  {
+   "pin": "2",
+   "original": "VSS",
+   "candidate": "GND",
+   "same": false,
+   "net": "GND"
+  },
+  {
+   "pin": "3",
+   "original": "CE",
+   "candidate": "EN",
+   "same": false,
+   "net": "VBUS"
+  },
+  {
+   "pin": "4",
+   "original": "NC",
+   "candidate": "N/C",
+   "same": false,
+   "net": ""
+  },
+  {
+   "pin": "5",
+   "original": "VOUT",
+   "candidate": "OUT",
+   "same": false,
+   "net": "CAM_DVDD"
+  }
+ ],
+ "to_change": [
+  {
+   "pin": "1",
+   "original": "VIN",
+   "candidate": "IN",
+   "net_in_project": "VBUS"
+  },
+  {
+   "pin": "2",
+   "original": "VSS",
+   "candidate": "GND",
+   "net_in_project": "GND"
+  },
+  {
+   "pin": "3",
+   "original": "CE",
+   "candidate": "EN",
+   "net_in_project": "VBUS"
+  },
+  {
+   "pin": "4",
+   "original": "NC",
+   "candidate": "N/C",
+   "net_in_project": "（没接）"
+  },
+  {
+   "pin": "5",
+   "original": "VOUT",
+   "candidate": "OUT",
+   "net_in_project": "CAM_DVDD"
+  }
+ ],
+ "not_claimed": "本工具只比引脚号和引脚名，结论只有「引脚排列相同 / 不同」。它不判断电气参数、封装尺寸、功能是否等价，不断言「可以直接替换」。"
+}
