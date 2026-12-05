@@ -1,0 +1,162 @@
+{
+ "board": "06-esp32s3-motor",
+ "designator": "U3",
+ "original": {
+  "device": "DRV8833PWPR",
+  "manufacturer": "TI(德州仪器)",
+  "lcsc": "C50506",
+  "footprint": "TSSOP-16_L5.0-W4.4-P0.65-LS6.4-BL-EP",
+  "source": "编辑器命令行现读（SCH_Netlist.getNetlist）"
+ },
+ "candidate": {
+  "device": "DRV8833CPWPR",
+  "manufacturer": "TI(德州仪器)",
+  "lcsc": "C191171",
+  "footprint": "TSSOP-16_L5.0-W4.4-P0.65-LS6.4-BL-EP-1",
+  "source": "编辑器元件库现读（LIB_Device + LIB_Symbol.getGeometry）"
+ },
+ "rule": "引脚名转大写、去掉空白后逐脚比，别的字符都算数，不用别名表（同 SamePinout）",
+ "verdict": "引脚排列不同",
+ "same_pinout": false,
+ "different_pins": [
+  "11",
+  "17"
+ ],
+ "footprint_name_same": false,
+ "rows": [
+  {
+   "pin": "1",
+   "original": "nSleep",
+   "candidate": "nSLEEP",
+   "same": true,
+   "net": "M_NSLEEP"
+  },
+  {
+   "pin": "2",
+   "original": "AOUT1",
+   "candidate": "AOUT1",
+   "same": true,
+   "net": "M_AOUT1"
+  },
+  {
+   "pin": "3",
+   "original": "AISEN",
+   "candidate": "AISEN",
+   "same": true,
+   "net": "M_AISEN"
+  },
+  {
+   "pin": "4",
+   "original": "AOUT2",
+   "candidate": "AOUT2",
+   "same": true,
+   "net": "M_AOUT2"
+  },
+  {
+   "pin": "5",
+   "original": "BOUT2",
+   "candidate": "BOUT2",
+   "same": true,
+   "net": "M_BOUT2"
+  },
+  {
+   "pin": "6",
+   "original": "BISEN",
+   "candidate": "BISEN",
+   "same": true,
+   "net": "M_BISEN"
+  },
+  {
+   "pin": "7",
+   "original": "BOUT1",
+   "candidate": "BOUT1",
+   "same": true,
+   "net": "M_BOUT1"
+  },
+  {
+   "pin": "8",
+   "original": "nFault",
+   "candidate": "nFAULT",
+   "same": true,
+   "net": "M_NFAULT"
+  },
+  {
+   "pin": "9",
+   "original": "BIN1",
+   "candidate": "BIN1",
+   "same": true,
+   "net": "M_BIN1"
+  },
+  {
+   "pin": "10",
+   "original": "BIN2",
+   "candidate": "BIN2",
+   "same": true,
+   "net": "M_BIN2"
+  },
+  {
+   "pin": "11",
+   "original": "VCP",
+   "candidate": "NC",
+   "same": false,
+   "net": "M_VCP"
+  },
+  {
+   "pin": "12",
+   "original": "VM",
+   "candidate": "VM",
+   "same": true,
+   "net": "VM"
+  },
+  {
+   "pin": "13",
+   "original": "GND",
+   "candidate": "GND",
+   "same": true,
+   "net": "GND"
+  },
+  {
+   "pin": "14",
+   "original": "VINT",
+   "candidate": "VINT",
+   "same": true,
+   "net": "M_VINT"
+  },
+  {
+   "pin": "15",
+   "original": "AIN2",
+   "candidate": "AIN2",
+   "same": true,
+   "net": "M_AIN2"
+  },
+  {
+   "pin": "16",
+   "original": "AIN1",
+   "candidate": "AIN1",
+   "same": true,
+   "net": "M_AIN1"
+  },
+  {
+   "pin": "17",
+   "original": "GND",
+   "candidate": "EPAD",
+   "same": false,
+   "net": "GND"
+  }
+ ],
+ "to_change": [
+  {
+   "pin": "11",
+   "original": "VCP",
+   "candidate": "NC",
+   "net_in_project": "M_VCP"
+  },
+  {
+   "pin": "17",
+   "original": "GND",
+   "candidate": "EPAD",
+   "net_in_project": "GND"
+  }
+ ],
+ "not_claimed": "本工具只比引脚号和引脚名，结论只有「引脚排列相同 / 不同」。它不判断电气参数、封装尺寸、功能是否等价，不断言「可以直接替换」。"
+}

@@ -1,0 +1,84 @@
+{
+ "device": "AT8833CT",
+ "manufacturer": "杭州中科微",
+ "mpn": "AT8833CT",
+ "lcsc": "C575404",
+ "footprint": "HTSSOP-16_L5.0-W4.4-P0.65-LS6.4-BL-EP-5",
+ "symbol": "AT8833CT_C575404",
+ "datasheet": "https://item.szlcsc.com/datasheet/AT8833CT/601921.html",
+ "deviceUuid": "587b2f422133409db830207354111a4b",
+ "symbolUuid": "89bf7510d34e4433b117fe988903c57d",
+ "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+ "editorVersion": "4.1.123",
+ "pins": [
+  {
+   "pin": "1",
+   "name": "nSLEEP"
+  },
+  {
+   "pin": "2",
+   "name": "AOUT1"
+  },
+  {
+   "pin": "3",
+   "name": "AISEN"
+  },
+  {
+   "pin": "4",
+   "name": "AOUT2"
+  },
+  {
+   "pin": "5",
+   "name": "BOUT2"
+  },
+  {
+   "pin": "6",
+   "name": "BISEN"
+  },
+  {
+   "pin": "7",
+   "name": "BOUT1"
+  },
+  {
+   "pin": "8",
+   "name": "nFAULT"
+  },
+  {
+   "pin": "9",
+   "name": "BIN1"
+  },
+  {
+   "pin": "10",
+   "name": "BIN2"
+  },
+  {
+   "pin": "11",
+   "name": "VCP"
+  },
+  {
+   "pin": "12",
+   "name": "VM"
+  },
+  {
+   "pin": "13",
+   "name": "GND"
+  },
+  {
+   "pin": "14",
+   "name": "VINT"
+  },
+  {
+   "pin": "15",
+   "name": "AIN2"
+  },
+  {
+   "pin": "16",
+   "name": "AIN1"
+  },
+  {
+   "pin": "17",
+   "name": "GND"
+  }
+ ],
+ "fetched": "2026-12-05T11:28:08"
+}

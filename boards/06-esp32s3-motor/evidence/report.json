@@ -7,8 +7,8 @@
   "mode": "HALF_OFFLINE"
  },
  "lastRun": {
-  "started": "2026-12-05T11:24:42",
-  "finished": "2026-12-05T11:27:03",
+  "started": "2026-12-05T11:28:41",
+  "finished": "2026-12-05T11:30:59",
   "steps": [
    "detect",
    "project",
@@ -74,14 +74,14 @@
    "note": "",
    "why": "",
    "seconds": 1.1,
-   "time": "2026-12-05T11:24:43"
+   "time": "2026-12-05T11:28:43"
   },
   {
    "step": "project",
    "title": "建工程",
    "ok": true,
    "numbers": {
-    "previousProjectMovedTo": "_raw/project-prev-20261205-112443",
+    "previousProjectMovedTo": "_raw/project-prev-20261205-112843",
     "created": true,
     "attempts": 1,
     "waitedForDefaultBoard_s": 1,
@@ -101,7 +101,7 @@
    "note": "",
    "why": "",
    "seconds": 11.1,
-   "time": "2026-12-05T11:24:54"
+   "time": "2026-12-05T11:28:54"
   },
   {
    "step": "place",
@@ -119,8 +119,8 @@
    ],
    "note": "",
    "why": "",
-   "seconds": 12.0,
-   "time": "2026-12-05T11:25:06"
+   "seconds": 11.4,
+   "time": "2026-12-05T11:29:05"
   },
   {
    "step": "wire",
@@ -139,7 +139,7 @@
    "note": "",
    "why": "",
    "seconds": 1.1,
-   "time": "2026-12-05T11:25:07"
+   "time": "2026-12-05T11:29:06"
   },
   {
    "step": "erc",
@@ -156,7 +156,7 @@
    "note": "",
    "why": "",
    "seconds": 1.1,
-   "time": "2026-12-05T11:25:08"
+   "time": "2026-12-05T11:29:07"
   },
   {
    "step": "gate1",
@@ -179,7 +179,7 @@
    "note": "",
    "why": "",
    "seconds": 0.6,
-   "time": "2026-12-05T11:25:09"
+   "time": "2026-12-05T11:29:08"
   },
   {
    "step": "checks-sch",
@@ -205,7 +205,7 @@
    "note": "",
    "why": "",
    "seconds": 0.1,
-   "time": "2026-12-05T11:25:09"
+   "time": "2026-12-05T11:29:08"
   },
   {
    "step": "pcb-import",
@@ -221,8 +221,8 @@
    ],
    "note": "",
    "why": "",
-   "seconds": 3.2,
-   "time": "2026-12-05T11:25:12"
+   "seconds": 3.1,
+   "time": "2026-12-05T11:29:11"
   },
   {
    "step": "pcb-place",
@@ -253,7 +253,7 @@
    "note": "",
    "why": "",
    "seconds": 1.9,
-   "time": "2026-12-05T11:25:14"
+   "time": "2026-12-05T11:29:13"
   },
   {
    "step": "route",
@@ -280,7 +280,7 @@
    "note": "",
    "why": "",
    "seconds": 5.2,
-   "time": "2026-12-05T11:25:19"
+   "time": "2026-12-05T11:29:18"
   },
   {
    "step": "widen",
@@ -308,8 +308,8 @@
    ],
    "note": "",
    "why": "",
-   "seconds": 7.4,
-   "time": "2026-12-05T11:25:27"
+   "seconds": 6.6,
+   "time": "2026-12-05T11:29:25"
   },
   {
    "step": "pour",
@@ -332,7 +332,7 @@
    "note": "",
    "why": "",
    "seconds": 2.1,
-   "time": "2026-12-05T11:25:29"
+   "time": "2026-12-05T11:29:27"
   },
   {
    "step": "route-gnd",
@@ -342,7 +342,7 @@
     "ratlinesBefore": 2,
     "rerouted": true,
     "state": "completed",
-    "seconds": 49,
+    "seconds": 48,
     "lines": 833,
     "vias": 73,
     "ratlines": 0
@@ -353,8 +353,8 @@
    ],
    "note": "",
    "why": "",
-   "seconds": 51.2,
-   "time": "2026-12-05T11:26:20"
+   "seconds": 50.2,
+   "time": "2026-12-05T11:30:17"
   },
   {
    "step": "drc",
@@ -375,8 +375,8 @@
    ],
    "note": "",
    "why": "",
-   "seconds": 10.6,
-   "time": "2026-12-05T11:26:31"
+   "seconds": 10.1,
+   "time": "2026-12-05T11:30:27"
   },
   {
    "step": "checks-pcb",
@@ -535,7 +535,7 @@
    "note": "",
    "why": "",
    "seconds": 1.0,
-   "time": "2026-12-05T11:26:32"
+   "time": "2026-12-05T11:30:28"
   },
   {
    "step": "export",
@@ -568,8 +568,8 @@
    ],
    "note": "",
    "why": "",
-   "seconds": 7.7,
-   "time": "2026-12-05T11:26:39"
+   "seconds": 7.1,
+   "time": "2026-12-05T11:30:35"
   },
   {
    "step": "shots",
@@ -589,7 +589,7 @@
    "note": "",
    "why": "",
    "seconds": 22.7,
-   "time": "2026-12-05T11:27:02"
+   "time": "2026-12-05T11:30:58"
   }
  ]
 }

@@ -103,7 +103,7 @@ function solve(net, source, sinks) {
     for (let r = 0; r < N; r++) { if (r === c || !A[r][c]) continue; const f = A[r][c] / d; for (let k = c; k <= N; k++) A[r][k] -= f * A[c][k]; } }
   const Vn = new Map([[srcN, 0]]); for (const [n, i] of idx) Vn.set(n, A[i][N] / (A[i][i] || 1e-30));
   const segCur = E.map(e => [e.seg, (e.a === e.b || !Vn.has(e.a) || !Vn.has(e.b)) ? 0 : Math.abs(e.g * (Vn.get(e.a) - Vn.get(e.b)))]);
-  return { segCur, unreached, nodes: seen.size, edges: E.length, segments: S.length, vias: V.length, padGroups: Object.keys(grp) };
+  return { segCur, unreached, nodes: seen.size, edges: E.length, segments: S.length, vias: V.length, padGroups: Object.keys(grp), maxSink: Math.max(0, ...Object.values(sinks)) };
 }
 out.width = {}; let thinTotal = 0;
 const judge = (net, r, label) => {
@@ -122,6 +122,8 @@ const judge = (net, r, label) => {
   if (!r.segments) P(`${net} 一段走线都没有读到`);
   if (r.unreached.length) P(`${net} 的负载 ${r.unreached.join('、')} 和源不在同一块铜上`);
   if (rows.length) P(`${net} 有 ${rows.length} 段比按分到的电流算的线宽细（不算颈缩），见 width.${net}`);
+  // 反向自检：最大的那段电流不能比最大的负载还小，不然就是电流没读出来（源和负载被并成了一个点），检查会白白通过
+  if (r.segments && maxCur < r.maxSink - 1e-6) P(`${net} 读到的最大分段电流 ${r2(maxCur)} A 比最大的负载 ${r2(r.maxSink)} A 还小，电流没读出来`);
 };
 for (const [net, cur] of Object.entries(W.netCurrent_A)) {
   out.requiredWidth_mil[net] = r2(needW(cur));
