@@ -2,10 +2,10 @@
   "name": "ESP32-S3摄像头板",
   "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
   "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
-  "created_at": "2026-12-04 23:44:42",
-  "updated_at": "2026-12-04 23:44:42",
+  "created_at": "2026-12-05 11:46:45",
+  "updated_at": "2026-12-05 11:46:45",
   "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
-  "content": "板子阶梯第 5 级：在第 2 级 ESP32-S3 最小系统板上加 24 脚排线座接 OV2640 一类 DVP 摄像头，板上给 2.8 V（DOVDD、经 R/C 滤波的 AVDD）和 1.3 V（DVDD）",
+  "content": "板子阶梯第 5 级：在第 2 级 ESP32-S3 最小系统板上加 24 脚排线座接 OV2640 一类 DVP 摄像头，板上给 2.8 V（DOVDD、经 R/C 滤波的 AVDD）和 1.5 V（DVDD，12-05 按乐鑫 ESP32-S3-EYE 改）",
   "archive": false,
   "cbb_project": 0,
   "thumb": "",
@@ -19,42 +19,42 @@
   "format": "folder",
   "profile": {
     "boards": {
-      "7475c087a0a8755b": {
-        "uuid": "7475c087a0a8755b",
+      "327b75bda7498d33": {
+        "uuid": "327b75bda7498d33",
         "title": "Board1",
         "zIndex": 1
       }
     },
     "schematics": {
-      "f1769978371d7eff": {
-        "uuid": "f1769978371d7eff",
+      "9988b9d02563772a": {
+        "uuid": "9988b9d02563772a",
         "name": "Schematic1",
-        "board": "7475c087a0a8755b",
+        "board": "327b75bda7498d33",
         "source": "",
-        "version": "1796399101726",
-        "updateTime": 1796399101726
+        "version": "1796442424195",
+        "updateTime": 1796442424195
       }
     },
     "sheets": {
-      "d9b56fce0473452e": {
-        "uuid": "d9b56fce0473452e",
+      "5e7ab7bc50685dee": {
+        "uuid": "5e7ab7bc50685dee",
         "title": "P1",
-        "schematic_uuid": "f1769978371d7eff",
+        "schematic_uuid": "9988b9d02563772a",
         "zIndex": 1,
         "source": "",
-        "version": "1796399101726",
-        "updateTime": 1796399101726
+        "version": "1796442424195",
+        "updateTime": 1796442424195
       }
     },
     "pcbs": {
-      "da7adf8774fdad95": {
-        "uuid": "da7adf8774fdad95",
+      "2a852f05fb204216": {
+        "uuid": "2a852f05fb204216",
         "title": "PCB1",
-        "board": "7475c087a0a8755b",
+        "board": "327b75bda7498d33",
         "parent_uuid": "",
         "source": "",
-        "version": "1796399124320",
-        "updateTime": 1796399124320
+        "version": "1796442448175",
+        "updateTime": 1796442448175
       }
     },
     "panels": {},

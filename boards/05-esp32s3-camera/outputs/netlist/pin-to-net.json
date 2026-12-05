@@ -553,34 +553,6 @@
    }
   }
  },
- "R10": {
-  "device": "0805W8F1502T5E",
-  "lcsc": "C17475",
-  "pins": {
-   "1": {
-    "name": "1",
-    "net": "CAM_DVDD"
-   },
-   "2": {
-    "name": "2",
-    "net": "CAM_DVDD_FB"
-   }
-  }
- },
- "R11": {
-  "device": "0805W8F1102T5E",
-  "lcsc": "C17429",
-  "pins": {
-   "1": {
-    "name": "1",
-    "net": "CAM_DVDD_FB"
-   },
-   "2": {
-    "name": "2",
-    "net": "GND"
-   }
-  }
- },
  "R12": {
   "device": "0805W8F4701T5E",
   "lcsc": "C17673",
@@ -1016,27 +988,27 @@
   }
  },
  "U4": {
-  "device": "TLV75801PDBVR",
-  "lcsc": "C2877852",
+  "device": "ME6211C15M5G-N",
+  "lcsc": "C53100",
   "pins": {
    "1": {
-    "name": "IN",
+    "name": "VIN",
     "net": "VBUS"
    },
    "2": {
-    "name": "GND",
+    "name": "VSS",
     "net": "GND"
    },
    "3": {
-    "name": "EN",
+    "name": "CE",
     "net": "VBUS"
    },
    "4": {
-    "name": "FB",
-    "net": "CAM_DVDD_FB"
+    "name": "NC",
+    "net": ""
    },
    "5": {
-    "name": "OUT",
+    "name": "VOUT",
     "net": "CAM_DVDD"
    }
   }
