@@ -91,8 +91,10 @@ def check_board(bdir):
             E(f"board.json：禁止区域 {name} 的 rect_mil 要写成 [x0, y0, x1, y1]")
         if rect is None and not k.get("ref") and not k.get("pad"):
             E(f"board.json：禁止区域 {name} 要写 ref（围着哪颗器件）、pad（以哪只焊盘为中心，配 half_mil）或 rect_mil（直接给矩形）三者之一")
-        if k.get("pad") is not None and not (re.fullmatch(r"[A-Za-z]+[0-9]+\.[A-Za-z0-9]+", str(k["pad"])) and isinstance(k.get("half_mil"), (int, float)) and k["half_mil"] > 0):
-            E(f"board.json：禁止区域 {name} 的 pad 要写成 位号.焊盘号（如 U3.3），并配一个大于 0 的 half_mil")
+        hm = k.get("half_mil")
+        hm_ok = (isinstance(hm, (int, float)) and hm > 0) or (isinstance(hm, list) and len(hm) == 2 and all(isinstance(v, (int, float)) and v > 0 for v in hm))
+        if k.get("pad") is not None and not (re.fullmatch(r"[A-Za-z]+[0-9]+\.[A-Za-z0-9]+", str(k["pad"])) and hm_ok):
+            E(f"board.json：禁止区域 {name} 的 pad 要写成 位号.焊盘号（如 U3.3），并配 half_mil：一个大于 0 的数（正方形），或 [x 半宽, y 半宽]（长方形）")
     holes = (cfg.get("pcb") or {}).get("holes") or []
     if not isinstance(holes, list):
         E("board.json：pcb.holes 要写成列表")
@@ -108,6 +110,25 @@ def check_board(bdir):
             E(f"board.json：孔 {hn} 要写 diameter_mil（孔径，单位 mil，大于 0）")
         if not isinstance(h.get("plated", False), bool):
             E(f"board.json：孔 {hn} 的 plated 只能是 true 或 false")
+    vias = (cfg.get("pcb") or {}).get("vias") or []
+    if not isinstance(vias, list):
+        E("board.json：pcb.vias 要写成列表")
+        vias = []
+    for v in vias:
+        vn = v.get("name") if isinstance(v, dict) else None
+        if not vn:
+            E("board.json：pcb.vias 的每一项要是对象，并且有 name")
+            continue
+        if not re.fullmatch(r"[A-Za-z]+[0-9]+\.[A-Za-z0-9]+", str(v.get("pad", ""))):
+            E(f"board.json：过孔组 {vn} 的 pad 要写成 位号.焊盘号（如 U3.17）：过孔按这只焊盘的中心排")
+        if not (isinstance(v.get("net"), str) and v["net"]):
+            E(f"board.json：过孔组 {vn} 要写 net（过孔接哪个网络，一般是 GND）")
+        h, d = v.get("hole_mil"), v.get("diameter_mil")
+        if not (isinstance(h, (int, float)) and isinstance(d, (int, float)) and 0 < h < d):
+            E(f"board.json：过孔组 {vn} 要写 hole_mil（孔径）和 diameter_mil（外径），而且外径大于孔径")
+        for k in ("dx_mil", "dy_mil"):
+            if not (isinstance(v.get(k), list) and v[k] and all(isinstance(t, (int, float)) for t in v[k])):
+                E(f"board.json：过孔组 {vn} 的 {k} 要写成数字列表（相对焊盘中心的偏移，单位 mil）")
     rt = cfg.get("routing") or {}
     for k, t in (("gndNet", str), ("gndByPour", bool), ("powerNets", list)):
         if not isinstance(rt.get(k), t):
@@ -166,6 +187,9 @@ def check_board(bdir):
             E(f"board.json：禁止区域 {k.get('name')} 围着的器件 {k['ref']} 不在 parts.json 里")
         if isinstance(k, dict) and k.get("pad") and str(k["pad"]).split(".")[0] not in refset:
             E(f"board.json：禁止区域 {k.get('name')} 用到的器件 {str(k['pad']).split('.')[0]} 不在 parts.json 里")
+    for v in vias:
+        if isinstance(v, dict) and v.get("pad") and str(v["pad"]).split(".")[0] not in refset:
+            E(f"board.json：过孔组 {v.get('name')} 用到的器件 {str(v['pad']).split('.')[0]} 不在 parts.json 里")
     for h in holes:
         if isinstance(h, dict) and h.get("pad") and str(h["pad"]).split(".")[0] not in refset:
             E(f"board.json：孔 {h.get('name')} 用到的器件 {str(h['pad']).split('.')[0]} 不在 parts.json 里")

@@ -553,9 +553,17 @@ class Runner:
         return {"numbers": nums, "evidence": ["_raw/10-widen.json"]}
 
     def step_pour(self):
-        v = self.invoke("15-pcb-pour.js", {"board": self.outline(), "net": self.b.cfg["routing"]["gndNet"]}, raw="11-pour", timeout_ms=300000)
+        """两面铺地。board.json 配了 pcb.vias（06 板：散热焊盘下的过孔）时，先按表打过孔再铺：布线那一步会清掉板上所有过孔，所以只能在布线之后打。"""
+        vias = self.b.cfg["pcb"].get("vias") or []
+        v = self.invoke("15-pcb-pour.js", {"board": self.outline(), "net": self.b.cfg["routing"]["gndNet"], "vias": vias}, raw="11-pour", timeout_ms=300000)
         made = [m for m in v.get("made") or [] if m]
         nums = {"pours": len(made), "copperRegions": v.get("poured"), "ratlinesAfterPour": v.get("ratlines")}
+        if vias:
+            want = sum(len(g["dx_mil"]) * len(g["dy_mil"]) for g in vias)
+            nums.update(viasWanted=want, viasMade=len(v.get("vias") or []), viasRemovedFirst=v.get("viasRemovedFirst"))
+            if v.get("viaErrors") or len(v.get("vias") or []) != want:
+                raise Fail(f"board.json 里配了 {want} 个过孔，只打出 {len(v.get('vias') or [])} 个：{json.dumps(v.get('viaErrors'), ensure_ascii=False)[:300]}。"
+                           f"检查 pcb.vias 的 pad、net、hole_mil、diameter_mil", nums, ["_raw/11-pour.json"])
         if len(made) != 2 or not v.get("poured"):
             raise Fail(f"铺铜没铺出来（建了 {len(made)} 块，铺出的铜皮 {v.get('poured')} 片）：{v.get('rebuildErr', '')}", nums, ["_raw/11-pour.json"])
         return {"numbers": nums, "evidence": ["_raw/11-pour.json"]}

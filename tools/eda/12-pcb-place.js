@@ -81,8 +81,9 @@ out.keepoutsRemoved = oldRegions.length; out.keepouts = []; out.keepoutErrors = 
 for (const k of keepouts || []) {
   let rect = k.rect_mil;
   if (!rect && k.pad) {   // 以某只焊盘的中心为中心、边长 2 × half_mil 的正方形（04 板：围着麦克风进音孔）
-    const at = padCenter(k.pad); const hh = k.half_mil || 0;
-    if (at && hh > 0) rect = [at[0] - hh, at[1] - hh, at[0] + hh, at[1] + hh];
+    // half_mil 也可以写 [x 方向半宽, y 方向半宽]（06 板：驱动芯片两列焊盘之间的长方形），方向按板子坐标，不跟器件转
+    const at = padCenter(k.pad); const [hx, hy] = Array.isArray(k.half_mil) ? k.half_mil : [k.half_mil || 0, k.half_mil || 0];
+    if (at && hx > 0 && hy > 0) rect = [at[0] - hx, at[1] - hy, at[0] + hx, at[1] + hy];
   }
   if (!rect && k.ref) {
     const c = out.list.find(q => q.ref === k.ref); const m = k.margin_mil || 0;
