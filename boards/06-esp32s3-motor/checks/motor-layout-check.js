@@ -1,11 +1,12 @@
 // 电机驱动板的 PCB 检查（这块板特有，PCB 阶段）：从编辑器读回走线、过孔、焊盘、铺出来的铜，判五件事。判据都在 board.json 的 args 里，跑之前写定。
 // 1. 大电流线够粗（args.width）：按 IPC-2221 外层公式 I = k × ΔT^0.44 × A^0.725（A 是截面积 mil²）由电流反算最小线宽，逐段比。
-//    每段线要扛的电流这样定：
-//    - netCurrent_A 里的网络（两头各一个器件的网络：电机输出、采样、VM_IN）整根网络都按这个电流。
-//    - VM 网络有一个源（Q1 的源极）、好几个负载（驱动芯片、两个舵机插座、指示灯）。把这根网络的铜（线段、过孔、焊盘）连成图：
-//      是一棵树时，每段线的电流 = 它下游所有负载电流之和；图里有环（走线绕成圈）时没法分，整根网络都按负载总和算（更严）。
-//    颈缩：线段两端都在某只焊盘中心 neckRadius_mil 以内，而且那只焊盘本身比要求的线宽还窄（粗线根本进不去），这一小段不判。
-//    铜有没连上的孤岛、负载焊盘不在这棵树上，都算问题。
+//    每段线要扛的电流：把这根网络的铜（线段、过孔、焊盘）连成一张电阻网，每段线的电导按 线宽 / 长度 算（同一层铜厚一样，常数约掉），
+//    在源焊盘注入、负载焊盘流出（VM：源 Q1 源极，负载 = vmSinks_A；netCurrent_A 里的网络：两头各一个器件，一头进、一头出这个电流），解一遍直流，
+//    得到每段线实际分到的电流。同一颗器件同网络的几只焊盘算一个点（器件内部连着）。铜连没连上按「铜有没有碰到」判：
+//    线段端点落在焊盘范围里（加半个线宽）、落在过孔铜环上、和同一层另一段的端点或中线隔着不到半个线宽。
+//    第一次跑用的是「端点 0.5 mil 内才算连上、有环就整根按总电流」的读法，读错了（见 README 6.5），改成现在这样；判据（公式、温升、电流）没动。
+//    颈缩：线段两端都在某只焊盘中心 neckRadius_mil 以内、那只焊盘本身比要求的线宽还窄（粗线根本进不去）、而且这段的电流不超过那颗器件自己进出的电流，这一小段不判。
+//    负载焊盘和源不在同一块铜上，算问题。
 // 2. 驱动芯片散热焊盘下的过孔（args.thermal）：中心落在散热焊盘范围里的 GND 过孔数 ≥ minViasInEp，落在 TI 示例铜面范围（metalHalf_mil）里的 ≥ minViasInMetal；
 //    孔径 ≥ minHole_mil；每个过孔在底层都碰到 GND 铜（过孔中心在底层铜皮里，或铜皮边缘离过孔中心不超过过孔半径 + 0.5 mil：花焊盘连法）。
 // 3. 大电流的地回到电源输入端（args.zone）：电机这一区的器件都在 rect_mil 里、单片机那几颗都在外面；
@@ -25,9 +26,9 @@ for (const c of await eda.pcb_PrimitiveComponent.getAll()) {
   const ref = c.getState_Designator(); const id = c.getState_PrimitiveId();
   comps[ref] = { id, x: c.getState_X(), y: c.getState_Y(), rot: c.getState_Rotation() };
   for (const q of await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(id)) {
-    let w = 30, h = 30, rot = 0;
-    try { const s = q.getState_Pad(); if (Array.isArray(s)) { w = Number(s[1]) || w; h = Number(s[2]) || w; } rot = q.getState_Rotation() || 0; } catch (e) {}
-    pads.push({ ref, num: String(q.getState_PadNumber()), net: q.getState_Net() || '', x: q.getState_X(), y: q.getState_Y(), w, h, rot });
+    let w = 30, h = 30, rot = 0, layer = 1;
+    try { const s = q.getState_Pad(); if (Array.isArray(s)) { w = Number(s[1]) || w; h = Number(s[2]) || w; } rot = q.getState_Rotation() || 0; layer = q.getState_Layer(); } catch (e) {}
+    pads.push({ ref, num: String(q.getState_PadNumber()), net: q.getState_Net() || '', x: q.getState_X(), y: q.getState_Y(), w, h, rot, layer });
   }
 }
 const padOf = s => { const [ref, num] = String(s).split('.'); return pads.filter(q => q.ref === ref && q.num === num); };
@@ -51,89 +52,98 @@ const W = a.width; const ipc = W.ipc;
 const needW = i => Math.pow(i / (ipc.k * Math.pow(ipc.dT_C, 0.44)), 1 / 0.725) / ipc.copper_mil;
 out.requiredWidth_mil = {};
 const segDist = (px, py, s) => { const dx = s.x2 - s.x1, dy = s.y2 - s.y1, L = dx * dx + dy * dy; let t = L ? ((px - s.x1) * dx + (py - s.y1) * dy) / L : 0; t = Math.max(0, Math.min(1, t)); return [Math.hypot(px - (s.x1 + t * dx), py - (s.y1 + t * dy)), t]; };
-const inPad = (x, y, q) => Math.hypot(x - q.x, y - q.y) <= Math.max(q.w, q.h) / 2 + 0.5;
-const isNeck = (s, need) => pads.some(q => q.net === s.net && Math.min(q.w, q.h) < need &&
+const padHalf = q => { const rot = ((Math.round(q.rot || 0) % 180) + 180) % 180; return rot === 90 ? [q.h / 2, q.w / 2] : [q.w / 2, q.h / 2]; };
+const padLayerOk = (q, layer) => q.layer === 12 || q.layer === layer;
+const nearPad = (x, y, q, m) => { const [hx, hy] = padHalf(q); const dx = Math.max(0, Math.abs(x - q.x) - hx), dy = Math.max(0, Math.abs(y - q.y) - hy); return Math.hypot(dx, dy) <= m; };
+// 颈缩免判只给「电流就是从这颗器件进出」的那一小段：焊盘比要求的线宽窄、两端都在它 neckRadius_mil 以内、而且这段的电流不超过这颗器件自己进出的电流。
+// 第一次跑看到的教训：电流只是路过一颗小电容的焊盘（6.3 A 从 0805 焊盘旁边 30 mil 的线过）也被当成颈缩免判了，这是放松了，改严。
+let TERM = {};
+const isNeck = (s, need, cur) => pads.some(q => q.net === s.net && Math.min(q.w, q.h) < need && cur <= (TERM[q.ref] || 0) + 1e-6 &&
   Math.hypot(s.x1 - q.x, s.y1 - q.y) <= W.neckRadius_mil && Math.hypot(s.x2 - q.x, s.y2 - q.y) <= W.neckRadius_mil);
-// 把一根网络的铜连成图，返回 {nodes, edges}：节点 = 焊盘（同一器件同网络的几只焊盘合成一个）、过孔、线段端点；边 = 线段（在别的线段端点落在它中间时切开）
-function graph(net) {
+// 一根网络的电阻网：返回 {segCur: [[线段, 电流]], unreached: [...负载]}
+function solve(net, source, sinks) {
   const S = segs.filter(s => s.net === net); const V = vias.filter(v => v.net === net); const Q = pads.filter(q => q.net === net);
   const parent = []; const find = i => (parent[i] === i ? i : (parent[i] = find(parent[i]))); const uni = (i, j) => { parent[find(i)] = find(j); };
-  const pts = []; const add = (x, y, kind, tag) => { pts.push({ x, y, kind, tag }); parent.push(pts.length - 1); return pts.length - 1; };
-  const padNode = {}; for (const q of Q) { const k = q.ref + '.' + q.num; const i = add(q.x, q.y, 'pad', k); const g = q.ref; if (padNode[g] !== undefined) uni(i, padNode[g]); else padNode[g] = i; q.node = i; }
-  for (const v of V) v.node = add(v.x, v.y, 'via', 'via');
-  const ends = S.map(s => [add(s.x1, s.y1, 'end'), add(s.x2, s.y2, 'end')]);
-  // 端点和焊盘、过孔、别的端点重合就并成一个节点
-  for (const [i, j] of ends) for (const e of [i, j]) {
-    const pt = pts[e];
-    for (const q of Q) if (inPad(pt.x, pt.y, q)) uni(e, q.node);
-    for (const v of V) if (Math.hypot(pt.x - v.x, pt.y - v.y) <= v.d / 2 + 0.5) uni(e, v.node);
+  const node = () => { parent.push(parent.length); return parent.length - 1; };
+  const grp = {}; for (const q of Q) { if (grp[q.ref] === undefined) grp[q.ref] = node(); q.node = grp[q.ref]; }
+  for (const v of V) v.node = node();
+  const ends = S.map(s => [node(), node()]);
+  S.forEach((s, m) => {
+    for (const [e, x, y] of [[ends[m][0], s.x1, s.y1], [ends[m][1], s.x2, s.y2]]) {
+      for (const q of Q) if (padLayerOk(q, s.layer) && nearPad(x, y, q, s.w / 2)) uni(e, q.node);
+      for (const v of V) if (Math.hypot(x - v.x, y - v.y) <= v.d / 2 + s.w / 2) uni(e, v.node);
+    }
+  });
+  for (let m = 0; m < S.length; m++) for (let n = m + 1; n < S.length; n++) {
+    if (S[m].layer !== S[n].layer) continue; const tol = Math.min(S[m].w, S[n].w) / 2;
+    const pm = [[S[m].x1, S[m].y1], [S[m].x2, S[m].y2]], pn = [[S[n].x1, S[n].y1], [S[n].x2, S[n].y2]];
+    for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) if (Math.hypot(pm[i][0] - pn[j][0], pm[i][1] - pn[j][1]) <= tol) uni(ends[m][i], ends[n][j]);
   }
-  for (let m = 0; m < ends.length; m++) for (let n = m + 1; n < ends.length; n++) for (const e of ends[m]) for (const f of ends[n]) if (Math.hypot(pts[e].x - pts[f].x, pts[e].y - pts[f].y) <= 0.5) uni(e, f);
-  // 线段切开：别的端点落在这一段中间（离中线 ≤ 0.5 mil）
+  // 端点落在同一层另一段的中间：把那一段在这一点切开
   const edges = [];
   S.forEach((s, m) => {
-    const cut = [[0, ends[m][0]], [1, ends[m][1]]];
-    ends.forEach((pair, n) => { if (n === m) return; for (const e of pair) { const [d, t] = segDist(pts[e].x, pts[e].y, s); if (d <= 0.5 && t > 1e-6 && t < 1 - 1e-6) cut.push([t, e]); } });
+    const L = Math.hypot(s.x2 - s.x1, s.y2 - s.y1); const cut = [[0, ends[m][0]], [1, ends[m][1]]];
+    S.forEach((o, n) => { if (n === m || o.layer !== s.layer) return; for (const [k, x, y] of [[0, o.x1, o.y1], [1, o.x2, o.y2]]) { const [d, t] = segDist(x, y, s); if (d <= s.w / 2 && t * L > s.w / 2 && (1 - t) * L > s.w / 2) cut.push([t, ends[n][k]]); } });
     cut.sort((u, v) => u[0] - v[0]);
-    for (let k = 0; k + 1 < cut.length; k++) edges.push({ seg: s, a: cut[k][1], b: cut[k + 1][1] });
+    for (let k = 0; k + 1 < cut.length; k++) edges.push({ seg: s, a: cut[k][1], b: cut[k + 1][1], g: s.w / Math.max((cut[k + 1][0] - cut[k][0]) * L, 0.5) });
   });
-  // 两面的线经过孔相连已经并了；落在同一焊盘上的两面线也并了（通孔焊盘两面都有铜，贴片焊盘只在顶层，底层的线不会落在贴片焊盘里）
-  const E = edges.map(e => ({ ...e, a: find(e.a), b: find(e.b) })).filter(e => e.a !== e.b);
-  const nodes = new Set(); for (const q of Q) nodes.add(find(q.node)); for (const v of V) nodes.add(find(v.node)); for (const e of E) { nodes.add(e.a); nodes.add(e.b); }
-  return { find, Q, nodes, E, segCount: S.length, viaCount: V.length };
+  const E = edges.map(e => ({ ...e, a: find(e.a), b: find(e.b) }));
+  const srcN = find(grp[source]);
+  // 从源能走到的节点
+  const adj = new Map(); for (const e of E) { if (e.a === e.b) continue; for (const [u, v] of [[e.a, e.b], [e.b, e.a]]) { if (!adj.has(u)) adj.set(u, []); adj.get(u).push(v); } }
+  const seen = new Set([srcN]); const st = [srcN]; while (st.length) { const u = st.pop(); for (const v of adj.get(u) || []) if (!seen.has(v)) { seen.add(v); st.push(v); } }
+  const inj = new Map(); const unreached = [];
+  for (const [ref, i] of Object.entries(sinks)) { const n = grp[ref] === undefined ? null : find(grp[ref]); if (n === null || !seen.has(n)) { unreached.push(ref); continue; } inj.set(n, (inj.get(n) || 0) - i); }
+  const idx = new Map(); for (const n of seen) if (n !== srcN) idx.set(n, idx.size);
+  const N = idx.size; const A = Array.from({ length: N }, () => new Float64Array(N + 1));
+  for (const e of E) { if (e.a === e.b || !seen.has(e.a)) continue; const ia = idx.get(e.a), ib = idx.get(e.b);
+    if (ia !== undefined) { A[ia][ia] += e.g; if (ib !== undefined) A[ia][ib] -= e.g; } if (ib !== undefined) { A[ib][ib] += e.g; if (ia !== undefined) A[ib][ia] -= e.g; } }
+  for (const [n, i] of inj) if (idx.has(n)) A[idx.get(n)][N] += i;
+  for (let c = 0; c < N; c++) { let p = c; for (let r = c + 1; r < N; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r; [A[c], A[p]] = [A[p], A[c]]; const d = A[c][c] || 1e-30;
+    for (let r = 0; r < N; r++) { if (r === c || !A[r][c]) continue; const f = A[r][c] / d; for (let k = c; k <= N; k++) A[r][k] -= f * A[c][k]; } }
+  const Vn = new Map([[srcN, 0]]); for (const [n, i] of idx) Vn.set(n, A[i][N] / (A[i][i] || 1e-30));
+  const segCur = E.map(e => [e.seg, (e.a === e.b || !Vn.has(e.a) || !Vn.has(e.b)) ? 0 : Math.abs(e.g * (Vn.get(e.a) - Vn.get(e.b)))]);
+  return { segCur, unreached, nodes: seen.size, edges: E.length, segments: S.length, vias: V.length, padGroups: Object.keys(grp) };
 }
 out.width = {}; let thinTotal = 0;
-const judge = (net, segCur, mode) => {
-  const rows = []; let minW = 1e9, minNeed = 0, neckSkipped = 0;
-  for (const [s, cur] of segCur) {
-    const need = needW(cur);
+const judge = (net, r, label) => {
+  const rows = []; let minW = 1e9, neckSkipped = 0, maxCur = 0;
+  for (const [s, cur] of r.segCur) {
+    maxCur = Math.max(maxCur, cur); const need = needW(cur);
+    if (s.w < minW) minW = s.w;
     if (s.w < need - 0.01) {
-      if (isNeck(s, need)) { neckSkipped++; continue; }
+      if (isNeck(s, need, cur)) { neckSkipped++; continue; }
       rows.push({ width: r2(s.w), need_mil: r2(need), current_A: r2(cur), from: [r2(s.x1), r2(s.y1)], to: [r2(s.x2), r2(s.y2)], layer: s.layer, len_mm: r2(Math.hypot(s.x2 - s.x1, s.y2 - s.y1) * MM) });
     }
-    if (s.w < minW) { minW = s.w; minNeed = need; }
   }
+  rows.sort((u, v) => v.current_A - u.current_A);
   thinTotal += rows.length;
-  out.width[net] = { mode, segments: segCur.length, minWidth_mil: segCur.length ? r2(minW) : null, needAtThinnest_mil: r2(minNeed), neckSkipped, tooThin: rows.length, tooThinSample: rows.slice(0, 6) };
-  if (!segCur.length) P(`${net} 一段走线都没有读到`);
-  if (rows.length) P(`${net} 有 ${rows.length} 段比按电流算的线宽细（不算颈缩），最细的一段见 width.${net}`);
+  out.width[net] = { label, segments: r.segments, pieces: r.segCur.length, vias: r.vias, nodes: r.nodes, minWidth_mil: r.segments ? r2(minW) : null, maxSegmentCurrent_A: r2(maxCur), neckSkipped, tooThin: rows.length, tooThinSample: rows.slice(0, 8) };
+  if (!r.segments) P(`${net} 一段走线都没有读到`);
+  if (r.unreached.length) P(`${net} 的负载 ${r.unreached.join('、')} 和源不在同一块铜上`);
+  if (rows.length) P(`${net} 有 ${rows.length} 段比按分到的电流算的线宽细（不算颈缩），见 width.${net}`);
 };
 for (const [net, cur] of Object.entries(W.netCurrent_A)) {
   out.requiredWidth_mil[net] = r2(needW(cur));
-  judge(net, segs.filter(s => s.net === net).map(s => [s, cur]), '整根网络同一个电流');
+  const refs = [...new Set(pads.filter(q => q.net === net).map(q => q.ref))];
+  if (refs.length !== 2) { P(`${net} 应该正好连两颗器件，读到 ${refs.join('、')}`); continue; }
+  TERM = { [refs[0]]: cur, [refs[1]]: cur };
+  judge(net, solve(net, refs[0], { [refs[1]]: cur }), `${refs[0]} 进、${refs[1]} 出 ${cur} A`);
 }
-// VM：按树分电流
 {
-  const net = W.vmNet; const g = graph(net); const total = Object.values(W.vmSinks_A).reduce((t, v) => t + v, 0);
+  const net = W.vmNet; const total = Object.values(W.vmSinks_A).reduce((t, v) => t + v, 0);
   out.requiredWidth_mil[net + '（负载总和）'] = r2(needW(total));
-  const adj = new Map(); for (const n of g.nodes) adj.set(n, []);
-  g.E.forEach((e, k) => { adj.get(e.a).push([e.b, k]); adj.get(e.b).push([e.a, k]); });
-  const srcNodes = new Set(W.vmSource.map(s => { const q = g.Q.find(z => z.ref + '.' + z.num === s); return q ? g.find(q.node) : null; }).filter(v => v !== null));
-  if (srcNodes.size !== 1) P(`VM 的源 ${W.vmSource.join('、')} 在铜上不是同一个节点（读到 ${srcNodes.size} 个）`);
-  const root = [...srcNodes][0];
-  const sinkAt = new Map(); const sinkMissing = [];
-  for (const [s, i] of Object.entries(W.vmSinks_A)) { const q = g.Q.find(z => z.ref + '.' + z.num === s); if (!q) { sinkMissing.push(s); continue; } const n = g.find(q.node); sinkAt.set(n, (sinkAt.get(n) || 0) + i); }
-  if (sinkMissing.length) P(`VM 的负载焊盘读不到：${sinkMissing.join('、')}`);
-  // 从源出发走一遍：看连没连上、有没有环
-  const seen = new Map([[root, null]]); const order = [root]; let cycle = false;
-  for (let i = 0; i < order.length; i++) { const u = order[i]; for (const [v, k] of adj.get(u) || []) { if (k === seen.get(u)) continue; if (seen.has(v)) { cycle = true; continue; } seen.set(v, k); order.push(v); } }
-  const unreached = [...g.nodes].filter(n => !seen.has(n));
-  const sinkUnreached = [...sinkAt.keys()].filter(n => !seen.has(n));
-  if (sinkUnreached.length) P(`VM 有 ${sinkUnreached.length} 个负载和源不在同一块铜上（没连上）`);
-  let segCur;
-  if (cycle) {
-    segCur = g.E.map(e => [e.seg, total]);
-  } else {
-    const sub = new Map(); for (let i = order.length - 1; i >= 0; i--) { const u = order[i]; let t = sinkAt.get(u) || 0; for (const [v, k] of adj.get(u) || []) if (seen.get(v) === k && v !== root) t += sub.get(v) || 0; sub.set(u, t); }
-    const edgeCur = new Map(); for (const [v, k] of seen) if (k !== null) edgeCur.set(k, sub.get(v) || 0);
-    // 同一根原始线段被切成几截时，每截分别判
-    segCur = g.E.map((e, k) => [e.seg, edgeCur.has(k) ? edgeCur.get(k) : 0]);
-  }
-  out.vmGraph = { nodes: g.nodes.size, edges: g.E.length, segments: g.segCount, vias: g.viaCount, loop: cycle, unreachedNodes: unreached.length, sinks: W.vmSinks_A, total_A: r2(total) };
-  judge(net, segCur, cycle ? '有环，整根按负载总和' : '树，按下游负载');
-  // 每段电流的分布（给人看：最粗那几段是不是走的大电流）
-  const byCur = {}; for (const [s, c] of segCur) { const k = r2(c) + ' A'; byCur[k] = byCur[k] || { n: 0, minW: 1e9 }; byCur[k].n++; byCur[k].minW = Math.min(byCur[k].minW, r2(s.w)); }
-  out.vmSegmentsByCurrent = byCur;
+  const src = [...new Set(W.vmSource.map(s => s.split('.')[0]))];
+  if (src.length !== 1) P(`VM 的源 ${W.vmSource.join('、')} 应该是同一颗器件`);
+  const sinks = {}; for (const [s, i] of Object.entries(W.vmSinks_A)) sinks[s.split('.')[0]] = (sinks[s.split('.')[0]] || 0) + i;
+  TERM = { ...sinks, [src[0]]: total };
+  const r = solve(net, src[0], sinks);
+  judge(net, r, `${src[0]} 进，${Object.entries(sinks).map(([k, v]) => k + ' ' + v + ' A').join('、')} 出`);
+  const byCur = {}; for (const [s, c] of r.segCur) { const k = (c < 0.05 ? '<0.05' : c < 1 ? '0.05-1' : c < 2.5 ? '1-2.5' : c < 4.5 ? '2.5-4.5' : '>=4.5') + ' A'; byCur[k] = byCur[k] || { pieces: 0, minWidth_mil: 1e9 }; byCur[k].pieces++; byCur[k].minWidth_mil = Math.min(byCur[k].minWidth_mil, r2(s.w)); }
+  out.vmPiecesByCurrent = byCur;
+  // 给人看：分到 0.5 A 以上的每一段（线宽、电流、要求、算不算颈缩）
+  out.vmHeavyPieces = r.segCur.filter(([s, c]) => c >= 0.5).map(([s, c]) => ({ w: r2(s.w), A: r2(c), need: r2(needW(c)), neck: s.w < needW(c) - 0.01 && isNeck(s, needW(c), c), layer: s.layer,
+    from: [r2(s.x1), r2(s.y1)], to: [r2(s.x2), r2(s.y2)] })).sort((u, v) => v.A - u.A);
 }
 // ---- 2. 散热过孔
 {

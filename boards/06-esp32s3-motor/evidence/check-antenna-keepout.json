@@ -1,0 +1,28 @@
+{
+ "moduleXY": [
+  660,
+  1650
+ ],
+ "antennaZone_mil": {
+  "x0": 305.67,
+  "x1": 1014.33,
+  "y0": 2057.69,
+  "y1": 2295.47
+ },
+ "boardOutline_mil": {
+  "minX": -5,
+  "minY": -5,
+  "maxX": 2805,
+  "maxY": 2055
+ },
+ "antennaStartsAboveBoardTopBy_mil": 2.69,
+ "antennaOutsideBoard": true,
+ "pourOutlineMaxY": 2050.1,
+ "pourOutlineInsideBoard": true,
+ "pours": 2,
+ "maxLineOrViaCopperY": 2010.29,
+ "maxPadCenterY": 2004.4,
+ "copperInAntennaZone": 0,
+ "hits": [],
+ "pass": true
+}

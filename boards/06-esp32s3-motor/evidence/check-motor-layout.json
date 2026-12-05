@@ -1,0 +1,384 @@
+{
+ "problems": [],
+ "requiredWidth_mil": {
+  "VM_IN": 98.33,
+  "M_AOUT1": 9.42,
+  "M_AOUT2": 9.42,
+  "M_BOUT1": 9.42,
+  "M_BOUT2": 9.42,
+  "M_AISEN": 9.42,
+  "M_BISEN": 9.42,
+  "VM（负载总和）": 98.44
+ },
+ "width": {
+  "VM_IN": {
+   "label": "J2 进、Q1 出 6.3 A",
+   "segments": 19,
+   "pieces": 19,
+   "vias": 0,
+   "nodes": 3,
+   "minWidth_mil": 12,
+   "maxSegmentCurrent_A": 6.3,
+   "neckSkipped": 0,
+   "tooThin": 0,
+   "tooThinSample": []
+  },
+  "M_AOUT1": {
+   "label": "J3 进、U3 出 1.15 A",
+   "segments": 3,
+   "pieces": 3,
+   "vias": 1,
+   "nodes": 3,
+   "minWidth_mil": 12,
+   "maxSegmentCurrent_A": 1.15,
+   "neckSkipped": 0,
+   "tooThin": 0,
+   "tooThinSample": []
+  },
+  "M_AOUT2": {
+   "label": "J3 进、U3 出 1.15 A",
+   "segments": 7,
+   "pieces": 7,
+   "vias": 0,
+   "nodes": 6,
+   "minWidth_mil": 12,
+   "maxSegmentCurrent_A": 1.15,
+   "neckSkipped": 0,
+   "tooThin": 0,
+   "tooThinSample": []
+  },
+  "M_BOUT1": {
+   "label": "J4 进、U3 出 1.15 A",
+   "segments": 4,
+   "pieces": 4,
+   "vias": 1,
+   "nodes": 4,
+   "minWidth_mil": 12,
+   "maxSegmentCurrent_A": 1.15,
+   "neckSkipped": 0,
+   "tooThin": 0,
+   "tooThinSample": []
+  },
+  "M_BOUT2": {
+   "label": "J4 进、U3 出 1.15 A",
+   "segments": 7,
+   "pieces": 7,
+   "vias": 2,
+   "nodes": 7,
+   "minWidth_mil": 12,
+   "maxSegmentCurrent_A": 1.15,
+   "neckSkipped": 0,
+   "tooThin": 0,
+   "tooThinSample": []
+  },
+  "M_AISEN": {
+   "label": "R9 进、U3 出 1.15 A",
+   "segments": 9,
+   "pieces": 9,
+   "vias": 0,
+   "nodes": 7,
+   "minWidth_mil": 12,
+   "maxSegmentCurrent_A": 1.15,
+   "neckSkipped": 0,
+   "tooThin": 0,
+   "tooThinSample": []
+  },
+  "M_BISEN": {
+   "label": "R10 进、U3 出 1.15 A",
+   "segments": 9,
+   "pieces": 9,
+   "vias": 0,
+   "nodes": 7,
+   "minWidth_mil": 12,
+   "maxSegmentCurrent_A": 1.15,
+   "neckSkipped": 0,
+   "tooThin": 0,
+   "tooThinSample": []
+  },
+  "VM": {
+   "label": "Q1 进，U3 2.3 A、J5 2 A、J6 2 A、R18 0.005 A 出",
+   "segments": 43,
+   "pieces": 43,
+   "vias": 3,
+   "nodes": 14,
+   "minWidth_mil": 12,
+   "maxSegmentCurrent_A": 4,
+   "neckSkipped": 1,
+   "tooThin": 0,
+   "tooThinSample": []
+  }
+ },
+ "vmPiecesByCurrent": {
+  "1-2.5 A": {
+   "pieces": 7,
+   "minWidth_mil": 12
+  },
+  "<0.05 A": {
+   "pieces": 35,
+   "minWidth_mil": 12
+  },
+  "2.5-4.5 A": {
+   "pieces": 1,
+   "minWidth_mil": 100
+  }
+ },
+ "vmHeavyPieces": [
+  {
+   "w": 100,
+   "A": 4,
+   "need": 52.55,
+   "neck": false,
+   "layer": 2,
+   "from": [
+    1568.51,
+    330.1
+   ],
+   "to": [
+    1972.05,
+    330.1
+   ]
+  },
+  {
+   "w": 12,
+   "A": 2.3,
+   "need": 24.49,
+   "neck": true,
+   "layer": 1,
+   "from": [
+    1987.8,
+    1162.77
+   ],
+   "to": [
+    1932.68,
+    1162.77
+   ]
+  },
+  {
+   "w": 30,
+   "A": 2.3,
+   "need": 24.49,
+   "neck": false,
+   "layer": 1,
+   "from": [
+    1932.68,
+    1162.77
+   ],
+   "to": [
+    1905.12,
+    1162.77
+   ]
+  },
+  {
+   "w": 30,
+   "A": 2.3,
+   "need": 24.49,
+   "neck": false,
+   "layer": 1,
+   "from": [
+    1869.69,
+    1160.8
+   ],
+   "to": [
+    1869.69,
+    1117.5
+   ]
+  },
+  {
+   "w": 100,
+   "A": 2.3,
+   "need": 24.49,
+   "neck": false,
+   "layer": 2,
+   "from": [
+    1869.69,
+    1117.5
+   ],
+   "to": [
+    1869.69,
+    910.8
+   ]
+  },
+  {
+   "w": 100,
+   "A": 2.3,
+   "need": 24.49,
+   "neck": false,
+   "layer": 1,
+   "from": [
+    1869.69,
+    910.8
+   ],
+   "to": [
+    1995.67,
+    784.82
+   ]
+  },
+  {
+   "w": 100,
+   "A": 2.3,
+   "need": 24.49,
+   "neck": false,
+   "layer": 1,
+   "from": [
+    2107.88,
+    733.64
+   ],
+   "to": [
+    2107.88,
+    365.53
+   ]
+  },
+  {
+   "w": 60,
+   "A": 2,
+   "need": 20.2,
+   "neck": false,
+   "layer": 1,
+   "from": [
+    1409.06,
+    330.1
+   ],
+   "to": [
+    1529.14,
+    330.1
+   ]
+  }
+ ],
+ "thermal": {
+  "epCenter": [
+   2100,
+   1150
+  ],
+  "epHalf_mil": [
+   53.95,
+   53.95
+  ],
+  "metalHalf_mil": [
+   66.93,
+   98.43
+  ],
+  "viasInEp": 8,
+  "viasInMetal": 14,
+  "holes_mil": [
+   11.8,
+   12
+  ],
+  "allViasOnBoard": 77,
+  "gndViasOnBoard": 27,
+  "bottomCopper": {
+   "solid": 14,
+   "spokeOrEdge": 0,
+   "notTouching": 0,
+   "sample": [
+    {
+     "at": [
+      2100,
+      1195
+     ],
+     "bottomSolid": true,
+     "bottomEdge_mil": 97.95,
+     "touches": true
+    },
+    {
+     "at": [
+      2100,
+      1105
+     ],
+     "bottomSolid": true,
+     "bottomEdge_mil": 97.95,
+     "touches": true
+    },
+    {
+     "at": [
+      2145,
+      1150
+     ],
+     "bottomSolid": true,
+     "bottomEdge_mil": 52.95,
+     "touches": true
+    },
+    {
+     "at": [
+      2055,
+      1150
+     ],
+     "bottomSolid": true,
+     "bottomEdge_mil": 61.88,
+     "touches": true
+    }
+   ]
+  },
+  "sanityCornersBottomCopper": [
+   false,
+   true,
+   false,
+   true
+  ]
+ },
+ "pour": {
+  "pieces": 2,
+  "rings": 71,
+  "unknownTokens": 0,
+  "coordScale": 10
+ },
+ "zone": {
+  "outside": [],
+  "inside": []
+ },
+ "returnPaths_mm": {
+  "U3.13": 24.98,
+  "U3.17": 23.46,
+  "R9.2": 14.55,
+  "R10.2": 24.88,
+  "C6.2": 23.35,
+  "C7.2": 24.97,
+  "J5.3": 31.18,
+  "J6.3": 28.13
+ },
+ "decouple_mm": {
+  "C8→U3.12": 2.98,
+  "C9→U3.11": 3.49,
+  "C10→U3.14": 3.26,
+  "R9→U3.3": 4.36,
+  "R10→U3.6": 4.36,
+  "C6→U3.12": 22.03
+ },
+ "edge": {
+  "J2": {
+   "gap_mil": 5.42,
+   "bbox": [
+    2494.21,
+    98.15,
+    2799.58,
+    501.85
+   ]
+  },
+  "J3": {
+   "gap_mil": 5.42,
+   "bbox": [
+    2494.21,
+    598.15,
+    2799.58,
+    1001.85
+   ]
+  },
+  "J4": {
+   "gap_mil": 5.42,
+   "bbox": [
+    2494.21,
+    1298.15,
+    2799.58,
+    1701.85
+   ]
+  }
+ },
+ "boardBBox": [
+  -5,
+  -5,
+  2805,
+  2055
+ ],
+ "tooThinSegments": 0,
+ "problemCount": 0,
+ "pass": true
+}

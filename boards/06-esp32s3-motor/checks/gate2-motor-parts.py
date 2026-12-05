@@ -107,6 +107,9 @@ def fp_drv8833(fp):
     ew, eh = sorted(size(ep))
     rows.append(("ep", abs(ew - 2.31) <= TOL and abs(eh - 2.46) <= TOL,
                  f"散热焊盘 {ew:.3f} x {eh:.3f} mm、中心 ({ep['x']}, {ep['y']}) mil（TI 露铜 2.31 x 2.46，下面的铜 3.4 x 5）"))
+    fv = fp.get("vias") or []
+    rows.append(("fp_vias", True, f"封装自带过孔 {len(fv)} 个 {[(q['x'], q['y'], q['hole'], q['diameter']) for q in fv]}（mil，中心、孔、外径）；"
+                 "TI 示例是 12 个 Ø0.2 mm。这一项只报不判，散热过孔够不够由 PCB 阶段 motor-layout 数"))
     p1 = pads["1"]
     rows.append(("pin1", p1["x"] < 0 and p1["y"] < 0 and pads["8"]["x"] > 0 and pads["9"]["y"] > 0,
                  f"第 1 脚在 ({p1['x']}, {p1['y']})、第 8 脚 ({pads['8']['x']}, {pads['8']['y']})、第 9 脚 ({pads['9']['x']}, {pads['9']['y']})：第 1～8 脚一排、9～16 脚另一排，逆时针编号"))

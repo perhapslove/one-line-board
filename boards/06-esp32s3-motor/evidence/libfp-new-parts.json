@@ -1,6 +1,36 @@
 [
  {
   "cutouts": [],
+  "vias": [
+   {
+    "x": 19.69,
+    "y": 19.68,
+    "hole": 12,
+    "diameter": 24,
+    "net": ""
+   },
+   {
+    "x": -19.68,
+    "y": 19.68,
+    "hole": 12,
+    "diameter": 24,
+    "net": ""
+   },
+   {
+    "x": -19.68,
+    "y": -19.69,
+    "hole": 12,
+    "diameter": 24,
+    "net": ""
+   },
+   {
+    "x": 19.69,
+    "y": -19.69,
+    "hole": 12,
+    "diameter": 24,
+    "net": ""
+   }
+  ],
   "device": "DRV8833PWPR",
   "lcsc": "C50506",
   "manufacturer": "TI(德州仪器)",
@@ -272,6 +302,7 @@
  },
  {
   "cutouts": [],
+  "vias": [],
   "device": "AO4485",
   "lcsc": "C51499",
   "manufacturer": "AOS",
@@ -408,6 +439,7 @@
  },
  {
   "cutouts": [],
+  "vias": [],
   "device": "691137710002",
   "lcsc": "C5332011",
   "manufacturer": "Wurth(伍尔特)",
@@ -522,6 +554,7 @@
  },
  {
   "cutouts": [],
+  "vias": [],
   "device": "HDR-M_2.54_1x3P",
   "lcsc": "C2937625",
   "footprint": "HDR-TH_3P-P2.54-V-M",
@@ -684,6 +717,7 @@
  },
  {
   "cutouts": [],
+  "vias": [],
   "device": "RL2512FK-070R22L",
   "lcsc": "C705613",
   "manufacturer": "YAGEO(国巨)",
@@ -730,6 +764,7 @@
  },
  {
   "cutouts": [],
+  "vias": [],
   "device": "EEEFK1E471P",
   "lcsc": "C248607",
   "manufacturer": "PANASONIC(松下)",
