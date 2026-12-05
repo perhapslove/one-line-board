@@ -1,4 +1,4 @@
-实际取自: 立创商城给 C79121（EEEFK1C471P）挂的厂家原件 https://datasheet.lcsc.com/datasheet/pdf/08528ee87311db943c8fade5cfd84e29.pdf?productCode=C79121
+实际取自: 立创商城给 C79121（EEEFK1C471P，同一系列）挂的松下 FK 系列原件 https://datasheet.lcsc.com/datasheet/pdf/08528ee87311db943c8fade5cfd84e29.pdf?productCode=C79121 。这块板最后用的是同一份手册里的 EEEFK1E471P（25 V 470 µF，立创 C248607）
 官网为什么没取: 松下工业官网的 FK 系列 PDF 地址（industrial.panasonic.com/cdbs/www-data/pdf/RDE0000/ABA0000C1209.pdf）从这台机器 curl 连不上（返回码 000），没有再绕
 核对: pdfinfo 标题 N_AEC_V-FK_E.indd、4 页、Adobe InDesign；页脚是松下的「Design and specifications are each subject to change without notice」，版次「02 Mar. 2016」。SHA-256 2172ffdf929bf6b852aa23421ba167b323aa4d366eee3da533e67fbb7912af0b
 取回: 2026-12-05；转换: pdftotext -layout，按行号原样截取
@@ -92,7 +92,18 @@ Should a safety concern arise regarding this product, please be sure to contact 
             470           8            10.2          F            600         0.16      0.16           EEEFK1C471P                     (2)                500
             680          10            10.2          G            850         0.08      0.16           EEEFK1C681P                     (2)                500
 
+===== 25 V 那几行，含 EEEFK1E471P（第 2 页） =====
+                          8             6.2          E            300         0.26      0.14           EEEFK1E101P                     (2)               1000
+   25
+            150           8            10.2          F            600         0.16      0.14           EEEFK1E151P                     (2)                500
+            220           8            10.2          F            600         0.16      0.14           EEEFK1E221P                     (2)                500
+            330           8            10.2          F            600         0.16      0.14           EEEFK1E331P                     (2)                500
+            470          10            10.2          G            850         0.08      0.14           EEEFK1E471P                     (2)                500
+           1000          12.5          13.5         H13          1100         0.06      0.14           EEVFK1E102Q                     (3)                200
+
 ===== 极性：看图抄录（第 1 页 Dimensions 图，pdftoppm -r 300 截出那一块看的）=====
 - 底座（seat plate）俯视图：两只切角在下边，下边标 ⊕，上边标 ⊖。也就是说「底座切角那一侧是正极」。
 - 第 1 页 Marking 图：顶上的黑色标记是 Negative polarity marking (–)。
-- 对照元件库（olb 读封装、符号源码，2026-12-05）：封装 CAP-SMD_BD8.0-L8.3-W8.3-FD 的丝印切角在第 1 号焊盘那一侧（x 负方向）；符号里「+」号画在第 1 脚那一端。三处一致：第 1 脚 = 正极。这一条是看图对的，不是程序解析的。
+- 对照元件库（读封装、符号源码，2026-12-05）：EEEFK1E471P（C248607）的封装 CAP-SMD_BD10.0-L10.3-W10.3-FD 丝印切角在第 1 号焊盘那一侧（x 负方向）；
+  符号里第 1 脚那一端是直线极板（有极性电容符号里直的一边是正极）。先看的 EEEFK1C471P（C79121）符号里第 1 脚旁还画了「+」。三处一致：第 1 脚 = 正极。
+  这一条是看图对的，不是程序解析的。

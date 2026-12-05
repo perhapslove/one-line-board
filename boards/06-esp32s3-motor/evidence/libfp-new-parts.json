@@ -1,0 +1,777 @@
+[
+ {
+  "cutouts": [],
+  "device": "DRV8833PWPR",
+  "lcsc": "C50506",
+  "manufacturer": "TI(德州仪器)",
+  "footprint": "TSSOP-16_L5.0-W4.4-P0.65-LS6.4-BL-EP",
+  "footprintUuid": "aa7435c564794471b2a1303b997ec71b",
+  "bodyBBox": {
+   "minX": -125.95,
+   "minY": -153.06,
+   "maxX": 101.42,
+   "maxY": 125.59
+  },
+  "pads": [
+   {
+    "pad": "1",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": -89.57,
+    "y": -112.2,
+    "rot": 0,
+    "w": 13.78,
+    "h": 51.18,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "2",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": -63.98,
+    "y": -112.2,
+    "rot": 0,
+    "w": 13.78,
+    "h": 51.18,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "3",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": -38.39,
+    "y": -112.2,
+    "rot": 0,
+    "w": 13.78,
+    "h": 51.18,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "4",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": -12.79,
+    "y": -112.2,
+    "rot": 0,
+    "w": 13.78,
+    "h": 51.18,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "5",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": 12.8,
+    "y": -112.2,
+    "rot": 0,
+    "w": 13.78,
+    "h": 51.18,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "6",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": 38.39,
+    "y": -112.2,
+    "rot": 0,
+    "w": 13.78,
+    "h": 51.18,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "7",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": 63.98,
+    "y": -112.2,
+    "rot": 0,
+    "w": 13.78,
+    "h": 51.18,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "8",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": 89.57,
+    "y": -112.2,
+    "rot": 0,
+    "w": 13.78,
+    "h": 51.18,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "9",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": 89.57,
+    "y": 112.21,
+    "rot": 0,
+    "w": 13.78,
+    "h": 51.18,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "10",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": 63.98,
+    "y": 112.21,
+    "rot": 0,
+    "w": 13.78,
+    "h": 51.18,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "11",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": 38.39,
+    "y": 112.21,
+    "rot": 0,
+    "w": 13.78,
+    "h": 51.18,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "12",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": 12.8,
+    "y": 112.21,
+    "rot": 0,
+    "w": 13.78,
+    "h": 51.18,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "13",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": -12.79,
+    "y": 112.21,
+    "rot": 0,
+    "w": 13.78,
+    "h": 51.18,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "14",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": -38.39,
+    "y": 112.21,
+    "rot": 0,
+    "w": 13.78,
+    "h": 51.18,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "15",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": -63.98,
+    "y": 112.21,
+    "rot": 0,
+    "w": 13.78,
+    "h": 51.18,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "16",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": -89.57,
+    "y": 112.21,
+    "rot": 0,
+    "w": 13.78,
+    "h": 51.18,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "17",
+    "shape": "RECT",
+    "type": "NORMAL",
+    "x": 0,
+    "y": 0,
+    "rot": 0,
+    "w": 107.87,
+    "h": 107.87,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   }
+  ]
+ },
+ {
+  "cutouts": [],
+  "device": "AO4485",
+  "lcsc": "C51499",
+  "manufacturer": "AOS",
+  "footprint": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+  "footprintUuid": "f7d15c2fdb6442c7924d73bb1cadcb47",
+  "bodyBBox": {
+   "minX": -103.42,
+   "minY": -145.68,
+   "maxX": 103.43,
+   "maxY": 118.21
+  },
+  "pads": [
+   {
+    "pad": "1",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": -75,
+    "y": -106.5,
+    "rot": 0,
+    "w": 22.38,
+    "h": 76.78,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "2",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": -25,
+    "y": -106.5,
+    "rot": 0,
+    "w": 22.38,
+    "h": 76.78,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "3",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": 25,
+    "y": -106.5,
+    "rot": 0,
+    "w": 22.38,
+    "h": 76.78,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "4",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": 75,
+    "y": -106.5,
+    "rot": 0,
+    "w": 22.38,
+    "h": 76.78,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "5",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": 75,
+    "y": 106.5,
+    "rot": 0,
+    "w": 22.38,
+    "h": 76.78,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "6",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": 25,
+    "y": 106.5,
+    "rot": 0,
+    "w": 22.38,
+    "h": 76.78,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "7",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": -25,
+    "y": 106.5,
+    "rot": 0,
+    "w": 22.38,
+    "h": 76.78,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "8",
+    "shape": "OVAL",
+    "type": "NORMAL",
+    "x": -75,
+    "y": 106.5,
+    "rot": 0,
+    "w": 22.38,
+    "h": 76.78,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   }
+  ]
+ },
+ {
+  "cutouts": [],
+  "device": "691137710002",
+  "lcsc": "C5332011",
+  "manufacturer": "Wurth(伍尔特)",
+  "footprint": "CONN-TH_2P-P5.00_691137710002",
+  "footprintUuid": "f48a052ddb064b438bfea8f58dd2e206",
+  "bodyBBox": {
+   "minX": -201.85,
+   "minY": -162.48,
+   "maxX": 201.85,
+   "maxY": 142.79
+  },
+  "pads": [
+   {
+    "pad": "1",
+    "shape": "ELLIPSE",
+    "type": "NORMAL",
+    "x": -98.42,
+    "y": 0,
+    "rot": 0,
+    "w": 78.74,
+    "h": 78.74,
+    "layers": [
+     1,
+     2,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "hole": "ROUND",
+    "holeDiameter": 51.18,
+    "plated": true
+   },
+   {
+    "pad": "2",
+    "shape": "ELLIPSE",
+    "type": "NORMAL",
+    "x": 98.43,
+    "y": 0,
+    "rot": 0,
+    "w": 78.74,
+    "h": 78.74,
+    "layers": [
+     1,
+     2,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "hole": "ROUND",
+    "holeDiameter": 51.18,
+    "plated": true
+   }
+  ]
+ },
+ {
+  "cutouts": [],
+  "device": "HDR-M_2.54_1x3P",
+  "lcsc": "C2937625",
+  "footprint": "HDR-TH_3P-P2.54-V-M",
+  "footprintUuid": "c3d82bacc07f4aa18ec3291422b5896d",
+  "bodyBBox": {
+   "minX": -155,
+   "minY": -54.21,
+   "maxX": 155,
+   "maxY": 54.21
+  },
+  "pads": [
+   {
+    "pad": "1",
+    "shape": "RECT",
+    "type": "NORMAL",
+    "x": -100,
+    "y": 0,
+    "rot": 0,
+    "w": 66.93,
+    "h": 66.93,
+    "layers": [
+     1,
+     2,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "hole": "ROUND",
+    "holeDiameter": 43.31,
+    "plated": true
+   },
+   {
+    "pad": "2",
+    "shape": "ELLIPSE",
+    "type": "NORMAL",
+    "x": 0,
+    "y": 0,
+    "rot": 0,
+    "w": 66.93,
+    "h": 66.93,
+    "layers": [
+     1,
+     2,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "hole": "ROUND",
+    "holeDiameter": 43.31,
+    "plated": true
+   },
+   {
+    "pad": "3",
+    "shape": "ELLIPSE",
+    "type": "NORMAL",
+    "x": 100,
+    "y": 0,
+    "rot": 0,
+    "w": 66.93,
+    "h": 66.93,
+    "layers": [
+     1,
+     2,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "hole": "ROUND",
+    "holeDiameter": 43.31,
+    "plated": true
+   }
+  ]
+ },
+ {
+  "cutouts": [],
+  "device": "RL2512FK-070R22L",
+  "lcsc": "C705613",
+  "manufacturer": "YAGEO(国巨)",
+  "footprint": "R2512",
+  "footprintUuid": "7ab38fe3a2e64d01a1bea3ef8ce9e7f3",
+  "bodyBBox": {
+   "minX": -157.97,
+   "minY": -80.03,
+   "maxX": 157.97,
+   "maxY": 80.03
+  },
+  "pads": [
+   {
+    "pad": "1",
+    "shape": "RECT",
+    "type": "NORMAL",
+    "x": -120.72,
+    "y": 0,
+    "rot": 0,
+    "w": 50.49,
+    "h": 136.06,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "2",
+    "shape": "RECT",
+    "type": "NORMAL",
+    "x": 120.72,
+    "y": 0,
+    "rot": 0,
+    "w": 50.49,
+    "h": 136.06,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   }
+  ]
+ },
+ {
+  "cutouts": [],
+  "device": "EEEFK1E471P",
+  "lcsc": "C248607",
+  "manufacturer": "PANASONIC(松下)",
+  "footprint": "CAP-SMD_BD10.0-L10.3-W10.3-FD",
+  "footprintUuid": "2bf37764b06b487d8936ca28c6957164",
+  "bodyBBox": {
+   "minX": -230.81,
+   "minY": -208.76,
+   "maxX": 228.45,
+   "maxY": 208.76
+  },
+  "pads": [
+   {
+    "pad": "1",
+    "shape": "RECT",
+    "type": "NORMAL",
+    "x": -177.16,
+    "y": 0,
+    "rot": 0,
+    "w": 177.17,
+    "h": 64.96,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   },
+   {
+    "pad": "2",
+    "shape": "RECT",
+    "type": "NORMAL",
+    "x": 177.16,
+    "y": 0,
+    "rot": 0,
+    "w": 177.17,
+    "h": 64.96,
+    "layers": [
+     1
+    ],
+    "hole": null,
+    "plated": true
+   }
+  ]
+ }
+]

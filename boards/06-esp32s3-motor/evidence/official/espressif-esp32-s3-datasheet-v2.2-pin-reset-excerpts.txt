@@ -71,7 +71,7 @@ Espressif Systems                                       16                      
  49            U0TXD              IO            VDD3P3_CPU                      WPU, IE      WPU, IE          IO MUX
  50            U0RXD              IO            VDD3P3_CPU                      WPU, IE      WPU, IE          IO MUX
 
-===== Table 2-1 脚注 6、7 与 Table 2-2 Power-Up Glitches on Pins =====
+===== Table 2-1 脚注 6、7 与 Table 2-2 Power-Up Glitches on Pins（跨两页） =====
          • GPIO19 and GPIO20: 40 mA
          • All other pins: 20 mA
 
@@ -122,6 +122,28 @@ Some pins have glitches during power-up. See details in Table 2-2.
 Espressif Systems                                                18                           ESP32-S3 Series Datasheet v2.2
                                                  Submit Documentation Feedback
 2 Pins
+
+
+                                    Table 2-2 – cont’d from previous page
+          Pin                           Glitch1                           Typical Time Period (µs)
+                                        Low-level glitch                                              60
+          GPIO18
+                                        High-level glitch                                             60
+                                        Low-level glitch                                              60
+          GPIO19
+                                        High-level glitch2                                            60
+                                        Pull-down glitch                                              60
+          GPIO20
+                                        High-level glitch2                                            60
+          1 Low-level glitch: the pin is at a low level output status during the time period;
+            High-level glitch: the pin is at a high level output status during the time period;
+            Pull-down glitch: the pin is at an internal weak pulled-down status during the time period;
+            Pull-up glitch: the pin is at an internal weak pulled-up status during the time period.
+            Please refer to Table 5-4 DC Characteristics (3.3 V, 25 °C) for detailed parameters about
+           low/high-level and pull-down/up.
+          2 GPIO19 and GPIO20 pins both have two high-level glitches during chip power-up, each
+            lasting for about 60 µs. The total duration for the glitches and the delay are 3.2 ms and
+            2 ms respectively for GPIO19 and GPIO20.
 
 ===== Table 5-4 DC Characteristics (3.3 V, 25 °C) =====
 

@@ -1,0 +1,488 @@
+{
+  "_说明": "板级配置：通用入口 tools/olb.py 读这份文件。三张表（parts.json 器件、nets.json 连接、pcb-layout.json 布局）在同一目录。以第 2 级的 board.json 为起点改的：板子往右加宽 1280 mil 放电机区（原有器件坐标不动）；布线用极速引擎、引擎间距对齐 DRC（照第 4、5 级），大电流网络用引擎的线宽类直接按粗线布；新加驱动芯片散热焊盘下的禁布区和散热过孔；8 项板级检查（模组的两项指向第 2 级的脚本和官方摘录，不复制）。所有判据在第一次跑之前写定，跑完不改。",
+  "prompt": "在第 2 级那块 ESP32-S3 最小系统板的基础上，加上驱动两路小直流电机和两路舵机的能力，电机和舵机用单独的一路电源输入。",
+  "project": {
+    "name": "esp32s3-motor-board",
+    "friendlyName": "ESP32-S3电机驱动板",
+    "description": "板子阶梯第 6 级：在第 2 级 ESP32-S3 最小系统板上加 DRV8833 双 H 桥（两路小直流电机，每路限流约 0.9 A）和两个舵机插座；电机和舵机走单独一路 4.8～6.0 V 电源输入（P 沟道 MOS 防反接、两颗 470 µF 储能电容、电源指示灯），和 USB 共地"
+  },
+  "schematic": {
+    "stub": 20
+  },
+  "pcb": {
+    "outline_mil": [
+      0,
+      0,
+      2600,
+      2050
+    ],
+    "keepouts": [
+      {
+        "name": "J1-hole-left-top",
+        "layer": "top",
+        "rect_mil": [
+          527,
+          209,
+          565,
+          248
+        ],
+        "rules": [
+          "no-wire"
+        ],
+        "note": "沿用第 2 级：Type-C 座的定位孔（不镀铜的通孔）周围不走线，极速布线引擎不躲这种孔。J1 没挪"
+      },
+      {
+        "name": "J1-hole-left-bottom",
+        "layer": "bottom",
+        "rect_mil": [
+          527,
+          209,
+          565,
+          248
+        ],
+        "rules": [
+          "no-wire"
+        ],
+        "note": "沿用第 2 级：Type-C 座的定位孔（不镀铜的通孔）周围不走线，极速布线引擎不躲这种孔。J1 没挪"
+      },
+      {
+        "name": "J1-hole-right-top",
+        "layer": "top",
+        "rect_mil": [
+          755,
+          209,
+          793,
+          248
+        ],
+        "rules": [
+          "no-wire"
+        ],
+        "note": "沿用第 2 级：Type-C 座的定位孔（不镀铜的通孔）周围不走线，极速布线引擎不躲这种孔。J1 没挪"
+      },
+      {
+        "name": "J1-hole-right-bottom",
+        "layer": "bottom",
+        "rect_mil": [
+          755,
+          209,
+          793,
+          248
+        ],
+        "rules": [
+          "no-wire"
+        ],
+        "note": "沿用第 2 级：Type-C 座的定位孔（不镀铜的通孔）周围不走线，极速布线引擎不躲这种孔。J1 没挪"
+      },
+      {
+        "name": "U3-top-no-wire-under-body",
+        "layer": "top",
+        "pad": "U3.17",
+        "half_mil": [
+          75,
+          98
+        ],
+        "rules": [
+          "no-wire"
+        ],
+        "note": "驱动芯片肚子底下（两列焊盘之间）顶层不走线：散热焊盘和它周围留给地铜和 TI 示例里散热焊盘外面那一圈过孔。U3 转 90 度后两列焊盘在左右（焊盘内端离中心 86.6 mil），所以 x 方向半宽 75、y 方向半宽 98（芯片本体 5 mm 的一半）"
+      },
+      {
+        "name": "U3-bottom-no-wire-under-body",
+        "layer": "bottom",
+        "pad": "U3.17",
+        "half_mil": [
+          110,
+          125
+        ],
+        "rules": [
+          "no-wire"
+        ],
+        "note": "芯片正下方的底层不走线，留一整块地铜给散热过孔把热传过来（TI 10.1.1：thermal vias are used to transfer the heat between top and bottom layers）"
+      }
+    ],
+    "vias": [
+      {
+        "name": "U3-EP-thermal",
+        "pad": "U3.17",
+        "net": "GND",
+        "hole_mil": 11.81,
+        "diameter_mil": 23.62,
+        "dx_mil": [
+          -39.37,
+          0,
+          39.37
+        ],
+        "dy_mil": [
+          -70.87,
+          -23.62,
+          23.62,
+          70.87
+        ],
+        "note": "照 TI 手册第 27 页 PWP0016C 推荐焊盘图的 12 个过孔：3 列 x 4 行，列距 1.0 mm、行距 1.2 mm、中间两行离中心 0.6 mm（U3 转了 90 度，所以 4 行沿 y 排）。TI 画的是 Ø0.2 mm 的孔，嘉立创双层板规则集过孔最小孔径 0.3 mm、外径 0.5 mm，这里用 0.3 / 0.6 mm（孔壁周长 12 x π x 0.3 = 11.3 mm，比 TI 的 12 x π x 0.2 = 7.5 mm 多）。中间 6 个落在库封装 2.74 mm 见方的散热焊盘里，外面 6 个在芯片肚子底下的地铜里。坐标是相对散热焊盘中心、板子坐标方向"
+      }
+    ]
+  },
+  "routing": {
+    "gndNet": "GND",
+    "gndByPour": true,
+    "optimization": 1,
+    "maxAttempts": 3,
+    "powerNets": [
+      "3V3",
+      "VBUS"
+    ],
+    "powerWidth_mil": 20,
+    "fallbackWidth_mil": 10,
+    "engine": "ultra-fast",
+    "engineConfig": {
+      "rules": {
+        "clearance": 4.5,
+        "padClearance": 6.5
+      },
+      "classes": [
+        {
+          "name": "VM",
+          "nets": [
+            "VM_IN",
+            "VM"
+          ],
+          "width": 100,
+          "neck": 12,
+          "priority": 10
+        },
+        {
+          "name": "MOTOR",
+          "nets": [
+            "M_AOUT1",
+            "M_AOUT2",
+            "M_BOUT1",
+            "M_BOUT2",
+            "M_AISEN",
+            "M_BISEN"
+          ],
+          "width": 30,
+          "neck": 12,
+          "priority": 5
+        }
+      ]
+    },
+    "_engineConfig说明": "rules 照第 4、5 级：极速布线引擎自己的间距设成不小于 DRC 规则集「嘉立创双层板工艺能力」里的两项（线到线 0.102 mm = 4.02 mil、线到贴片焊盘 0.152 mm = 5.98 mil）。classes：电机电源 VM_IN、VM 直接按 100 mil（2.54 mm，规则集允许的最大线宽）布，进细脚距焊盘时颈缩到 12 mil；电机输出和采样电阻那几根按 30 mil 布。线宽够不够由 PCB 阶段的 motor-layout 检查按电流逐段判。VM 不放进 powerNets：加粗那一步会把线宽统一改成 powerWidth_mil，会把 100 mil 的线改细。"
+  },
+  "checks": [
+    {
+      "name": "gate2-u2-symbol-vs-official",
+      "title": "关卡二：模组 U2 的库符号对乐鑫官方引脚表",
+      "stage": "schematic",
+      "type": "python",
+      "script": "../02-esp32s3-minimal/checks/gate2-u2-official-pins.py",
+      "args": [
+        "../02-esp32s3-minimal/evidence/official/espressif-wroom1-datasheet-v1.8-excerpts.txt",
+        "outputs/netlist/netlist-jlceda.json",
+        "U2",
+        "--allow",
+        "41:EPAD=GND"
+      ],
+      "evidence": "evidence/gate2-u2-symbol-vs-official.txt",
+      "note": "模组没换，沿用第 2 级已核的结论：脚本和官方摘录都用第 2 级目录里的那一份"
+    },
+    {
+      "name": "gate2-u3-symbol-vs-official",
+      "title": "关卡二：驱动芯片 U3（TI DRV8833PWPR）的库符号对 TI 引脚表，封装对 TI 推荐焊盘图",
+      "stage": "schematic",
+      "type": "python",
+      "script": "checks/gate2-motor-parts.py",
+      "args": [
+        "evidence/official/ti-drv8833-slvsar1e-excerpts.txt",
+        "outputs/netlist/netlist-jlceda.json",
+        "U3",
+        "--format",
+        "drv8833",
+        "--footprint",
+        "evidence/libfp-new-parts.json",
+        "--lcsc",
+        "C50506",
+        "--allow-fp",
+        "pad_len=库封装信号焊盘长 1.30 mm，TI 示例 1.5 mm；焊盘比 TI 示例短 0.2 mm，没改（工具改不了库封装），写进 unverified",
+        "ep=库封装散热焊盘 2.74 mm 见方，比 TI 示例的露铜 2.46 x 2.31 mm 大、比示例下面的铜 3.4 x 5 mm 小；锡膏开窗按库封装出，没核，写进 unverified"
+      ],
+      "evidence": "evidence/gate2-u3-symbol-vs-official.txt",
+      "note": "两处封装出入是 olb.py libfp 读出来以后、写这道检查之前就看到的，登记理由写在 --allow-fp 里；信号焊盘宽 0.35 对 0.45 mm 正好在 0.10 mm 容差边上，判一致"
+    },
+    {
+      "name": "gate2-q1-symbol-vs-official",
+      "title": "关卡二：防反接管 Q1（AOS AO4485）的库符号对 AOS 手册引脚图",
+      "stage": "schematic",
+      "type": "python",
+      "script": "checks/gate2-motor-parts.py",
+      "args": [
+        "evidence/official/aos-ao4485-excerpts.txt",
+        "outputs/netlist/netlist-jlceda.json",
+        "Q1",
+        "--format",
+        "ao4485"
+      ],
+      "evidence": "evidence/gate2-q1-symbol-vs-official.txt",
+      "note": "AOS 图上没印脚号，官方一侧是看图按 SOIC-8 通用编号读的"
+    },
+    {
+      "name": "gate2-j2-symbol-vs-official",
+      "title": "关卡二：接线端子 J2（伍尔特 691137710002，J3、J4 同一颗料）的库符号和封装对伍尔特图纸",
+      "stage": "schematic",
+      "type": "python",
+      "script": "checks/gate2-motor-parts.py",
+      "args": [
+        "evidence/official/wurth-691137710002-excerpts.txt",
+        "outputs/netlist/netlist-jlceda.json",
+        "J2",
+        "--format",
+        "wurth2",
+        "--footprint",
+        "evidence/libfp-new-parts.json",
+        "--lcsc",
+        "C5332011"
+      ],
+      "evidence": "evidence/gate2-j2-symbol-vs-official.txt"
+    },
+    {
+      "name": "gate2-j5-symbol-vs-official",
+      "title": "关卡二：舵机插座 J5（兴飞 PZ254V-11-03P，J6 同一颗料）的库符号和孔距对兴飞图纸",
+      "stage": "schematic",
+      "type": "python",
+      "script": "checks/gate2-motor-parts.py",
+      "args": [
+        "evidence/official/xfcn-pz254v-header-excerpts.txt",
+        "outputs/netlist/netlist-jlceda.json",
+        "J5",
+        "--format",
+        "xfcn3",
+        "--footprint",
+        "evidence/libfp-new-parts.json",
+        "--lcsc",
+        "C2937625"
+      ],
+      "evidence": "evidence/gate2-j5-symbol-vs-official.txt"
+    },
+    {
+      "name": "motor-wiring",
+      "title": "电机接法、电流预算和发热：GPIO（含上电毛刺、复位上拉）、DRV8833 外围、防反接、两路电源不直连、储能电容、舵机插座、指示灯、各个件的额定值和结温",
+      "stage": "schematic",
+      "type": "python",
+      "script": "checks/motor-wiring-check.py",
+      "args": [
+        "outputs/netlist/netlist-jlceda.json",
+        "evidence/official/espressif-esp32-s3-datasheet-v2.2-pin-reset-excerpts.txt",
+        "board.json"
+      ],
+      "evidence": "evidence/check-motor-wiring.txt",
+      "note": "20 条判据和出处写在脚本开头"
+    },
+    {
+      "name": "antenna-keepout",
+      "title": "天线禁布：天线区里不能有铜",
+      "stage": "pcb",
+      "type": "eda",
+      "script": "../02-esp32s3-minimal/checks/antenna-keepout-check.js",
+      "args": {
+        "module": "U2",
+        "antenna": {
+          "halfW": 354.33,
+          "y0": 407.69,
+          "y1": 645.47
+        }
+      },
+      "numbers": [
+        "copperInAntennaZone",
+        "antennaOutsideBoard",
+        "antennaStartsAboveBoardTopBy_mil"
+      ]
+    },
+    {
+      "name": "motor-layout",
+      "title": "电机区 PCB：大电流线宽（按电流逐段算）、散热过孔、大电流地回到电源输入端不经过单片机、去耦距离、端子靠板边",
+      "stage": "pcb",
+      "type": "eda",
+      "script": "checks/motor-layout-check.js",
+      "args": {
+        "width": {
+          "ipc": {
+            "k": 0.048,
+            "dT_C": 20,
+            "copper_mil": 1.378
+          },
+          "netCurrent_A": {
+            "VM_IN": 6.3,
+            "M_AOUT1": 1.15,
+            "M_AOUT2": 1.15,
+            "M_BOUT1": 1.15,
+            "M_BOUT2": 1.15,
+            "M_AISEN": 1.15,
+            "M_BISEN": 1.15
+          },
+          "vmNet": "VM",
+          "vmSource": [
+            "Q1.1",
+            "Q1.2",
+            "Q1.3"
+          ],
+          "vmSinks_A": {
+            "U3.12": 2.3,
+            "J5.2": 2.0,
+            "J6.2": 2.0,
+            "R18.2": 0.005
+          },
+          "neckRadius_mil": 60
+        },
+        "thermal": {
+          "ic": "U3",
+          "epPad": "17",
+          "net": "GND",
+          "minViasInEp": 6,
+          "minViasInMetal": 12,
+          "metalHalf_mil": [
+            66.93,
+            98.43
+          ],
+          "minHole_mil": 11.81
+        },
+        "zone": {
+          "rect_mil": [
+            1340,
+            0,
+            2600,
+            2050
+          ],
+          "motorParts": [
+            "J2",
+            "Q1",
+            "R13",
+            "C6",
+            "C7",
+            "R18",
+            "LED3",
+            "U3",
+            "C8",
+            "C9",
+            "C10",
+            "R9",
+            "R10",
+            "R11",
+            "R12",
+            "J3",
+            "J4",
+            "J5",
+            "J6",
+            "R14",
+            "R15",
+            "R16",
+            "R17"
+          ],
+          "mcuParts": [
+            "U2",
+            "J1",
+            "U1",
+            "H1"
+          ],
+          "returnPads": [
+            "U3.13",
+            "U3.17",
+            "R9.2",
+            "R10.2",
+            "C6.2",
+            "C7.2",
+            "J5.3",
+            "J6.3"
+          ],
+          "returnTo": "J2.2",
+          "keepAway": [
+            "U2",
+            "J1"
+          ],
+          "maxReturn_mm": 45
+        },
+        "decouple": [
+          {
+            "part": "C8",
+            "pin": "U3.12",
+            "net": "VM",
+            "max_mm": 4
+          },
+          {
+            "part": "C9",
+            "pin": "U3.11",
+            "net": "M_VCP",
+            "max_mm": 4
+          },
+          {
+            "part": "C10",
+            "pin": "U3.14",
+            "net": "M_VINT",
+            "max_mm": 4
+          },
+          {
+            "part": "R9",
+            "pin": "U3.3",
+            "net": "M_AISEN",
+            "max_mm": 8
+          },
+          {
+            "part": "R10",
+            "pin": "U3.6",
+            "net": "M_BISEN",
+            "max_mm": 8
+          },
+          {
+            "part": "C6",
+            "pin": "U3.12",
+            "net": "VM",
+            "max_mm": 25
+          }
+        ],
+        "edge": {
+          "parts": [
+            "J2",
+            "J3",
+            "J4"
+          ],
+          "edge": "right",
+          "maxGap_mil": 40,
+          "maxOverhang_mil": 60
+        }
+      },
+      "numbers": [
+        "tooThinSegments",
+        "requiredWidth_mil",
+        "vmGraph",
+        "thermal",
+        "zone",
+        "returnPaths_mm",
+        "decouple_mm",
+        "edge",
+        "problemCount"
+      ],
+      "note": "判据出处：线宽用 IPC-2221 外层公式（k 0.048、温升 20 °C 是我定的、铜厚 1 oz = 1.378 mil），电流取自 motor-wiring 算出的最坏值并向上取整（那道检查会核这里的电流不小于它算的）；散热过孔数照 TI 第 27 页（露铜里 6 个、示例铜面 3.4 x 5 mm 里 12 个），孔径下限是规则集的 0.3 mm；电机区矩形、回流直线 45 mm、去耦 4 mm、采样电阻 8 mm、储能电容 25 mm、端子离板边 40 mil 是我定的（TI 只说 as close as possible）"
+    }
+  ],
+  "unverified": [
+    "电路没仿真、没打样、没人复核，线是自动布的（极速布线引擎）",
+    "（沿自第 3 级）极速布线引擎的布线规则只对齐了 DRC 的两项间距，别的规则项没有逐项核对；依据只是布完后 DRC 0 条",
+    "（沿自第 3 级）极速引擎补布地线时不认铺出来的铜皮，接地除了铜皮还多连了很多段地线，没有清理",
+    "（沿自第 2 级）Type-C 座（C2765186）的厂家图纸没核到，接口伸出板边 0.5 mm 是按封装外形定的",
+    "（沿自第 2 级）轻触按键（C318884）内部哪两只脚相连没核到，所以只接了对角两只脚",
+    "（沿自第 2 级）LED1、LED2 的压降和亮度没核，限流电阻 1 kΩ 是保守取值",
+    "（沿自第 2 级的料）C5（1 µF，C28323）第 5 级查时立创商城库存 0，这次没再查、没换",
+    "舵机的电流只核到 TowerPro 官网 SG90 页面评论区里 admin 的一句回答「about 0.5A – 2A」和「Voltages from 4.8V – 6V are fine」，规格栏只写了 4.8 V，没有堵转电流的正式规格；取的那一页标题是 SG90 Digital。别的牌子、大一号的舵机（比如 MG996R 一类）堵转电流大得多，这块板没按它们算",
+    "舵机信号脚接受 3.3 V 的高电平没核到（TowerPro 没给输入门限）",
+    "IPC-2221 的线宽公式和常数（外层 k = 0.048）没取到 IPC 原文（要付费），用的是行业里流传的拟合式；温升 20 °C 是我定的",
+    "线宽只按直流（最坏同时堵转）算，PWM 纹波电流在储能电容和驱动芯片之间那一段的发热没算进线宽",
+    "DRV8833 的热阻 40.5 °C/W 是 TI 按 JEDEC 四层板测的，这块是两层小板，实际更大；两路一直按限流最大值堵着时，算出的结温 122～123 °C 离我定的 125 °C 很近，RθJA 超过约 54 °C/W 就会碰到 150 °C 热关断（芯片会自己关断并拉低 nFAULT）",
+    "AO4485 的热阻 75 °C/W 是 AOS 在 1 平方英寸 2 盎司铜上测的，这块板上那颗管子下面的铜没那么多，实际会更热；四路一直堵着时算出约 134 °C（上限 150 °C）",
+    "库封装和 TI 推荐焊盘图有两处出入：信号焊盘长 1.30 对 1.5 mm；散热焊盘 2.74 mm 见方对 TI 露铜 2.46 x 2.31 mm。散热焊盘的锡膏开窗按库封装出，过大可能让芯片浮起或连锡，没核",
+    "散热过孔没做塞孔或盖油（TI 注 10 建议 vias under paste 要 filled, plugged or tented），过孔开在散热焊盘里，焊接时锡可能顺着孔流走；下单时可以选过孔塞油，或请人在界面里改",
+    "采样电阻 0.22 Ω：短路时电流冲到 OCP 的几微秒里，xISEN 可能超过绝对最大 0.5 V（TI 自己的例子也用 0.2 Ω），没核",
+    "AOS 的 SOIC-8 引脚图上没印脚号，1～3 S、4 G、5～8 D 是看图按通用编号读的",
+    "伍尔特端子进线口朝哪一面：图纸没有文字说明，按侧视图推断在离针较远的一面；布局时按这个推断摆，没核实",
+    "两路电源共地：电机电源接反、而且电机电源的负极和电脑（USB 那头）的地本来就是连着的（比如同一个插线板上接地的适配器），防反接管拦不住这条地回路，没做处理",
+    "兴飞排针、建涛指示灯的资料是立创商城挂的图纸 / 承认书，没去厂家官网找；松下电解电容、国巨电阻官网取不到，用的也是立创商城挂的厂家原件",
+    "电机最大电流按限流算（每路约 0.72～1.14 A）：要带更大的电机得把 R9、R10 换小，那时总电流、线宽、端子、Q1 发热都要重算"
+  ]
+}

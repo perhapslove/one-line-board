@@ -132,6 +132,7 @@ AOUT1             16             2              O         Bridge A output 1
 AOUT2              2             4              O         Bridge A output 2
 BOUT1              5             7              O         Bridge B output 1
                                                                                              Connect to motor winding B
+BOUT2              3             5              O         Bridge B output 2
 
 ===== 6.1 Absolute Maximum Ratings（第 5 页） =====
 6.1 Absolute Maximum Ratings
