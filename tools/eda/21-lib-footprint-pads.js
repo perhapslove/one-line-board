@@ -16,10 +16,16 @@ const r = v => (typeof v === 'number' ? Math.round(v * 100) / 100 : v);
 const op = d.otherProperty || {};
 // getGeometry 只给焊盘。封装里画在多层（layerId 12）上的 FILL 是挖孔（DRC 里叫 Slot Region，导出 Gerber 时进不镀铜钻孔文件），
 // getGeometry 不报，要读封装源码才看得到（04 板：麦克风封装自带一个 ø0.40 mm 的进音孔，就是这样漏看的）。
-const cutouts = [];
+const cutouts = []; const vias = [];
+// 封装里自带的过孔（VIA）getGeometry 也不报（06 板：DRV8833 的 TSSOP-16-EP 封装散热焊盘里自带 4 个，没看到，和自己打的散热过孔撞了孔距）。
 try {
   const src = await eda.lib_Footprint.getDocumentSource(fpUuid, fpLib);
   for (const line of String(src || '').split('\n')) {
+    if (line.startsWith('{"type":"VIA"')) {
+      const v = JSON.parse(line.split('||')[1].replace(/\|$/, ''));
+      vias.push({ x: r(v.centerX), y: r(v.centerY), hole: r(v.holeDiameter), diameter: r(v.viaDiameter), net: v.netName || '' });
+      continue;
+    }
     if (!line.startsWith('{"type":"FILL"')) continue;
     const body = JSON.parse(line.split('||')[1].replace(/\|$/, ''));
     if (body.layerId !== 12) continue;
@@ -29,7 +35,7 @@ try {
   }
 } catch (e) { cutouts.push({ error: String(e && e.message || e) }); }
 return {
-  cutouts,
+  cutouts, vias,
   device: d.name, lcsc: op['Supplier Part'] || d.supplierId, manufacturer: d.manufacturer || op['Manufacturer'],
   footprint: (d.footprint && d.footprint.name) || d.footprintName, footprintUuid: fpUuid,
   bodyBBox: g.bodyBBox && Object.fromEntries(Object.entries(g.bodyBBox).map(([k, v]) => [k, r(v)])),

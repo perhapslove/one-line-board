@@ -455,6 +455,17 @@ class Runner:
     def outline(self):
         return self.b.cfg["pcb"]["outline_mil"]
 
+    @staticmethod
+    def via_offsets(g):
+        """pcb.vias 一组过孔相对焊盘中心的偏移：写 at_mil（[[dx, dy], …] 逐个给）或 dx_mil × dy_mil（网格）。"""
+        return [tuple(a) for a in g["at_mil"]] if g.get("at_mil") else [(dx, dy) for dx in g["dx_mil"] for dy in g["dy_mil"]]
+
+    def footprint_via_nets(self, raw):
+        """封装自带的过孔接上它所在焊盘的网络（06 板：DRV8833 封装的散热焊盘里自带 4 个不带网络的过孔，DRC 报焊盘和过孔间距）。
+        放器件、自动布线（会清掉再重建过孔）、铺铜之前各做一次。返回给报告的数字。"""
+        v = self.invoke("12c-pcb-footprint-via-nets.js", raw=raw, timeout_ms=180000)
+        return {"footprintVias": v.get("footprintVias"), "footprintViasNetted": len(v.get("netted") or []), "footprintViasLeftEmpty": len(v.get("leftEmpty") or [])}
+
     def step_pcb_place(self):
         place = self.b.load("pcb-layout.json")["place"]
         keepouts = self.b.cfg["pcb"].get("keepouts") or []
@@ -479,7 +490,8 @@ class Runner:
                 raise Fail(f"board.json 里配了 {len(holes)} 个要开的孔，只建出 {len(v.get('holes') or [])} 个："
                            f"{json.dumps(v.get('holeErrors'), ensure_ascii=False)[:300]}。检查 pcb.holes 每一项的 pad（写成 位号.焊盘号）和 diameter_mil。",
                            nums, ["_raw/08-pcb-place.json"])
-        return {"numbers": nums, "evidence": ["_raw/08-pcb-place.json"]}
+        nums.update(self.footprint_via_nets("08-pcb-place-fpvias"))
+        return {"numbers": nums, "evidence": ["_raw/08-pcb-place.json", "_raw/08-pcb-place-fpvias.json"]}
 
     def step_route(self):
         """自动布线是会失败、要重试的另一处。每次先清掉旧线再布。
@@ -501,7 +513,8 @@ class Runner:
             self.say(f"    第 {attempt} 次布线：{v.get('state')}，{v.get('seconds')} 秒，{v.get('lines')} 段线、{v.get('vias')} 个过孔，没连上 {unrouted} 根"
                      + (f"（{json.dumps({n: k for n, k in by_net.items() if not (by_pour and n == gnd)}, ensure_ascii=False)}）" if unrouted else ""))
             if v.get("state") == "completed" and unrouted == 0:
-                return {"numbers": nums, "evidence": [f"_raw/09-route-{attempt}.json"]}
+                nums.update(self.footprint_via_nets("09-route-fpvias"))
+                return {"numbers": nums, "evidence": [f"_raw/09-route-{attempt}.json", "_raw/09-route-fpvias.json"]}
             sig = (v.get("state"), v.get("lines"), v.get("vias"), json.dumps(by_net, sort_keys=True))
             if sig == prev:
                 break
@@ -555,11 +568,13 @@ class Runner:
     def step_pour(self):
         """两面铺地。board.json 配了 pcb.vias（06 板：散热焊盘下的过孔）时，先按表打过孔再铺：布线那一步会清掉板上所有过孔，所以只能在布线之后打。"""
         vias = self.b.cfg["pcb"].get("vias") or []
+        fp = self.footprint_via_nets("11-pour-fpvias")
+        vias = [dict(g, at_mil=[list(o) for o in self.via_offsets(g)]) for g in vias]
         v = self.invoke("15-pcb-pour.js", {"board": self.outline(), "net": self.b.cfg["routing"]["gndNet"], "vias": vias}, raw="11-pour", timeout_ms=300000)
         made = [m for m in v.get("made") or [] if m]
-        nums = {"pours": len(made), "copperRegions": v.get("poured"), "ratlinesAfterPour": v.get("ratlines")}
+        nums = {"pours": len(made), "copperRegions": v.get("poured"), "ratlinesAfterPour": v.get("ratlines"), **fp}
         if vias:
-            want = sum(len(g["dx_mil"]) * len(g["dy_mil"]) for g in vias)
+            want = sum(len(g["at_mil"]) for g in vias)
             nums.update(viasWanted=want, viasMade=len(v.get("vias") or []), viasRemovedFirst=v.get("viasRemovedFirst"))
             if v.get("viaErrors") or len(v.get("vias") or []) != want:
                 raise Fail(f"board.json 里配了 {want} 个过孔，只打出 {len(v.get('vias') or [])} 个：{json.dumps(v.get('viaErrors'), ensure_ascii=False)[:300]}。"
@@ -894,9 +909,12 @@ def cmd_libfp(o):
     for v in r["value"]:
         holes = [q for q in v["pads"] if q.get("hole")]
         cut = v.get("cutouts") or []
+        fvias = v.get("vias") or []
         print(f"== {v['device']}（立创编号 {v.get('lcsc')}），封装 {v.get('footprint')}，{len(v['pads'])} 个焊盘，"
               f"带孔的 {len(holes)} 个（其中不镀铜的 {sum(1 for q in holes if not q.get('plated'))} 个），"
-              f"封装自带的挖孔（多层 FILL）{len(cut)} 个。单位 mil，封装自身坐标")
+              f"封装自带的挖孔（多层 FILL）{len(cut)} 个、自带的过孔 {len(fvias)} 个。单位 mil，封装自身坐标")
+        for q in fvias:
+            print(f"   过孔 中心 ({q['x']}, {q['y']})  孔 {q['hole']}  外径 {q['diameter']}" + (f"  网络 {q['net']}" if q.get("net") else "  （不带网络）"))
         for c in cut:
             print(f"   挖孔 {c.get('shape')} " + (f"中心 ({c['x']}, {c['y']})  直径 {c['diameter']}（{round(c['diameter'] * 0.0254, 3)} mm）"
                                                   if c.get("shape") == "CIRCLE" else json.dumps(c, ensure_ascii=False)))
@@ -1034,7 +1052,7 @@ def main():
     p.add_argument("lcsc", nargs="+", help="立创编号，C 开头，可以给多个")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_libpins)
-    p = sub.add_parser("libfp", help="读元件库里几颗料的封装焊盘：大小、层、有没有孔、孔镀不镀铜（按立创编号）")
+    p = sub.add_parser("libfp", help="读元件库里几颗料的封装：焊盘大小、层、有没有孔、孔镀不镀铜、自带的挖孔和过孔（按立创编号）")
     p.add_argument("lcsc", nargs="+", help="立创编号，C 开头，可以给多个")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_libfp)

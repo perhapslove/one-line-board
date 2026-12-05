@@ -126,9 +126,13 @@ def check_board(bdir):
         h, d = v.get("hole_mil"), v.get("diameter_mil")
         if not (isinstance(h, (int, float)) and isinstance(d, (int, float)) and 0 < h < d):
             E(f"board.json：过孔组 {vn} 要写 hole_mil（孔径）和 diameter_mil（外径），而且外径大于孔径")
-        for k in ("dx_mil", "dy_mil"):
-            if not (isinstance(v.get(k), list) and v[k] and all(isinstance(t, (int, float)) for t in v[k])):
-                E(f"board.json：过孔组 {vn} 的 {k} 要写成数字列表（相对焊盘中心的偏移，单位 mil）")
+        if v.get("at_mil") is not None:
+            if not (isinstance(v["at_mil"], list) and v["at_mil"] and all(isinstance(a, list) and len(a) == 2 and all(isinstance(t, (int, float)) for t in a) for a in v["at_mil"])):
+                E(f"board.json：过孔组 {vn} 的 at_mil 要写成 [[dx, dy], …]（相对焊盘中心的偏移，单位 mil）")
+        else:
+            for k in ("dx_mil", "dy_mil"):
+                if not (isinstance(v.get(k), list) and v[k] and all(isinstance(t, (int, float)) for t in v[k])):
+                    E(f"board.json：过孔组 {vn} 要写 at_mil（逐个给偏移），或 dx_mil 和 dy_mil（网格），单位 mil")
     rt = cfg.get("routing") or {}
     for k, t in (("gndNet", str), ("gndByPour", bool), ("powerNets", list)):
         if not isinstance(rt.get(k), t):
