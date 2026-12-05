@@ -1,0 +1,114 @@
+来源: https://www.aosmd.com/res/datasheets/AO4485.pdf
+文件: AO4485 40V P-Channel MOSFET，Rev 1.1: March 2024，4 页
+取回: 2026-12-05，curl 直接从 aosmd.com 下载；SHA-256 a7856f1f385cd3f8cdf645a60547afa400f57a66cc82c29a769ea566fdadf997
+转换: pdftotext -layout，按行号原样截取；引脚那一段是第 1 页转成图（pdftoppm -r 110）看图抄录的
+
+===== 第 1 页：Product Summary / Absolute Maximum Ratings / Thermal Characteristics =====
+                                                                                                              AO4485
+                                                                                         40V P-Channel MOSFET
+
+
+
+ General Description                                                  Product Summary
+ The AO4485 uses advanced trench technology to                        VDS (V) = -40V
+ provide excellent RDS(ON) with low gate charge. This                 ID = -10A              (VGS = -10V)
+ device is suitable for use as a DC-DC converter                      RDS(ON) < 15mΩ          (VGS = -10V)
+ application.                                                         RDS(ON) < 20mΩ          (VGS = -4.5V)
+
+
+                                                                      100% UIS Tested
+                                                                      100% Rg Tested
+
+
+
+
+                                 SOIC-8
+                                                                                                   D
+                  Top View                Bottom View
+                    D
+                 D
+             D
+         D
+
+
+                                                                                     G
+                                      G
+                                  S                                                                S
+                             S
+                        S
+
+Absolute Maximum Ratings TJ=25°C unless otherwise noted
+Parameter                                  Symbol      10 Sec   Steady State                                   Units
+Drain-Source Voltage                     VDS                  -40                                               V
+Gate-Source Voltage                                      VGS                       ±20                          V
+Continuous Drain            TA=25°C                                       -12                -10
+Current A                   TA=70°C                      ID                -9                -8
+                                                                                                                A
+Pulsed Drain Current B                                   IDM                      -120
+Avalanche Current G                                      IAR                       -28
+Repetitive avalanche energy L=0.3mH G                    EAR                       118                          mJ
+                      TA=25°C                                             3.1                1.7
+Power Dissipation A                                      PD                                                     W
+                      TA=70°C                                             2.0                1.1
+Junction and Storage Temperature Range                   TJ, TSTG               -55 to 150                      °C
+
+Thermal Characteristics
+Parameter                                                 Symbol          Typ            Max                   Units
+Maximum Junction-to-Ambient A               t ≤ 10s                        31            40                    °C/W
+                                                               RqJA
+Maximum Junction-to-Ambient A             Steady State                     59            75                    °C/W
+Maximum Junction-to-Lead C                Steady State         RqJL        16            24                    °C/W
+
+===== 第 2 页：Electrical Characteristics 与脚注 A–G =====
+
+
+
+Electrical Characteristics (TJ=25°C unless otherwise noted)
+
+
+Symbol                         Parameter                        Conditions                                  Min        Typ       Max       Units
+STATIC PARAMETERS
+BVDSS   Drain-Source Breakdown Voltage                          ID = -250mA, VGS = 0V                        -40                              V
+                                                                VDS = -40V, VGS = 0V                                               -1
+IDSS         Zero Gate Voltage Drain Current                                                                                                 mA
+                                                                                             TJ = 55°C                             -5
+IGSS         Gate-Body leakage current                          VDS = 0V, VGS = ±20V                                             ±100        nA
+VGS(th)      Gate Threshold Voltage                             VDS = VGS ID = -250mA                       -1.7       -1.9       -2.5       V
+ID(ON)       On state drain current                             VGS = -10V, VDS = -5V                       -120                              A
+                                                                VGS = -10V, ID = -10A                                  12.5       15
+RDS(ON)      Static Drain-Source On-Resistance                                               TJ=125°C                   19        23        mW
+                                                                VGS = -4.5V, ID = -8A                                   16        20
+gFS          Forward Transconductance                           VDS = -5V, ID = -10A                                    25                    S
+VSD          Diode Forward Voltage                              IS = -1A,VGS = 0V                                      -0.7        -1         V
+IS           Maximum Body-Diode Continuous Current                                                                                 -3         A
+DYNAMIC PARAMETERS
+Ciss    Input Capacitance                                                                                             2500       3000        pF
+Coss         Output Capacitance                                 VGS=0V, VDS=-20V, f=1MHz                               260                   pF
+Crss         Reverse Transfer Capacitance                                                                              180                   pF
+Rg           Gate resistance                                    VGS=0V, VDS=0V, f=1MHz                       2.5         4         6         W
+SWITCHING PARAMETERS
+Qg (10V) Total Gate Charge                                                                                              42        55         nC
+Qg (4.5V) Total Gate Charge                                                                                            18.6                  nC
+                                                                VGS=-10V, VDS=-20V, ID=-10A
+Qgs          Gate Source Charge                                                                                          7                   nC
+Qgd          Gate Drain Charge                                                                                         8.6                   nC
+tD(on)       Turn-On DelayTime                                                                                         9.4                   ns
+tr           Turn-On Rise Time                                  VGS=-10V, VDS=-20V,                                     20                   ns
+tD(off)      Turn-Off DelayTime                                 RL= 2W, RGEN=3W                                         55                   ns
+tf           Turn-Off Fall Time                                                                                         30                   ns
+trr          Body Diode Reverse Recovery Time                   IF=-10A, dI/dt=100A/ms                                  38        49         ns
+Qrr          Body Diode Reverse Recovery Charge IF=-10A, dI/dt=100A/ms                                                  47                   nC
+A: The value of R qJA is measured with the device mounted on 1in 2 FR-4 board with 2oz. Copper, in a still air environment with TA = 25°C. The
+value in any given application depends on the user's specific board design.
+B: Repetitive rating, pulse width limited by junction temperature.
+C. The R qJA is the sum of the thermal impedence from junction to lead R qJL and lead to ambient.
+D. The static characteristics in Figures 1 to 6 are obtained using t ≤ 300ms pulses, duty cycle 0.5% max.
+E. These tests are performed with the device mounted on 1 in 2 FR-4 board with 2oz. Copper, in a still air environment with TA=25°C. The SOA
+curve provides a single pulse rating.
+F. The current rating is based on the t ≤ 10s thermal resistance rating.                                                                       0
+G. EAR and IAR ratings are based on low frequency and duty cycles to keep T j=25C.
+
+===== 引脚：看图抄录（第 1 页 SOIC-8 Top View，图上没有印脚号） =====
+- Top View 一侧四只脚标 D、D、D、D，另一侧四只脚标 S、S、S、G；第 1 脚标记圆点在 S 那一侧、挨着第一只 S。
+- 按 SOIC-8 的通用编号（圆点那只为 1，逆时针 1～8）读作：1 S、2 S、3 S、4 G、5 D、6 D、7 D、8 D。
+- 这一条是看图推的编号，图上没有直接印 1～8；Vishay Si4425DDY 手册第 1 页的 SO-8 图印了脚号（1 S、2 S、3 S、4 G、5～8 D），排法相同，可作旁证（不是这颗料的资料）。

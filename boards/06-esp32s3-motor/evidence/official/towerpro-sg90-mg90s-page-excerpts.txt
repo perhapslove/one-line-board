@@ -1,0 +1,27 @@
+来源: TowerPro 官网产品页 https://towerpro.com.tw/product/sg90-7/ （SG90）、https://towerpro.com.tw/product/mg90s-3/ （MG90S）
+取回: 2026-12-05，curl 直接取网页 HTML；SG90 页 SHA-256 b5080ee24e36f55b480bcac038cd2378d14557f807df2ced1974559ca018218c，MG90S 页 SHA-256 3aa2229256390559a5dc60b7bb571e719560419aeeffb22e92c68107fbfa1d61
+转换: 去掉标签后按出现顺序截取；「第 N 段」是去标签后的文字段序号
+说明: 官网规格栏只写了 4.8 V 一个工作电压，没有写电流；电流和 4.8～6 V 这两句出自同一页下面评论区里署名 admin 的回复（2021-11-07），是厂家网站上的回答，不是规格表。网页标题：SG90 Digital – Tower Pro
+
+===== SG90 产品页 =====
+第 92 段: Specifications:
+第 93 段: Weight: 9g
+第 94 段: Dimension: 23×12.2x29mm
+第 95 段: Stall torque: 1.8kg/cm(4.8v)
+第 96 段: Gear type: POM gear set
+第 97 段: Operating speed: 0.1sec/60degree(4.8v)
+第 98 段: Operating voltage: 4.8v
+第 99 段: Temperature range: 0℃_ 55℃
+第 100 段: Dead band width: 1us
+第 152 段（评论区，前文一并抄录）: For DC , it’s exist many Intensity output; 4.8 for 250mA, 4,6 for 500mA….. | How and what’s the better? | admin | – | 2021-11-07 | The operation current for our SG90 is about 0.5A – 2A.
+第 153 段（评论区，前文一并抄录）: How and what’s the better? | admin | – | 2021-11-07 | The operation current for our SG90 is about 0.5A – 2A. | Voltages from 4.8V – 6V are fine.
+
+===== MG90S 产品页 =====
+第 92 段: Weight: 13.4g
+第 93 段: Dimension: 22.8×12.2×28.5mm
+第 94 段: Stall torque: 1.8kg/cm (4.8V); 2.2kg/cm (6.6V)
+第 95 段: Operating speed: 0.10sec/60degree (4.8V); 0.08sec/60degree (6.0V)
+第 96 段: Operating voltage: 4.8V
+第 97 段: Temperature range: 0℃_ 55℃
+第 98 段: Dead band width: 1us
+

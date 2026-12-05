@@ -1,0 +1,98 @@
+实际取自: 立创商城给 C79121（EEEFK1C471P）挂的厂家原件 https://datasheet.lcsc.com/datasheet/pdf/08528ee87311db943c8fade5cfd84e29.pdf?productCode=C79121
+官网为什么没取: 松下工业官网的 FK 系列 PDF 地址（industrial.panasonic.com/cdbs/www-data/pdf/RDE0000/ABA0000C1209.pdf）从这台机器 curl 连不上（返回码 000），没有再绕
+核对: pdfinfo 标题 N_AEC_V-FK_E.indd、4 页、Adobe InDesign；页脚是松下的「Design and specifications are each subject to change without notice」，版次「02 Mar. 2016」。SHA-256 2172ffdf929bf6b852aa23421ba167b323aa4d366eee3da533e67fbb7912af0b
+取回: 2026-12-05；转换: pdftotext -layout，按行号原样截取
+
+===== 第 1 页：系列特点、规格 =====
+                                                  Aluminum Electrolytic Capacitors (SMD Type)
+
+Surface Mount Type
+Series : FK Type : V
+
+  Features
+● Endurance : 105 °C 2000 h to 5000 h
+● Low impedance (40 % to 60 % less than FC series)
+  Miniaturized (30 % to 50 % less than FC series)
+● Vibration-proof product is available upon request. (08 mm and larger)
+● RoHS compliant
+
+  Specifications
+Category temperature range                                                     –55 °C to +105 °C
+ Rated voltage range                                                        6.3 V.DC to 100 V.DC
+  Capacitance range                                                            3.3 µF to 6800 µF
+Capacitance tolerance                                                     ±20 % (120 Hz/+20 °C)
+   Leakage current                                    I < 0.01 CV or 3 (µA) After 2 minutes (Whichever is greater)
+Dissipation factor (tan d)                                    Please see the attached characteristics list
+                                          V.DC            6.3 10 16 25 35 50 63 80 100
+     Characteristics             Z(–25 °C)/Z(+20 °C) 2           2     2      2     2     2      2     2    2
+                                                                                                                (Impedance ratio at 120 Hz)
+   at low temperature            Z(–40 °C)/Z(+20 °C) 3           3     3      3     3     3      3     3    3
+                                 Z(–55 °C)/Z(+20 °C) 4           4     4      3     3     3      3     3    3
+                                 After applying rated working voltage for 2000 hours at +105 °C±2 °C and then being stabilized at +20 °C,
+                                 Capacitors shall meet the following limits. ( > 012.5 and suffix “G” in 08×10.2, 010×10.2 are 5000 hours)
+         Endurance                 Capacitance change          Within ±30 % of the initial value (Suffix “G” is 35 %)
+                                             tan d             < 200 % of the initial limit (Suffix “G” is 300 %)
+                                    DC leakage current         Within the initial limit
+                                 After storage for 1000 hours at +105 °C±2 °C with no voltage applied and then being stabilized
+          Shelf life
+                                 at +20 °C, capacitors shall meet the limits specified in Endurance (With voltage treatment)
+                                 After reflow soldering and then being stabilized at +20 °C, capacitors shall meet the following limits.
+      Resistance to                Capacitance change          Within ±10 % of the initial value
+      soldering heat                         tan d             Within the initial limit
+                                    DC leakage current         Within the initial limit
+         AEC-Q200                                                           AEC-Q200 compliant
+
+  Frequency correction factor for ripple current
+             Frequency (Hz)                             50, 60                  120                         1k                         10 k                      100 k to
+             Correction factor                           0.70                   0.75                       0.90                        0.95                       1.00
+
+  Marking                                                                   Dimensions
+ Example : 6.3 V.DC 22 µF, 6.3 V.DC 3300 µF
+ Marking color : BLACK                                                                                 0.3 max.                        A±0.2
+                                                                                                                                                       (I)
+ < 010
+                                                                                                                                                   K
+                                                                                                                          –
+
+===== Characteristics list 表头（第 2 页） =====
+Design and specifications are each subject to change without notice. Ask factory for the current technical specifications before purchase and/or use.
+Should a safety concern arise regarding this product, please be sure to contact us immediately.                                                     02               Mar. 2016
+                                                  Aluminum Electrolytic Capacitors (SMD Type)
+
+  Characteristics list
+                                                                                                 Endurance : 105 °C 2000 h (> 012.5 : 5000 h)
+                         Case size (mm)                                  Specification                                                         Min. Packaging Q'ty
+  Rated    Cap.                                          ✽
+                                                                Ripple
+                                                    Size                   Impedance
+ voltage (±20 %)                                                current                tan d                   Part No.             Reflow
+                                                    code                   (100 kHz)                                                                Taping
+(V.DC) (µF)                0D            L                    (100 kHz)              (120 Hz)
+                                                                            (+20 °C)                                                                 (pcs)
+                                                              (+105 °C)              (+20 °C)
+                                                                              (Ω)
+                                                               (mA r.m.s.)
+
+===== 16 V 那几行，含 EEEFK1C471P（第 2 页） =====
+             10           4             5.8          B             90         1.35      0.16           EEEFK1C100R                     (1)               2000
+                          4             5.8         (B)            90         1.35      0.16           EEEFK1C220UR                    (1)               2000
+               22
+                          5             5.8          C            160         0.70      0.16           EEEFK1C220R                     (1)               1000
+                          5             5.8         (C)           160         0.70      0.16           EEEFK1C470UR                    (1)               1000
+               47
+                          6.3           5.8          D            240         0.36      0.16           EEEFK1C470P                     (1)               1000
+              68          6.3           5.8          D            240         0.36      0.16           EEEFK1C680P                     (1)               1000
+             100          6.3           5.8          D            240         0.36      0.16           EEEFK1C101P                     (1)               1000
+             150          6.3           7.7         D8            280         0.34      0.16           EEEFK1C151XP                    (1)                900
+   16
+                          6.3           7.7         D8            280         0.34      0.16           EEEFK1C221XP                    (1)                900
+             220
+                          8             6.2          E            300         0.26      0.16           EEEFK1C221P                     (2)               1000
+            330           8            10.2          F            600         0.16      0.16           EEEFK1C331P                     (2)                500
+            470           8            10.2          F            600         0.16      0.16           EEEFK1C471P                     (2)                500
+            680          10            10.2          G            850         0.08      0.16           EEEFK1C681P                     (2)                500
+
+===== 极性：看图抄录（第 1 页 Dimensions 图，pdftoppm -r 300 截出那一块看的）=====
+- 底座（seat plate）俯视图：两只切角在下边，下边标 ⊕，上边标 ⊖。也就是说「底座切角那一侧是正极」。
+- 第 1 页 Marking 图：顶上的黑色标记是 Negative polarity marking (–)。
+- 对照元件库（olb 读封装、符号源码，2026-12-05）：封装 CAP-SMD_BD8.0-L8.3-W8.3-FD 的丝印切角在第 1 号焊盘那一侧（x 负方向）；符号里「+」号画在第 1 脚那一端。三处一致：第 1 脚 = 正极。这一条是看图对的，不是程序解析的。

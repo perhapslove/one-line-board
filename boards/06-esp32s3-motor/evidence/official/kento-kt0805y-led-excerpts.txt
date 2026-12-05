@@ -1,0 +1,86 @@
+实际取自: 立创商城给 C2296（KT-0805Y，建涛 KENTO）挂的承认书 https://datasheet.lcsc.com/datasheet/pdf/3f6a14f9ea2fc39f6e05d2ab0fa53e2b.pdf?productCode=C2296
+官网: 没去建涛官网找（这一条写进了 unverified）
+核对: 11 页「Specification for approval」，颜色黄光。SHA-256 d8a2b8369f288161dcff4afa195ea47335d87a620086e1a2aa5c1f197573c972
+取回: 2026-12-05；转换: pdftotext -layout，按行号原样截取
+
+===== 极限参数与光电参数 =====
+4. 最大绝对额定值/ Absolute Maximum Ratings （Ta=25℃）
+
+           参 数/ Parameter                    符号Symbol            最大额定值/ Rating                     单 位/ Unit
+
+      消耗功率/ Power Dissipation                   Pd                       40                           mW
+
+  最大脉冲电流/ Peak Forward Current
+                                                IFP                      60                           mA
+   (1/10占空比, 0.1ms脉宽)
+
+正向直流工作电流/ DC Forward Current                     IF                      25                           mA
+
+      反向电压/Backward Voltage                     VR                        5                            V
+
+            工作温度范围
+                                               Topr                           -40°C   ~   + 85°C
+      Operating Temperature Range
+
+             存储温度范围
+                                                Tstg                          -40°C   ~   + 85°C
+       Storage Temperature Range
+
+                焊接条件                                                  回流焊/ Reflow soldering : 260°C ，10s
+                                                Tsol
+           Soldering Condition                                        手动焊/ Hand soldering : 300°C ，3s
+              抗静电能力
+                                                ESD                                                   V
+         Electrostatic Discharge
+
+5.光电参数/ Electrical Optical Characteristics                   （Ta=25℃）
+
+        参数                   符号       最小值        代表值           最大值       单位                  测试条件
+      Parameter             Symbol    Min.        Typ.         Max.      Unit              Test Condition
+         光强
+                                 IV    70              --       175       mcd                IF = 20mA
+     Light Intensity
+     半光强视角
+                             2θ1/2     ---            120       ---       deg                IF = 20mA
+    Viewing Angle
+       主波长
+                                 λd    584                      594       nm                 IF = 20mA
+Dominant Wavelength
+      峰值波长                       λp    586                      596       nm                 IF = 20mA
+  Peak Wavelength
+      正向电压
+                                 VF    1.8                      2.4        V                 IF = 10mA
+   Forward Voltage
+      反向电压
+                                 IR    ---             ---       5        μA                 VR = 5V
+   Backward Voltage
+         半波宽
+                                 Δλ                    20                 nm                 IF = 20mA
+Spectral Line Half-Width
+
+
+   湖北匡通电子股份有限公司                                                                                    第 3 页 共 11 页
+                            湖北匡通电子股份有限公司
+                                                                          (0805 黄光）
+6. 光电参数分 BIN 规格/Photoelectric parameters are divided into BIN sprcifications
+  6.1.亮度分 BIN 规格/Bin Range of Luminous Intensity
+        Bin                    Min            Max           Unit           Condition
+        P18                      70            85
+        P19                      85           100
+        P20                     100           120           mcd            IF =20mA
+        P21                     120           145
+        P22                     145           175
+Notes: Tolerance of Luminous Intensity: ± 10%
+
+
+
+  6.2.电压分 BIN 规格/ Bin Range of Forward Voltgae
+   Bin         Min                  Max              Unit          Condition
+   VE                 1.8                      1.9
+   VF                 1.9                      2.0
+   VG                  2.0                     2.1
+                                                      V            IF = 20mA
+   VH                  2.1                     2.2
+    VI                 2.2                     2.3
+    VJ                 2.3                     2.4
+Notes: Tolerance of Forward Voltage: ± 0.05V

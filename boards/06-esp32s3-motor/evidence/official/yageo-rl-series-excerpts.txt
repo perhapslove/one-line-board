@@ -1,0 +1,98 @@
+实际取自: 立创商城给 C705613（RL2512FK-070R22L）挂的厂家原件 https://datasheet.lcsc.com/datasheet/pdf/6e345befffae464b774cc85b686a004e.pdf?productCode=C705613
+官网为什么没取: 国巨官网旧的 PDF 地址（www.yageo.com/upload/media/product/products/datasheet/rchip/PYu-RL_Group_51_RoHS_L_12.pdf）跳到 yageogroup.com 后 404，没有再找
+核对: 9 页，页眉「Chip Resistor Surface Mount RL SERIES 0402 to 2512」，版次「Product specification – June 01, 2017 V.2」，页脚 www.yageo.com。SHA-256 a5f96898facf84de84a45dd835a6c289b616db79dd210925f21710bbb65f4048
+取回: 2026-12-05；转换: pdftotext -layout，按行号原样截取
+
+===== 第 1 页：版次 =====
+
+
+                                         Product specification – June 01, 2017 V.2
+                                                                                                                    Product specification   2
+                                                                                                                                            9
+                Chip Resistor Surface Mount           RL      SERIES      0402 to 2512
+
+===== ELECTRICAL CHARACTERISTICS Table 2 与 T.C.R.（第 4 页） =====
+
+ELECTRICAL CHARACTERISTICS
+  Table 2
+               Power     Operating Temp.                                                             T. C. R.
+  Type                                              Resistance range & tolerance                                              Jumper criteria
+                P70           range                                                                 ( ppm/°C)
+                                                                                                                        Max. resistance    20mΩ
+RL0402         1/16W                                                      50mΩ ≤ R < 1Ω                                  Rated current     1.5A
+                                                                                                                        Max. resistance    20mΩ
+RL0603         1/10W      -55°C to +155°C                                  10mΩ ≤ R < 1Ω                                 Rated current     2A
+                                                                           10mΩ ≤ R < 1Ω                                Max. resistance    20mΩ
+                1/8W                                                                                                     Rated current     2.5A
+RL0805
+                1/4W      -55°C to +125°C                                 10mΩ ≤ R < 1Ω                                         --             --
+
+                          -55°C to +155°C                                  10mΩ ≤ R < 1Ω                                Max. resistance 20mΩ
+                1/4W                                                                                                     Rated current 3.5A
+                                                                                                 See following table
+RL1206                                         E24 ± 1%, ± 2%, ± 5%                               “T.C.R.- RL series”
+                1/2W      -55°C to +125°C                                 10mΩ ≤ R < 1Ω                                         --             --
+
+RL1210          1/2W                                                      10mΩ ≤ R < 1Ω                                         --             --
+
+RL1218              1W                                                    10mΩ ≤ R < 1Ω                                         --             --
+                          -55°C to +155°C
+RL2010          3/4W                                                      10mΩ ≤ R < 1Ω                                         --             --
+
+RL2512              1W                                                    10mΩ ≤ R < 1Ω                                         --             --
+
+
+TYPE / RESISTANCE                                                  TEMPERATURE COEFFICIENT
+       RANGE                                                            OF RESISTANCE
+                                 50mΩ ≤R<100mΩ                                 100mΩ ≤R<500mΩ                           500mΩ ≤R<1Ω
+RL0402 50mΩ≤R<1Ω
+                                   ± 1000 ppm/°C                                 ± 800 ppm/°C                            ± 300 ppm/°C
+
+                             10mΩ ≤R≤36mΩ                   36mΩ <R≤91mΩ                    91mΩ <R≤500mΩ                     500mΩ <R<1Ω
+RL0603 10mΩ≤R<1Ω
+                              ± 1,500 ppm/°C                    ± 1,200 ppm/°C                  ± 800 ppm/°C                  ± 300 ppm/°C
+
+                         10mΩ ≤R≤18mΩ       18mΩ <R≤47mΩ           47mΩ <R≤91mΩ        91mΩ <R≤360mΩ 360mΩ <R<500mΩ                  500mΩ ≤R<1Ω
+RL0805
+                          ± 1,500 ppm/°C       ± 1,200 ppm/°C       ± 1,000 ppm/°C        ± 600 ppm/°C         ± 300 ppm/°C          ± 200 ppm/°C
+
+                         10mΩ ≤R≤18mΩ       18mΩ <R≤47mΩ           47mΩ <R≤91mΩ        91mΩ <R≤360mΩ 360mΩ <R≤500mΩ                  500mΩ <R<1Ω
+
+RL1206 10mΩ≤R<1Ω          ± 1,500 ppm/°C       ± 1,200 ppm/°C       ± 1,000 ppm/°C        ± 600 ppm/°C         ± 300 ppm/°C          ± 200 ppm/°C
+RL1210                    ± 1,500 ppm/°C       ± 1,000 ppm/°C         ± 800 ppm/°C        ± 600 ppm/°C         ± 300 ppm/°C          ± 200 ppm/°C
+RL2010                    ± 1,500 ppm/°C       ± 1,200 ppm/°C       ± 1,000 ppm/°C        ± 600 ppm/°C         ± 300 ppm/°C          ± 200 ppm/°C
+
+RL2512                    ± 1,500 ppm/°C       ± 1,200 ppm/°C         ± 800 ppm/°C        ± 600 ppm/°C         ± 300 ppm/°C          ± 200 ppm/°C
+
+                             10mΩ ≤R≤30mΩ                   30mΩ <R≤56mΩ                    56mΩ <R≤180mΩ                     180mΩ <R<1Ω
+RL1218 10mΩ≤R<1Ω
+                              ± 2,000 ppm/°C                    ± 1,000 ppm/°C                  ± 700 ppm/°C                  ± 250 ppm/°C
+
+
+
+FOOTPRINT AND SOLDERING PROFILES
+For recommended footprint and soldering profiles, please see the special data sheet “Chip resistors mounting”.
+
+
+
+
+                                                                                                                                     www.yageo.com
+
+===== OPERATING TEMPERATURE RANGE / POWER RATING（第 5 页） =====
+OPERATINGTEMPERATURE RANGE
+Normal Power: Range: –55 °C to +155 °C (Fig. 5)
+Double Power: Range: –55 °C to +125 °C (Fig. 6)
+POWER RATING
+Each type rated power at 70 °C:
+RL0402=1/16 W;
+RL0603=1/10 W;
+RL0805=1/8 W, 1/4W;
+RL1206=1/4 W, 1/2W;
+RL1210=1/2 W;
+RL1218=1 W;
+                                                                          Fig. 5 Maximum dissipation (P max ) in percentage of rated power
+RL2010=3/4 W;                                                                    as a function of the operating ambient temperature (T amb)
+RL2512=1 W.
+R ATED VOLTAGE
+The DC or AC (rms) continuous working voltage
+corresponding to the rated power is determined by

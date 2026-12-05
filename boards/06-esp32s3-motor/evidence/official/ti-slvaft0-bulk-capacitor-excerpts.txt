@@ -1,0 +1,116 @@
+来源: https://www.ti.com/lit/pdf/slvaft0 （跳转到 https://www.ti.com/lit/an/slvaft0/slvaft0.pdf）
+文件: Bulk Capacitor Sizing for DC Motor Drive Applications，SLVAFT0 – JULY 2024，Clark Kinnaird，13 页
+取回: 2026-12-05，curl 直接从 ti.com 下载；SHA-256 06317129aa34081520de41536e1d3a964df6720dffdb2e533474db3419ec7136
+转换: pdftotext -layout，按行号原样截取；公式里的分数线转成文字后排版乱了，原式见 PDF 第 5、10 页
+
+===== Abstract（第 1 页） =====
+www.ti.com                                                                                                                                                           Table of Contents
+
+Application Note
+Bulk Capacitor Sizing for DC Motor Drive Applications
+
+
+
+Clark Kinnaird
+                                                                                   ABSTRACT
+Appropriate local bulk capacitance is an important factor in motor drive system design. Having more bulk
+capacitance is generally beneficial, while the disadvantages are increased cost and physical size. This
+application note discusses general guidelines for selecting the amount of capacitance needed in a motor drive
+system.
+
+===== 2 Background and Theory / 2.1 Factors（第 3 页） =====
+                                                                                                        Submit Document Feedback
+                                                      Copyright © 2024 Texas Instruments Incorporated
+www.ti.com                                                                                                           Background and Theory
+
+
+2 Background and Theory
+Experienced engineers often use general guidelines about bulk capacitance to select the capacitor values. One
+such guideline says to use at least 1 to 4μF of capacitance for each Watt of motor power. For example, a motor
+which draws 10 Amps from a 12V supply has a power of 120 Watts, leading to bulk capacitance of 120 to 480μF,
+using this general guideline. We dig a little deeper and see what further discussion supports those estimates.
+To improve a motor drive design with regards to bulk capacitance, we first refresh our understanding of the
+fundamentals behind the relevant current and voltage relationships. Before moving on to specific practical cases,
+we look at the mathematics that describe a simplified designed for situation.
+2.1 Factors Affecting Bulk Capacitor Sizing
+The amount of bulk capacitance needed depends on a variety of factors including:
+•   The highest current required by the motor system
+•   The power supply's type, capacitance, and ability to source current
+•   The amount of inductance between the power supply and motor system
+•   Method of operation, whether continuous or using pulse width modulation
+•   The acceptable supply voltage ripple
+•   Type of motor (brushed DC, brushless DC, stepper) and motor characteristics
+•   The motor startup and braking methods
+In a ideal DC motor system, there is no impedance between the motor drive circuit and the power source, which
+can be modeled as an ideal constant voltage source. In this ideal for case, there is not any variation in the motor
+supply voltage. However, in a real practical system, the inductance between the power supply and motor drive
+system limits the rate at which current from the power supply can change. There can also be filtering inductance
+on the driver board or in the power distribution network. This inductance between the power supply, often a
+12V battery in automotive systems, and the motor drive voltage VM, is modeled as a lumped inductance on the
+positive and ground connections labeled Parasitic Wire Inductance shown in Figure 2-1.
+If the local bulk capacitance is too small, the system responds to excessive current demands or dumps from
+
+===== 2.4 General Guideline Calculations Assuming Ideal Capacitors（第 5–6 页） =====
+2.4 General Guideline Calculations Assuming Ideal Capacitors
+As discussed previously, a large value of bulk capacitance is desired to provide a constant motor supply voltage
+during current transitions, such as motor start-up, changes in load torque, or PWM operation. But we can like
+having a working estimate of the needed capacitance so that we do not over-design the bulk capacitance,
+leading to high system cost and excessive board size. We can use a general guideline method to find an
+appropriate capacitor size based on the expected load current variation and allowable motor supply voltage
+variation.
+An initial estimate of the appropriate bulk capacitance based on ideal capacitors is:
+
+          CBULK > ΔIMOTOR × TPWM ΔVSUPPLY                                                                                           (4)
+
+Where CBULK is the bulk capacitance, ΔIMOTOR is the expected variation in motor current, TPWM is the pulse-
+width modulation period, and ΔVSUPPLY is the allowable variation in the motor supply voltage.
+This inequality is based on assumptions:
+•   Ideal capacitors with zero equivalent series resistance (ESR)
+•   A motor time constant Lm/Rm significantly longer than the PWM period
+
+
+SLVAFT0 – JULY 2024                                                               Bulk Capacitor Sizing for DC Motor Drive Applications   5
+Submit Document Feedback
+                                         Copyright © 2024 Texas Instruments Incorporated
+Background and Theory                                                                                               www.ti.com
+
+•   Negligible change in supply current through the parasitic wire inductance
+•   The supply voltage variation induced by the varying motor current during PWM can be expected to be a
+    maximum when the PWM duty cycle is 50%.
+In an example, assume we have motor current variation during PWM of about ΔIMOTOR = 200mA; this is
+approximately what is shown in Figure 2-2; a simplified sketch is shown in Figure 2-4. For a typical PWM
+frequency of 20kHz, TPWM is 50 microseconds.
+
+
+
+
+                          Figure 2-4. Simplified Example Motor Current Waveform During PWM
+
+If we want to keep the motor supply voltage variation not more than ΔVSUPPLY = 100mV, we can estimate the
+required minimum bulk capacitance as:
+
+          CBULK ≥ 200mA × 50μs 0 . 1V = 10μA · s/0 . 1V = 100μF                                                       (5)
+
+This is an estimate, not a detailed analysis. We are neglecting several factors such as the effective series
+resistance (ESR) of the bulk capacitance, the non-infinite impedance of the inductance to the battery, the
+non-linear current variation shape, and so on. However, it gives a reasonable bulk capacitance value as a
+starting point for more rigorous system analysis.
+In Figure 2-5 the results for the ideal simulations are compared to what is predicted by the ideal capacitor
+equations. The simulated voltage ripple is somewhat smaller than the ideal estimate predicts, but overall the
+predictions and simulations are approximately in alignment, especially for higher values of bulk capacitance.
+
+===== 3.2 Revised Practical General Guidelines（第 10 页） =====
+3.2 Revised Practical General Guidelines
+Based on these real-world observations, we modify the ideal general guideline given previously to account for
+the non-ideal characteristics of the capacitor:
+
+          CBULK > k ×           ∆ IMOTOR × TPWM / ∆ VSUPPLY                                                           (6)
+
+Where:
+CBULK is the bulk capacitance
+k is a scale factor to account for the ESR for typical capacitors in this type of application; based on the lab
+measurements above with DRV8718 EVM, k of about 3 is practical for these cases.
+ΔIMOTOR is the expected variation in motor current, imax – imin
+TPWM is the PWM period which is the reciprocal of the PWM frequency
+ΔVSUPPLY is the allowable variation in the motor supply voltage
+Figure 3-7 plots several data points and applies this general guideline, showing relatively good agreement.

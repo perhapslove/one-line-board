@@ -1,0 +1,33 @@
+来源: https://www.we-online.com/components/products/datasheet/691137710002.pdf
+文件: 691137710002 Datasheet WR-TBL Series 1377 - 5.00 mm（PDF 标题），Revision 001.003，2021-07-30，Status Valid，5 页
+取回: 2026-12-05。curl 直接下载被官网返回 403；改用 agent 自带的网页抓取工具（WebFetch）取到同一个地址的 PDF 原件，pdfinfo 核过标题和页数、Creator 是 Würth Elektronik eiSos。SHA-256 d04df0570a887f97eac04076a353de421f27841df3e0e912b46c5b484948bc8e
+转换: pdftotext -layout。这份 PDF 的表格是很宽的两栏，原样截取会有几百个空格，下面把用到的行按行号列出、把连续空格压成「 | 」，字没有改；尺寸图是第 1 页转成图看图抄录的
+
+===== 第 1、2 页：参数（按行号）=====
+第 36 行: Properties | Value | Unit
+第 37 行: Pin to Pin (Middle) | pl | 5 | mm
+第 45 行: Properties | Value | Unit
+第 47 行: Pins | 2
+第 48 行: Pin to Pin (Middle) | Pl | 5 | mm
+第 53 行: Length | L | 10 | mm | Max-Eyth-Str. 1
+第 64 行: Properties | Value | Unit | Properties | Value | Unit
+第 65 行: Pitch | P | 5 | mm | Wire Strip Length | 6 (mm)
+第 71 行（宽行，压掉多余空格）: Terminal Screw Material | Steel | Stranded Wire Section (AWG) | 12 to 30 (AWG)
+第 72 行（宽行，压掉多余空格）: Terminal Screw Plating | Zinc | Stranded Wire Section (Metric) | 0.5 to 2.5 (mm²)
+第 79 行: Operating Temperature | -30 up to +110 °C | VDE Approval | 40021397 [Type : MRT12]
+第 80 行: cULus Approval | E150931 [CAT.N° : MRT12(7)]
+第 83 行: Properties | Test conditions | Unit
+第 84 行: cULus | VDE
+第 85 行: Rated Current | IR | 16 | 24 | A
+第 86 行: Working Voltage | 300 | 250 | V (AC)
+第 87 行: Withstanding Voltage | 1 min | 1600 | 2000 | V (AC)
+第 88 行: Contact Resistance | R | 20 | 20 | mΩ
+第 91 行: Properties | Value | Unit
+第 92 行: Tightening Torque (UL) | 3.5 | in*lbf
+第 93 行: Tightening Torque (VDE) | 0.4 | N*m
+
+===== 第 1 页尺寸图和推荐孔位：看图抄录（pdftoppm -r 80 转成图后读的）=====
+- Recommended Hole Pattern: [mm]：孔 Ø1,3；孔距 pl ±0,1，Pin to Pin (Middle) 5；从左到右第一个孔下面标 1，最后一个标 End
+- Dimensions: [mm]：针 0,7 x 1；2 位的 Length L = 10；侧视图高 11,5 ±0,1、底部针露出 3,6；俯视图深 7,5 ±0,1；侧视图上针离本体一个面 3,5
+- SIZE/TYPE：Horizontal Entry with Wire Protector（水平进线，带压线片）
+- 这一页没有写「进线口在哪一面」的文字；按侧视图，针离本体一面 3,5、本体深 7,5，进线口在离针较远（约 4,0）的那一面——这是我看图的推断，没核实

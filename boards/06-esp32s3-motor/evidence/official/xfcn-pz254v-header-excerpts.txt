@@ -1,0 +1,35 @@
+实际取自: 立创商城给 C2937625（PZ254V-11-03P，兴飞 XFCN）挂的图纸 https://datasheet.lcsc.com/datasheet/pdf/3b85a1cdf6ed945f2e278f00c1e42442.pdf?productCode=C2937625
+官网: 没去兴飞官网找（这一条写进了 unverified）
+核对: 1 页图纸，REV A1，2024.05.24，订货码 PZ254V-11-XX。SHA-256 d4cb67e0fd15267bd26f8e782f79b44bc2c8e05fd2ac63c5a88712860c9aacd0
+取回: 2026-12-05；转换: pdftotext -layout，按行号原样截取
+
+===== 图纸右侧 SPECIFICATIONS =====
+RoHS
+                                                                            REV                  ECN NO.             DESRIPTION          DESIGN          APPROVAL                 DATE
+
+                                                                              A1                  NEW                  更换图框                                                  2024.05.24
+
+
+         2.54*No.of Positions=B±0.35
+                                                    2.50                                                SPECIFICATIONS                                                  No.of      Dimension
+                                                                                                        1. Current rating: 3A                                          PIN/ROW      A     B
+                                                                                                        2. Temperature range: -40°C ~ +105°C                           02         2.54 5.08
+                                                                                                        3. Insulation resistance: 1000MΩ Min.                          03         5.08 7.62
+                                                                                                        4. Withstanding voltage: 500V AC/ minute.                      04         7.62 10.16
+                                                                                                        5. Contact resistance: 20mΩ Max.                               05         10.16 12.70
+                                                                                                                                                                       06         12.70 15.24
+                                                                                                                                                                       07         15.24 17.78
+                                                                                                        Material:
+                                                                                                                                                                       08         17.78 20.32
+                                                                                                        Insulator Material:PA6T (UL 94V-0) Black
+                                                                                                                                                                       09         20.32 22.86
+                                                                                                        Contact Material:Brass
+                                                                                                                                                                       10         22.86 25.40
+       2.54*No.of Contacts-2.54=A±0.25                                                                  Plating:Matte Tin or gold plated over Nickel
+                                                                                                                                                                       11         25.40 27.94
+                                                                                                        Mate with XFCN PM254 Single row series                         12         27.94 30.48
+   2.54±0.05                0.64*0.64                                                                                                                                  13         30.48 33.02
+                                                                                                        Ordering Code:                                                 14         33.02 35.56
+                                                                                                            PZ254V-11-XX                                               15         35.56 38.10
+                                                                                                                 1          2                                          16         38.10 40.64
+                                                                                                                                                                       17         40.64 43.18
