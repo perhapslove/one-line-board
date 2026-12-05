@@ -210,7 +210,7 @@ pdftotext -layout datasheet.pdf datasheet.txt     # 网页用 pandoc -f html -t 
     把 `clearance`、`padClearance` 设成不小于它们（04 板写的是 4.5、6.5）。
   - `classes`：按网络分线宽，例如 `{"name":"SPK","nets":["SPK_P","SPK_N"],"width":20,"neck":10}`：这两根线直接按 20 mil 布，进出细间距焊盘时颈缩到 10 mil。
     大电流的信号线（功放输出、电机线）用它，比布完再加粗干净；电源网络仍走下面的 `powerNets`。
-  - 还有 `ground.epVias`（散热焊盘里打地孔）、`power.decouple` 等，到目前为止没用过。
+  - 还有 `ground.epVias`（散热焊盘里打地孔）、`power.decouple` 等。`ground.epVias` 06 板试过：写 `{"max": 0}` 引擎不认；写 `null` 引擎在主布线时往散热焊盘里打了不带网络的过孔，更糟；文档里只有类型没有说明。散热过孔用 `pcb.vias` 自己打（见下）。`power.decouple` 没用过。
   - 大电流网络（06 板的电机电源 VM_IN、VM）写 `classes` 时用 `widths`（降序数组，如 `[100, 60, 30]`）：先按最粗的布，放不下的地方引擎会退档；够不够由板级检查按电流逐段判。
     **新建工程的规则集里线宽最大 2.54 mm（100 mil）**，再粗 DRC 就报错，所以单根线能扛的电流有上限（1 oz、温升 20 °C 约 6.4 A）。
   - 这些大电流网络**不要**再放进 `powerNets`：加粗那一步会把线宽统一改成 `powerWidth_mil`，会把 100 mil 的线改细。
