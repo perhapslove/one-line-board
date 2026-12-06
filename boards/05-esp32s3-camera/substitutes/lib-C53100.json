@@ -1,0 +1,36 @@
+{
+ "device": "ME6211C15M5G-N",
+ "manufacturer": "MICRONE(南京微盟)",
+ "mpn": "ME6211C15M5G-N",
+ "lcsc": "C53100",
+ "footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+ "symbol": "ME6211C15M5G",
+ "datasheet": "https://item.szlcsc.com/datasheet/ME6211C15M5G-N/54116.html",
+ "deviceUuid": "94afe9ece342488a9f0d90fe4cd4a63c",
+ "symbolUuid": "8a6102d186034620b11ed94105df9979",
+ "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+ "editorVersion": "4.1.126",
+ "pins": [
+  {
+   "pin": "1",
+   "name": "VIN"
+  },
+  {
+   "pin": "2",
+   "name": "VSS"
+  },
+  {
+   "pin": "3",
+   "name": "CE"
+  },
+  {
+   "pin": "4",
+   "name": "NC"
+  },
+  {
+   "pin": "5",
+   "name": "VOUT"
+  }
+ ],
+ "fetched": "2026-12-06T12:33:54"
+}

@@ -2,16 +2,16 @@
  "board": "05-esp32s3-camera",
  "designator": "U4",
  "original": {
-  "device": "ME6211C15M5G-N",
-  "manufacturer": "MICRONE(南京微盟)",
-  "lcsc": "C53100",
+  "device": "LP5907MFX-1.5/NOPB",
+  "manufacturer": "TI(德州仪器)",
+  "lcsc": "C133570",
   "footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
   "source": "编辑器命令行现读（SCH_Netlist.getNetlist）"
  },
  "candidate": {
-  "device": "LP5907MFX-1.5/NOPB",
-  "manufacturer": "TI(德州仪器)",
-  "lcsc": "C133570",
+  "device": "ME6211C15M5G-N",
+  "manufacturer": "MICRONE(南京微盟)",
+  "lcsc": "C53100",
   "footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
   "source": "编辑器元件库现读（LIB_Device + LIB_Symbol.getGeometry）"
  },
@@ -29,36 +29,36 @@
  "rows": [
   {
    "pin": "1",
-   "original": "VIN",
-   "candidate": "IN",
+   "original": "IN",
+   "candidate": "VIN",
    "same": false,
    "net": "VBUS"
   },
   {
    "pin": "2",
-   "original": "VSS",
-   "candidate": "GND",
+   "original": "GND",
+   "candidate": "VSS",
    "same": false,
    "net": "GND"
   },
   {
    "pin": "3",
-   "original": "CE",
-   "candidate": "EN",
+   "original": "EN",
+   "candidate": "CE",
    "same": false,
    "net": "VBUS"
   },
   {
    "pin": "4",
-   "original": "NC",
-   "candidate": "N/C",
+   "original": "N/C",
+   "candidate": "NC",
    "same": false,
    "net": ""
   },
   {
    "pin": "5",
-   "original": "VOUT",
-   "candidate": "OUT",
+   "original": "OUT",
+   "candidate": "VOUT",
    "same": false,
    "net": "CAM_DVDD"
   }
@@ -66,32 +66,32 @@
  "to_change": [
   {
    "pin": "1",
-   "original": "VIN",
-   "candidate": "IN",
+   "original": "IN",
+   "candidate": "VIN",
    "net_in_project": "VBUS"
   },
   {
    "pin": "2",
-   "original": "VSS",
-   "candidate": "GND",
+   "original": "GND",
+   "candidate": "VSS",
    "net_in_project": "GND"
   },
   {
    "pin": "3",
-   "original": "CE",
-   "candidate": "EN",
+   "original": "EN",
+   "candidate": "CE",
    "net_in_project": "VBUS"
   },
   {
    "pin": "4",
-   "original": "NC",
-   "candidate": "N/C",
+   "original": "N/C",
+   "candidate": "NC",
    "net_in_project": "（没接）"
   },
   {
    "pin": "5",
-   "original": "VOUT",
-   "candidate": "OUT",
+   "original": "OUT",
+   "candidate": "VOUT",
    "net_in_project": "CAM_DVDD"
   }
  ],
