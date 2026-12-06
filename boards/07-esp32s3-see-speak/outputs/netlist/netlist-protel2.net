@@ -79,7 +79,7 @@ C2765186
 LCSC Part Name
 Type-C 母 卧贴
 Unique ID
-gge70
+gge1
 
 *
 ]
@@ -107,7 +107,7 @@ Symbol
 Designator
 R1
 Unique ID
-gge71
+gge2
 LCSC Part Name
 厚膜电阻 5.1kΩ ±1%
 Supplier Part
@@ -177,7 +177,7 @@ Symbol
 Designator
 R2
 Unique ID
-gge72
+gge3
 LCSC Part Name
 厚膜电阻 5.1kΩ ±1%
 Supplier Part
@@ -247,7 +247,7 @@ Symbol
 Designator
 R3
 Unique ID
-gge73
+gge4
 LCSC Part Name
 厚膜电阻 22Ω ±1%
 Supplier Part
@@ -317,7 +317,7 @@ Symbol
 Designator
 R4
 Unique ID
-gge74
+gge5
 LCSC Part Name
 厚膜电阻 22Ω ±1%
 Supplier Part
@@ -387,7 +387,7 @@ CL21A106KAYNNNE
 Designator
 C1
 Unique ID
-gge75
+gge6
 LCSC Part Name
 10uF ±10% 25V
 Supplier Part
@@ -451,7 +451,7 @@ CL21B104KBCNNNC
 Designator
 C4
 Unique ID
-gge76
+gge7
 LCSC Part Name
 100nF ±10% 50V
 Supplier Part
@@ -515,7 +515,7 @@ Symbol
 Designator
 R7
 Unique ID
-gge77
+gge8
 LCSC Part Name
 厚膜电阻 1.5kΩ ±1%
 Supplier Part
@@ -585,7 +585,7 @@ E6C0805UR
 Designator
 LED1
 Unique ID
-gge78
+gge9
 LCSC Part Name
 0805 红灯 高亮
 Supplier Part
@@ -641,7 +641,7 @@ Symbol
 Designator
 R8
 Unique ID
-gge79
+gge10
 LCSC Part Name
 1kΩ ±1% 125mW 厚膜电阻
 Supplier Part
@@ -711,7 +711,7 @@ Symbol
 Designator
 LED2
 Unique ID
-gge80
+gge11
 LCSC Part Name
 0805 翠绿 高亮
 Supplier Part
@@ -795,7 +795,7 @@ ESP32-S3-WROOM-1(N8R2)
 Designator
 U2
 Unique ID
-gge81
+gge12
 LCSC Part Name
 不带固件 不带固件 通用型Wi-Fi+低功耗蓝牙MCU模组
 Supplier Part
@@ -873,7 +873,7 @@ TS-1187A-B-A-B
 Designator
 SW1
 Unique ID
-gge82
+gge13
 LCSC Part Name
 5.1*5.1*1.5mm 立贴 轻触开关
 Supplier Part
@@ -957,7 +957,7 @@ Symbol
 Designator
 R5
 Unique ID
-gge83
+gge14
 LCSC Part Name
 厚膜电阻 10kΩ ±1%
 Supplier Part
@@ -1027,7 +1027,7 @@ CL21B105KBFNNNE
 Designator
 C5
 Unique ID
-gge84
+gge15
 LCSC Part Name
 1uF ±10% 50V
 Supplier Part
@@ -1091,7 +1091,7 @@ TS-1187A-B-A-B
 Designator
 SW2
 Unique ID
-gge85
+gge16
 LCSC Part Name
 5.1*5.1*1.5mm 立贴 轻触开关
 Supplier Part
@@ -1175,7 +1175,7 @@ Symbol
 Designator
 R6
 Unique ID
-gge86
+gge17
 LCSC Part Name
 厚膜电阻 10kΩ ±1%
 Supplier Part
@@ -1245,7 +1245,7 @@ AFC01-S24FCA-00
 Designator
 J2
 Unique ID
-gge87
+gge18
 LCSC Part Name
 间距:0.5mm P数:24P 翻盖式 下接
 Supplier Part
@@ -1315,7 +1315,7 @@ ME6211C28M5G
 Designator
 U3
 Unique ID
-gge88
+gge19
 LCSC Part Name
 2.8V 450mA 6V
 Supplier Part
@@ -1395,7 +1395,7 @@ CL21A475KAQNNNE
 Designator
 C6
 Unique ID
-gge89
+gge20
 LCSC Part Name
 4.7uF ±10% 25V
 Supplier Part
@@ -1459,7 +1459,7 @@ CL21A475KAQNNNE
 Designator
 C8
 Unique ID
-gge90
+gge21
 LCSC Part Name
 4.7uF ±10% 25V
 Supplier Part
@@ -1523,7 +1523,7 @@ CL21B104KBCNNNC
 Designator
 C9
 Unique ID
-gge91
+gge22
 LCSC Part Name
 100nF ±10% 50V
 Supplier Part
@@ -1587,7 +1587,7 @@ Symbol
 Designator
 R9
 Unique ID
-gge92
+gge23
 LCSC Part Name
 4.7Ω ±5% 125mW 厚膜电阻
 Supplier Part
@@ -1657,7 +1657,7 @@ CL21A475KAQNNNE
 Designator
 C10
 Unique ID
-gge93
+gge24
 LCSC Part Name
 4.7uF ±10% 25V
 Supplier Part
@@ -1721,7 +1721,7 @@ Symbol
 Designator
 R14
 Unique ID
-gge94
+gge25
 LCSC Part Name
 厚膜电阻 10kΩ ±1%
 Supplier Part
@@ -1791,7 +1791,7 @@ Symbol
 Designator
 R15
 Unique ID
-gge95
+gge26
 LCSC Part Name
 厚膜电阻 10kΩ ±1%
 Supplier Part
@@ -1861,7 +1861,7 @@ ME6211C15M5G
 Designator
 U4
 Unique ID
-gge96
+gge27
 LCSC Part Name
 1.5V 300mA 6V
 Supplier Part
@@ -1941,7 +1941,7 @@ CL21A475KAQNNNE
 Designator
 C7
 Unique ID
-gge97
+gge28
 LCSC Part Name
 4.7uF ±10% 25V
 Supplier Part
@@ -2005,7 +2005,7 @@ CL21A475KAQNNNE
 Designator
 C11
 Unique ID
-gge98
+gge29
 LCSC Part Name
 4.7uF ±10% 25V
 Supplier Part
@@ -2069,7 +2069,7 @@ CL21B104KBCNNNC
 Designator
 C12
 Unique ID
-gge99
+gge30
 LCSC Part Name
 100nF ±10% 50V
 Supplier Part
@@ -2133,7 +2133,7 @@ Symbol
 Designator
 R12
 Unique ID
-gge100
+gge31
 LCSC Part Name
 4.7kΩ ±1% 125mW 厚膜电阻
 Supplier Part
@@ -2203,7 +2203,7 @@ Symbol
 Designator
 R13
 Unique ID
-gge101
+gge32
 LCSC Part Name
 4.7kΩ ±1% 125mW 厚膜电阻
 Supplier Part
@@ -2273,7 +2273,7 @@ BQ24074RGTR
 Designator
 U5
 Unique ID
-gge102
+gge33
 LCSC Part Name
 1.5A USB友好型锂离子电池充电器和电源路径管理IC
 Supplier Part
@@ -2357,7 +2357,7 @@ U7
 Symbol
 TPS63020DSJR
 Unique ID
-gge103
+gge34
 LCSC Part Name
 升降压型 3A 1.8V~5.5V
 Supplier Part
@@ -2437,7 +2437,7 @@ MAX98357AETE+T
 Designator
 U8
 Unique ID
-gge104
+gge35
 LCSC Part Name
 微型、低成本、PCM 类 D 级放大器具有 AB 级性能
 Supplier Part
@@ -2517,7 +2517,7 @@ DW01A_C351410
 Designator
 U6
 Unique ID
-gge105
+gge36
 LCSC Part Name
 单节锂离子/锂聚合物电池保护IC
 Supplier Part
@@ -2601,7 +2601,7 @@ FS8205A_C908265
 Designator
 Q1
 Unique ID
-gge106
+gge37
 LCSC Part Name
 2个N沟道 耐压:20V 电流:6A
 Supplier Part
@@ -2685,7 +2685,7 @@ SPH0655LM4H-1-8
 Designator
 U9
 Unique ID
-gge107
+gge38
 LCSC Part Name
 1.8V 37dB
 Supplier Part
@@ -2767,7 +2767,7 @@ B2B-PH-K-S(LF)(SN)
 Designator
 J3
 Unique ID
-gge108
+gge39
 LCSC Part Name
 1x2P 间距:2mm 直插 系列:PH
 Supplier Part
@@ -2863,7 +2863,7 @@ PZ254V-11-02P
 Designator
 J4
 Unique ID
-gge109
+gge40
 LCSC Part Name
 1x2P 间距:2.54mm 方针 直插
 Supplier Part
@@ -2951,7 +2951,7 @@ MSK12C02
 Designator
 SW3
 Unique ID
-gge110
+gge41
 LCSC Part Name
 MSK12C02 白柄1.5编带
 Supplier Part
@@ -3031,7 +3031,7 @@ FHD4020S-1R5MT
 Designator
 L1
 Unique ID
-gge111
+gge42
 LCSC Part Name
 1.5uH ±20% 9.6A
 Supplier Part
@@ -3099,7 +3099,7 @@ CL21A106KAYNNNE
 Designator
 C13
 Unique ID
-gge112
+gge43
 LCSC Part Name
 10uF ±10% 25V
 Supplier Part
@@ -3163,7 +3163,7 @@ CL21A106KAYNNNE
 Designator
 C14
 Unique ID
-gge113
+gge44
 LCSC Part Name
 10uF ±10% 25V
 Supplier Part
@@ -3227,7 +3227,7 @@ Symbol
 Designator
 R16
 Unique ID
-gge114
+gge45
 LCSC Part Name
 2kΩ ±1% 125mW 厚膜电阻
 Supplier Part
@@ -3297,7 +3297,7 @@ Symbol
 Designator
 R17
 Unique ID
-gge115
+gge46
 LCSC Part Name
 1.8kΩ ±1% 125mW 厚膜电阻
 Supplier Part
@@ -3367,7 +3367,7 @@ Symbol
 Designator
 R18
 Unique ID
-gge116
+gge47
 LCSC Part Name
 厚膜电阻 10kΩ ±1%
 Supplier Part
@@ -3437,7 +3437,7 @@ Symbol
 Designator
 R19
 Unique ID
-gge117
+gge48
 LCSC Part Name
 100Ω ±1% 125mW 厚膜电阻
 Supplier Part
@@ -3507,7 +3507,7 @@ CL21B104KBCNNNC
 Designator
 C15
 Unique ID
-gge118
+gge49
 LCSC Part Name
 100nF ±10% 50V
 Supplier Part
@@ -3571,7 +3571,7 @@ Symbol
 Designator
 R20
 Unique ID
-gge119
+gge50
 LCSC Part Name
 1kΩ ±1% 125mW 厚膜电阻
 Supplier Part
@@ -3641,7 +3641,7 @@ CL21A106KAYNNNE
 Designator
 C16
 Unique ID
-gge120
+gge51
 LCSC Part Name
 10uF ±10% 25V
 Supplier Part
@@ -3705,7 +3705,7 @@ CL21A106KAYNNNE
 Designator
 C17
 Unique ID
-gge121
+gge52
 LCSC Part Name
 10uF ±10% 25V
 Supplier Part
@@ -3769,7 +3769,7 @@ CL21B104KBCNNNC
 Designator
 C18
 Unique ID
-gge122
+gge53
 LCSC Part Name
 100nF ±10% 50V
 Supplier Part
@@ -3833,7 +3833,7 @@ Symbol
 Designator
 R21
 Unique ID
-gge123
+gge54
 LCSC Part Name
 厚膜电阻 1MΩ ±1%
 Supplier Part
@@ -3903,7 +3903,7 @@ Symbol
 Designator
 R22
 Unique ID
-gge124
+gge55
 LCSC Part Name
 厚膜电阻 180kΩ ±1%
 Supplier Part
@@ -3973,7 +3973,7 @@ CL21A226MAQNNNE
 Designator
 C19
 Unique ID
-gge125
+gge56
 LCSC Part Name
 22uF ±20% 25V
 Supplier Part
@@ -4037,7 +4037,7 @@ CL21A226MAQNNNE
 Designator
 C20
 Unique ID
-gge126
+gge57
 LCSC Part Name
 22uF ±20% 25V
 Supplier Part
@@ -4101,7 +4101,7 @@ CL21A226MAQNNNE
 Designator
 C21
 Unique ID
-gge127
+gge58
 LCSC Part Name
 22uF ±20% 25V
 Supplier Part
@@ -4165,7 +4165,7 @@ Symbol
 Designator
 R23
 Unique ID
-gge128
+gge59
 LCSC Part Name
 100kΩ ±1% 125mW 厚膜电阻
 Supplier Part
@@ -4235,7 +4235,7 @@ Symbol
 Designator
 R24
 Unique ID
-gge129
+gge60
 LCSC Part Name
 厚膜电阻 470kΩ ±1%
 Supplier Part
@@ -4305,7 +4305,7 @@ Symbol
 Designator
 R25
 Unique ID
-gge130
+gge61
 LCSC Part Name
 厚膜电阻 470kΩ ±1%
 Supplier Part
@@ -4375,7 +4375,7 @@ CL21B104KBCNNNC
 Designator
 C22
 Unique ID
-gge131
+gge62
 LCSC Part Name
 100nF ±10% 50V
 Supplier Part
@@ -4439,7 +4439,7 @@ CL21A106KAYNNNE
 Designator
 C23
 Unique ID
-gge132
+gge63
 LCSC Part Name
 10uF ±10% 25V
 Supplier Part
@@ -4503,7 +4503,7 @@ CL21B104KBCNNNC
 Designator
 C24
 Unique ID
-gge133
+gge64
 LCSC Part Name
 100nF ±10% 50V
 Supplier Part
@@ -4567,7 +4567,7 @@ Symbol
 Designator
 R26
 Unique ID
-gge134
+gge65
 LCSC Part Name
 2.2kΩ ±1% 125mW 厚膜电阻
 Supplier Part
@@ -4637,7 +4637,7 @@ Symbol
 Designator
 C25
 Unique ID
-gge135
+gge66
 LCSC Part Name
 100nF ±5% 50V
 Supplier Part
@@ -4701,7 +4701,7 @@ Symbol
 Designator
 R27
 Unique ID
-gge136
+gge67
 LCSC Part Name
 厚膜电阻 33Ω ±1%
 Supplier Part
@@ -4771,7 +4771,7 @@ Symbol
 Designator
 R28
 Unique ID
-gge137
+gge68
 LCSC Part Name
 厚膜电阻 33Ω ±1%
 Supplier Part
@@ -4841,7 +4841,7 @@ Symbol
 Designator
 R29
 Unique ID
-gge138
+gge69
 LCSC Part Name
 100kΩ ±1% 125mW 厚膜电阻
 Supplier Part

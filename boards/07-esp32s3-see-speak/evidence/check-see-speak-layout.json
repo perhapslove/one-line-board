@@ -1,0 +1,385 @@
+{
+ "problems": [],
+ "width": {
+  "BAT": {
+   "from": "J3",
+   "total_A": 1.35,
+   "segments": 28,
+   "pieces": 28,
+   "vias": 0,
+   "nodes": 13,
+   "minWidth_mil": 10,
+   "maxSegmentCurrent_A": 1.35,
+   "neckSkipped": 0,
+   "tooThin": 0,
+   "tooThinSample": []
+  },
+  "BAT_N": {
+   "from": "J3",
+   "total_A": 1.35,
+   "segments": 17,
+   "pieces": 17,
+   "vias": 0,
+   "nodes": 8,
+   "minWidth_mil": 20,
+   "maxSegmentCurrent_A": 1.35,
+   "neckSkipped": 0,
+   "tooThin": 0,
+   "tooThinSample": []
+  },
+  "SYS": {
+   "from": "U5",
+   "total_A": 1.5,
+   "segments": 74,
+   "pieces": 74,
+   "vias": 6,
+   "nodes": 22,
+   "minWidth_mil": 10,
+   "maxSegmentCurrent_A": 1.5,
+   "neckSkipped": 0,
+   "tooThin": 0,
+   "tooThinSample": []
+  },
+  "TPS_L1": {
+   "from": "U7",
+   "total_A": 1.2,
+   "segments": 8,
+   "pieces": 8,
+   "vias": 0,
+   "nodes": 3,
+   "minWidth_mil": 10,
+   "maxSegmentCurrent_A": 1.2,
+   "neckSkipped": 0,
+   "tooThin": 0,
+   "tooThinSample": []
+  },
+  "TPS_L2": {
+   "from": "L1",
+   "total_A": 1.2,
+   "segments": 8,
+   "pieces": 8,
+   "vias": 0,
+   "nodes": 3,
+   "minWidth_mil": 10,
+   "maxSegmentCurrent_A": 1.2,
+   "neckSkipped": 0,
+   "tooThin": 0,
+   "tooThinSample": []
+  },
+  "3V3": {
+   "from": "U7",
+   "total_A": 0.64,
+   "segments": 95,
+   "pieces": 95,
+   "vias": 6,
+   "nodes": 42,
+   "minWidth_mil": 10,
+   "maxSegmentCurrent_A": 0.64,
+   "neckSkipped": 0,
+   "tooThin": 0,
+   "tooThinSample": []
+  },
+  "VBUS": {
+   "from": "J1",
+   "total_A": 0.5,
+   "segments": 18,
+   "pieces": 18,
+   "vias": 0,
+   "nodes": 11,
+   "minWidth_mil": 10,
+   "maxSegmentCurrent_A": 0.5,
+   "neckSkipped": 0,
+   "tooThin": 0,
+   "tooThinSample": []
+  },
+  "SPK_P": {
+   "from": "U8",
+   "total_A": 0.5,
+   "segments": 9,
+   "pieces": 9,
+   "vias": 0,
+   "nodes": 8,
+   "minWidth_mil": 10,
+   "maxSegmentCurrent_A": 0.5,
+   "neckSkipped": 0,
+   "tooThin": 0,
+   "tooThinSample": []
+  },
+  "SPK_N": {
+   "from": "J4",
+   "total_A": 0.5,
+   "segments": 8,
+   "pieces": 8,
+   "vias": 0,
+   "nodes": 6,
+   "minWidth_mil": 10,
+   "maxSegmentCurrent_A": 0.5,
+   "neckSkipped": 0,
+   "tooThin": 0,
+   "tooThinSample": []
+  }
+ },
+ "requiredWidth_mil": {
+  "BAT": 11.76,
+  "BAT_N": 11.76,
+  "SYS": 13.62,
+  "TPS_L1": 9.99,
+  "TPS_L2": 9.99,
+  "3V3": 4.18,
+  "VBUS": 2.98,
+  "SPK_P": 2.98,
+  "SPK_N": 2.98
+ },
+ "pour": {
+  "pieces": 2,
+  "rings": 50,
+  "unknownTokens": 0,
+  "coordScale": 10
+ },
+ "thermal": {
+  "U5": {
+   "epCenter": [
+    800,
+    800
+   ],
+   "epHalf_mil": [
+    33.46,
+    33.46
+   ],
+   "viasInEp": 4,
+   "holes_mil": [
+    11.8
+   ],
+   "bottomSolid": 4,
+   "bottomSpokeOrEdge": 0,
+   "bottomNotTouching": 0,
+   "sample": [
+    {
+     "at": [
+      819.69,
+      819.69
+     ],
+     "hole": 11.8,
+     "bottomSolid": true,
+     "bottomEdge_mil": 33.86,
+     "touches": true
+    },
+    {
+     "at": [
+      780.31,
+      819.69
+     ],
+     "hole": 11.8,
+     "bottomSolid": true,
+     "bottomEdge_mil": 66.43,
+     "touches": true
+    },
+    {
+     "at": [
+      819.69,
+      780.31
+     ],
+     "hole": 11.8,
+     "bottomSolid": true,
+     "bottomEdge_mil": 33.86,
+     "touches": true
+    },
+    {
+     "at": [
+      780.31,
+      780.31
+     ],
+     "hole": 11.8,
+     "bottomSolid": true,
+     "bottomEdge_mil": 73.24,
+     "touches": true
+    }
+   ]
+  },
+  "U7": {
+   "epCenter": [
+    560,
+    1450
+   ],
+   "epHalf_mil": [
+    31.1,
+    86.61
+   ],
+   "viasInEp": 3,
+   "holes_mil": [
+    11.8
+   ],
+   "bottomSolid": 3,
+   "bottomSpokeOrEdge": 0,
+   "bottomNotTouching": 0,
+   "sample": [
+    {
+     "at": [
+      560,
+      1400
+     ],
+     "hole": 11.8,
+     "bottomSolid": true,
+     "bottomEdge_mil": 55.52,
+     "touches": true
+    },
+    {
+     "at": [
+      560,
+      1450
+     ],
+     "hole": 11.8,
+     "bottomSolid": true,
+     "bottomEdge_mil": 55.52,
+     "touches": true
+    },
+    {
+     "at": [
+      560,
+      1500
+     ],
+     "hole": 11.8,
+     "bottomSolid": true,
+     "bottomEdge_mil": 55.52,
+     "touches": true
+    }
+   ]
+  }
+ },
+ "sanity": {
+  "cornersBottomCopper": [
+   true,
+   true,
+   false,
+   true
+  ],
+  "allViasOnBoard": 95,
+  "gndViasOnBoard": 40,
+  "segmentsOnBoard": 1080
+ },
+ "near_mm": {
+  "C1→U5.13": 2.74,
+  "C14→U5.10": 2.57,
+  "C13→U5.3": 2.83,
+  "C16→U7.10": 1.89,
+  "C17→U7.11": 3.57,
+  "C19→U7.4": 2.94,
+  "C20→U7.4": 4.81,
+  "C21→U7.4": 4.81,
+  "C18→U7.1": 2.35,
+  "R22→U7.3": 2.12,
+  "L1→U7.8": 4.34,
+  "L1→U7.7": 4.34,
+  "C15→U6.5": 2.21,
+  "R28→U9.1": 2.78,
+  "R27→U2.34": 1.93,
+  "R29→U2.38": 1.93,
+  "C22→U2.39": 2.41,
+  "C4→U2.2": 2.63,
+  "R26→U8.4": 2.06
+ },
+ "mic": {
+  "capsOnBoard": 23,
+  "c0g": [
+   "C25"
+  ],
+  "nearestClass2": [
+   [
+    "C22",
+    6.05
+   ],
+   [
+    "C24",
+    18.3
+   ],
+   [
+    "C23",
+    20.57
+   ]
+  ],
+  "vddNet": "3V3",
+  "nearestOnVdd": [
+   [
+    "C25",
+    2.53
+   ],
+   [
+    "C4",
+    28.86
+   ],
+   [
+    "C21",
+    33.11
+   ]
+  ]
+ },
+ "edge": {
+  "J4": {
+   "edge": "right",
+   "gap_mil": 31,
+   "bbox": [
+    1366,
+    1546,
+    1474,
+    1754
+   ]
+  },
+  "SW3": {
+   "edge": "bottom",
+   "gap_mil": -28.98,
+   "bbox": [
+    884.65,
+    -33.98,
+    1215.35,
+    206.93
+   ]
+  },
+  "J1": {
+   "edge": "bottom",
+   "gap_mil": -18.87,
+   "bbox": [
+    466.1,
+    -23.87,
+    853.9,
+    292.16
+   ]
+  }
+ },
+ "boardBBox": [
+  -305,
+  -5,
+  1505,
+  2855
+ ],
+ "marks": {
+  "stringsOnBoard": 2,
+  "onLayer": 2,
+  "items": {
+   "+": {
+    "pad": "1",
+    "net": "BAT",
+    "at": [
+     1455,
+     839.4
+    ],
+    "toPad_mm": 2.92,
+    "toOtherPad_mm": 3.54,
+    "found": 1
+   },
+   "-": {
+    "pad": "2",
+    "net": "BAT_N",
+    "at": [
+     1455,
+     760.6
+    ],
+    "toPad_mm": 2.92,
+    "toOtherPad_mm": 3.54,
+    "found": 1
+   }
+  }
+ },
+ "tooThinSegments": 0,
+ "problemCount": 0,
+ "pass": true
+}

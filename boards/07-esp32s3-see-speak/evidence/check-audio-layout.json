@@ -1,0 +1,164 @@
+{
+ "problems": [],
+ "micPort_mil": [
+  1370,
+  2627.8
+ ],
+ "micToAmp_mm": 17.75,
+ "micToConnector_mm": 23.6,
+ "spkSegmentsPerNet": {
+  "SPK_N": 8,
+  "SPK_P": 9
+ },
+ "spkWidths": {
+  "SPK_N@10": 3,
+  "SPK_N@20": 5,
+  "SPK_P@10": 3,
+  "SPK_P@20": 6
+ },
+ "spkWideSegments": 11,
+ "spkArcs": 0,
+ "spkThinOutsideNeck": 0,
+ "spkThin": [],
+ "spkTrackToMic_mm": 17.08,
+ "micFootprint": {
+  "name": "MIC-SMD_SPH0655LM4H-1-8",
+  "uuid": "a8d6f14b95f71fbc",
+  "libraryUuid": "95eaea3d8837aa695795590c634d0d0890599d38ff8c7f0e8ac2e7386fbf23c7"
+ },
+ "footprintTransformCheck_mil": 0.05,
+ "holesFound": [
+  {
+   "kind": "封装自带挖孔",
+   "x": 1370,
+   "y": 2627.78,
+   "hole": [
+    "ROUND",
+    25.59
+   ],
+   "plated": false
+  }
+ ],
+ "holeOffset_mil": 0.02,
+ "holeDiameter_mil": 25.59,
+ "holeKind": "封装自带挖孔",
+ "holePadSize_mil": 0,
+ "poured": {
+  "pieces": 2,
+  "rings": 50,
+  "unknownTokens": 0,
+  "coordScale": 10,
+  "coordScaleRaw": 10.216,
+  "sanityPointsInCopperElsewhere": {
+   "top": 385,
+   "bottom": 541
+  },
+  "sanityPointsPerLayer": 625
+ },
+ "noCopperRadius_mil": 16.8,
+ "copperInHole": 0,
+ "copperInHoleHits": [],
+ "controlHitsAtAmpPad": 6,
+ "controlPad": "U8.17",
+ "micRingPieceDistance_mil": [
+  26.08,
+  26.1,
+  26.12,
+  26.1
+ ],
+ "caps_mm": {
+  "C25→U9.5": 2.53,
+  "C24→U8.7": 1.99,
+  "C23→U8.8": 3.91
+ },
+ "maxCapDistance_mm": 3.91,
+ "regions": [
+  {
+   "layer": 1,
+   "rules": [
+    5
+   ]
+  },
+  {
+   "layer": 2,
+   "rules": [
+    5
+   ]
+  },
+  {
+   "layer": 1,
+   "rules": [
+    5
+   ]
+  },
+  {
+   "layer": 2,
+   "rules": [
+    5
+   ]
+  },
+  {
+   "layer": 1,
+   "rules": [
+    5
+   ]
+  },
+  {
+   "layer": 2,
+   "rules": [
+    5
+   ]
+  },
+  {
+   "layer": 1,
+   "rules": [
+    5
+   ]
+  },
+  {
+   "layer": 2,
+   "rules": [
+    5
+   ]
+  },
+  {
+   "layer": 1,
+   "rules": [
+    5
+   ]
+  },
+  {
+   "layer": 2,
+   "rules": [
+    5,
+    7
+   ]
+  },
+  {
+   "layer": 1,
+   "rules": [
+    5
+   ]
+  },
+  {
+   "layer": 1,
+   "rules": [
+    5
+   ]
+  },
+  {
+   "layer": 2,
+   "rules": [
+    5
+   ]
+  },
+  {
+   "layer": 2,
+   "rules": [
+    5
+   ]
+  }
+ ],
+ "problemCount": 0,
+ "pass": true
+}

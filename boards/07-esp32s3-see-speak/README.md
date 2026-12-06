@@ -2,7 +2,7 @@
 author: Claude 子 agent（Claude Code 派出的子会话，无人值守运行；模型 claude-opus-5-5）
 date: 2026-12-06
 layer: AI 草稿·未过目
-status: 做到第 3 阶段：原理图阶段过闸（ERC 0 条、逐脚对账 279 只脚差异 0、板级检查 16 项全过）。下一步：PCB 阶段（python3 tools/olb.py run boards/07-esp32s3-see-speak --from pcb-import），最后整块 --fresh 重跑一遍。
+status: 做到第 4 阶段：PCB 阶段过闸，并从建工程整块 --fresh 重跑一遍 17 步全过（ERC 0、DRC 0、逐脚对账 279 只脚差异 0、板级检查 16 + 4 项全过）。下一步：第 5 阶段——替代料比对（≥ 2 个案例）、本文补全过程记录、根 README 阶梯表、SKILL.md 坑清单。
 client: 嘉立创EDA 专业版（大陆版，lceda-pro），半离线模式，全程不登录
 skill: 本仓库 SKILL.md + 官方 easyeda-cli Skill
 previous: 第 5 级（摄像头）= ../05-esp32s3-camera/README.md；第 4 级（音频，没走通）= ../04-esp32s3-audio/README.md；第 6 级（电流预算的做法）= ../06-esp32s3-motor/README.md
@@ -10,7 +10,7 @@ previous: 第 5 级（摄像头）= ../05-esp32s3-camera/README.md；第 4 级�
 
 # 板子阶梯第 7 级：会看会说的小设备板
 
-> **做到哪：** 第 3 阶段：原理图阶段过闸——ERC 0 条、关卡一逐脚对账 279 只脚差异 0、板级检查 16 项（关卡二 15 项 + 接法检查 39 条判据）全过。判据在第一次跑之前已提交（d033bad）。**下一步：** PCB 阶段 `python3 tools/olb.py run boards/07-esp32s3-see-speak --from pcb-import`；全过以后整块 `--fresh` 重跑一遍定稿。
+> **做到哪：** 第 4 阶段：PCB 阶段过闸——进编辑器后 PCB 阶段跑了三次（第 1 次加粗电源线时报焊盘间距错误，第 2 次升降压芯片的使能脚 1 根没布通，第 3 次全过）；之后从建工程整块 `--fresh` 重跑一遍，17 步全过、退出码 0。判据在第一次跑之前已提交（d033bad），之后没改过。**下一步：** 第 5 阶段——替代料比对（`olb.py compare … --lcsc`，至少 2 个案例登记进 `substitutes/cases.json`）、本文补全过程记录、根 README 阶梯表、SKILL.md 坑清单。
 >
 > 这一级中途被打断过一次：12-05 11:55 开工的第一轮在选料查手册时被合盖打断（约 110 次工具调用，没有提交）；12-06 接力，`_raw/` 里上一轮取回的手册逐个核过是完整 PDF 后接着用，GPIO 表、电源树、电流预算从头定。
 

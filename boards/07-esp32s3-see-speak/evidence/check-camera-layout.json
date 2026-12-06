@@ -1,0 +1,61 @@
+{
+ "problems": [],
+ "connRotation": -90.00000000000001,
+ "openingDir": [
+  -1,
+  0
+ ],
+ "boardOutline_mil": [
+  -305,
+  -5,
+  1505,
+  2855
+ ],
+ "connBBox_mil": [
+  -305.02,
+  2047.33,
+  -42.32,
+  2712.67
+ ],
+ "edge": "left",
+ "edgeGap_mil": -0.02,
+ "openingAngle_deg": 0,
+ "pin1_mil": [
+  -72.8,
+  2606.4
+ ],
+ "pinLast_mil": [
+  -72.8,
+  2153.6
+ ],
+ "partsInFrontOfOpening": [],
+ "capDistance_mm": {
+  "CAM_AVDD": "C10 4.15",
+  "CAM_DVDD": "C12 4.16",
+  "CAM_DOVDD": "C9 4.42"
+ },
+ "netLength_mm": {
+  "CAM_XCLK": 12.82,
+  "CAM_PCLK": 24.46
+ },
+ "netPads": {
+  "CAM_XCLK": [
+   "J2.13",
+   "U2.8"
+  ],
+  "CAM_PCLK": [
+   "J2.17",
+   "U2.21"
+  ]
+ },
+ "netVias": {
+  "CAM_XCLK": 2,
+  "CAM_PCLK": 2
+ },
+ "referenceLength_mm": {
+  "USB_DP": 46.08,
+  "CAM_SIOD": 20.05
+ },
+ "problemCount": 0,
+ "pass": true
+}
