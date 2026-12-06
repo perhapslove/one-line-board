@@ -2,8 +2,8 @@
   "name": "ESP32-S3会看会说小设备板",
   "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
   "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
-  "created_at": "2026-12-06 12:12:23",
-  "updated_at": "2026-12-06 12:12:23",
+  "created_at": "2026-12-06 12:17:53",
+  "updated_at": "2026-12-06 12:17:53",
   "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
   "content": "板子阶梯第 7 级：ESP32-S3 模组 + 24 脚 DVP 摄像头排线座 + PDM 数字麦克风 + MAX98357A I2S 功放和喇叭插座 + BQ24074 单节锂电充电和电源路径 + DW01A/FS8205A 电池保护 + TPS63020 升降压出 3.3 V + USB Type-C；电池独立工作，插 USB 时边用边充",
   "archive": false,
@@ -19,42 +19,42 @@
   "format": "folder",
   "profile": {
     "boards": {
-      "c055ecaa5e973e48": {
-        "uuid": "c055ecaa5e973e48",
+      "7e71936e139f9f85": {
+        "uuid": "7e71936e139f9f85",
         "title": "Board1",
         "zIndex": 1
       }
     },
     "schematics": {
-      "c7b394e24f626534": {
-        "uuid": "c7b394e24f626534",
+      "f73fcc64194e72d1": {
+        "uuid": "f73fcc64194e72d1",
         "name": "Schematic1",
-        "board": "c055ecaa5e973e48",
+        "board": "7e71936e139f9f85",
         "source": "",
-        "version": "1796530372400",
-        "updateTime": 1796530372400
+        "version": "1796530701266",
+        "updateTime": 1796530701266
       }
     },
     "sheets": {
-      "7d9af0388139a005": {
-        "uuid": "7d9af0388139a005",
+      "8dba9009b2373609": {
+        "uuid": "8dba9009b2373609",
         "title": "P1",
-        "schematic_uuid": "c7b394e24f626534",
+        "schematic_uuid": "f73fcc64194e72d1",
         "zIndex": 1,
         "source": "",
-        "version": "1796530372400",
-        "updateTime": 1796530372400
+        "version": "1796530701266",
+        "updateTime": 1796530701266
       }
     },
     "pcbs": {
-      "11df002453f194e6": {
-        "uuid": "11df002453f194e6",
+      "e8af096cd204f069": {
+        "uuid": "e8af096cd204f069",
         "title": "PCB1",
-        "board": "c055ecaa5e973e48",
+        "board": "7e71936e139f9f85",
         "parent_uuid": "",
         "source": "",
-        "version": "1796530403955",
-        "updateTime": 1796530403955
+        "version": "1796530735202",
+        "updateTime": 1796530735202
       }
     },
     "panels": {},

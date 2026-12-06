@@ -7,8 +7,8 @@
   "mode": "HALF_OFFLINE"
  },
  "lastRun": {
-  "started": "2026-12-06T12:12:18",
-  "finished": "2026-12-06T12:14:13",
+  "started": "2026-12-06T12:17:48",
+  "finished": "2026-12-06T12:19:45",
   "steps": [
    "detect",
    "project",
@@ -72,14 +72,14 @@
    "note": "",
    "why": "",
    "seconds": 1.1,
-   "time": "2026-12-06T12:12:20"
+   "time": "2026-12-06T12:17:49"
   },
   {
    "step": "project",
    "title": "建工程",
    "ok": true,
    "numbers": {
-    "previousProjectMovedTo": "_raw/project-prev-20261206-121220",
+    "previousProjectMovedTo": "_raw/project-prev-20261206-121749",
     "created": true,
     "attempts": 1,
     "waitedForDefaultBoard_s": 1,
@@ -98,8 +98,8 @@
    ],
    "note": "",
    "why": "",
-   "seconds": 11.3,
-   "time": "2026-12-06T12:12:31"
+   "seconds": 11.2,
+   "time": "2026-12-06T12:18:00"
   },
   {
    "step": "place",
@@ -117,8 +117,8 @@
    ],
    "note": "",
    "why": "",
-   "seconds": 20.4,
-   "time": "2026-12-06T12:12:51"
+   "seconds": 19.8,
+   "time": "2026-12-06T12:18:20"
   },
   {
    "step": "wire",
@@ -136,8 +136,8 @@
    ],
    "note": "",
    "why": "",
-   "seconds": 1.1,
-   "time": "2026-12-06T12:12:52"
+   "seconds": 1.2,
+   "time": "2026-12-06T12:18:21"
   },
   {
    "step": "erc",
@@ -154,7 +154,7 @@
    "note": "",
    "why": "",
    "seconds": 1.2,
-   "time": "2026-12-06T12:12:54"
+   "time": "2026-12-06T12:18:22"
   },
   {
    "step": "gate1",
@@ -177,7 +177,7 @@
    "note": "",
    "why": "",
    "seconds": 0.8,
-   "time": "2026-12-06T12:12:54"
+   "time": "2026-12-06T12:18:23"
   },
   {
    "step": "checks-sch",
@@ -223,7 +223,7 @@
    "note": "",
    "why": "",
    "seconds": 0.4,
-   "time": "2026-12-06T12:12:55"
+   "time": "2026-12-06T12:18:24"
   },
   {
    "step": "pcb-import",
@@ -240,7 +240,7 @@
    "note": "",
    "why": "",
    "seconds": 3.3,
-   "time": "2026-12-06T12:12:58"
+   "time": "2026-12-06T12:18:27"
   },
   {
    "step": "pcb-place",
@@ -274,7 +274,7 @@
    "note": "",
    "why": "",
    "seconds": 2.2,
-   "time": "2026-12-06T12:13:00"
+   "time": "2026-12-06T12:18:29"
   },
   {
    "step": "route",
@@ -301,7 +301,7 @@
    "note": "",
    "why": "",
    "seconds": 5.3,
-   "time": "2026-12-06T12:13:05"
+   "time": "2026-12-06T12:18:35"
   },
   {
    "step": "widen",
@@ -328,8 +328,8 @@
    ],
    "note": "",
    "why": "",
-   "seconds": 10.3,
-   "time": "2026-12-06T12:13:16"
+   "seconds": 12.4,
+   "time": "2026-12-06T12:18:47"
   },
   {
    "step": "pour",
@@ -352,7 +352,7 @@
    "note": "",
    "why": "",
    "seconds": 2.3,
-   "time": "2026-12-06T12:13:18"
+   "time": "2026-12-06T12:18:49"
   },
   {
    "step": "route-gnd",
@@ -373,8 +373,8 @@
    ],
    "note": "",
    "why": "",
-   "seconds": 6.3,
-   "time": "2026-12-06T12:13:24"
+   "seconds": 6.4,
+   "time": "2026-12-06T12:18:56"
   },
   {
    "step": "drc",
@@ -395,8 +395,8 @@
    ],
    "note": "",
    "why": "",
-   "seconds": 11.6,
-   "time": "2026-12-06T12:13:36"
+   "seconds": 11.8,
+   "time": "2026-12-06T12:19:07"
   },
   {
    "step": "checks-pcb",
@@ -701,7 +701,7 @@
    "note": "",
    "why": "",
    "seconds": 2.1,
-   "time": "2026-12-06T12:13:38"
+   "time": "2026-12-06T12:19:09"
   },
   {
    "step": "export",
@@ -734,8 +734,8 @@
    ],
    "note": "",
    "why": "",
-   "seconds": 10.1,
-   "time": "2026-12-06T12:13:48"
+   "seconds": 10.5,
+   "time": "2026-12-06T12:19:20"
   },
   {
    "step": "shots",
@@ -755,7 +755,7 @@
    "note": "",
    "why": "",
    "seconds": 23.1,
-   "time": "2026-12-06T12:14:11"
+   "time": "2026-12-06T12:19:43"
   }
  ]
 }

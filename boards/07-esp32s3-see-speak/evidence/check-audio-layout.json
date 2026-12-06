@@ -23,7 +23,7 @@
  "spkTrackToMic_mm": 17.08,
  "micFootprint": {
   "name": "MIC-SMD_SPH0655LM4H-1-8",
-  "uuid": "a8d6f14b95f71fbc",
+  "uuid": "4b26f488f772618f",
   "libraryUuid": "95eaea3d8837aa695795590c634d0d0890599d38ff8c7f0e8ac2e7386fbf23c7"
  },
  "footprintTransformCheck_mil": 0.05,
