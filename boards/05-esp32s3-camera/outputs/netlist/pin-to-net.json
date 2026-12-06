@@ -988,27 +988,27 @@
   }
  },
  "U4": {
-  "device": "ME6211C15M5G-N",
-  "lcsc": "C53100",
+  "device": "LP5907MFX-1.5/NOPB",
+  "lcsc": "C133570",
   "pins": {
    "1": {
-    "name": "VIN",
+    "name": "IN",
     "net": "VBUS"
    },
    "2": {
-    "name": "VSS",
+    "name": "GND",
     "net": "GND"
    },
    "3": {
-    "name": "CE",
+    "name": "EN",
     "net": "VBUS"
    },
    "4": {
-    "name": "NC",
+    "name": "N/C",
     "net": ""
    },
    "5": {
-    "name": "VOUT",
+    "name": "OUT",
     "net": "CAM_DVDD"
    }
   }

@@ -4,7 +4,7 @@
   "components": {
     "gge6": {
       "props": {
-        "Footprint": "9c36590d85adf635",
+        "Footprint": "283f3f9db3f384ef",
         "Designator": "C1",
         "LCSC Part Name": "10uF ±10% 25V",
         "Supplier Part": "C15850",
@@ -30,7 +30,7 @@
         "Channel ID": "$1I6",
         "DeviceName": "CL21A106KAYNNNE_C15850",
         "FootprintName": "C0805",
-        "Device": "243dbed6c598c46d",
+        "Device": "e4b693a0e7a1a122",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -58,7 +58,7 @@
     },
     "gge8": {
       "props": {
-        "Footprint": "9c36590d85adf635",
+        "Footprint": "283f3f9db3f384ef",
         "Designator": "C2",
         "LCSC Part Name": "10uF ±10% 25V",
         "Supplier Part": "C15850",
@@ -84,7 +84,7 @@
         "Channel ID": "$1I8",
         "DeviceName": "CL21A106KAYNNNE_C15850",
         "FootprintName": "C0805",
-        "Device": "243dbed6c598c46d",
+        "Device": "e4b693a0e7a1a122",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -112,7 +112,7 @@
     },
     "gge9": {
       "props": {
-        "Footprint": "9c36590d85adf635",
+        "Footprint": "283f3f9db3f384ef",
         "Designator": "C3",
         "LCSC Part Name": "22uF ±20% 25V",
         "Supplier Part": "C45783",
@@ -138,7 +138,7 @@
         "Channel ID": "$1I9",
         "DeviceName": "CL21A226MAQNNNE",
         "FootprintName": "C0805",
-        "Device": "700792e6c45b154b",
+        "Device": "723affaa2a69a3d5",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -166,7 +166,7 @@
     },
     "gge10": {
       "props": {
-        "Footprint": "9c36590d85adf635",
+        "Footprint": "283f3f9db3f384ef",
         "Designator": "C4",
         "LCSC Part Name": "100nF ±10% 50V",
         "Supplier Part": "C1711",
@@ -192,7 +192,7 @@
         "Channel ID": "$1I10",
         "DeviceName": "CL21B104KBCNNNC",
         "FootprintName": "C0805",
-        "Device": "f81e3cd8eca4647c",
+        "Device": "8c5346b3e902b61b",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -220,7 +220,7 @@
     },
     "gge20": {
       "props": {
-        "Footprint": "9c36590d85adf635",
+        "Footprint": "283f3f9db3f384ef",
         "Designator": "C5",
         "LCSC Part Name": "1uF ±10% 50V",
         "Supplier Part": "C28323",
@@ -246,7 +246,7 @@
         "Channel ID": "$1I20",
         "DeviceName": "CL21B105KBFNNNE",
         "FootprintName": "C0805",
-        "Device": "c5acf3f7de41b7b8",
+        "Device": "feaa837f927cda7f",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -274,7 +274,7 @@
     },
     "gge25": {
       "props": {
-        "Footprint": "9c36590d85adf635",
+        "Footprint": "283f3f9db3f384ef",
         "Designator": "C6",
         "LCSC Part Name": "4.7uF ±10% 25V",
         "Supplier Part": "C1779",
@@ -300,7 +300,7 @@
         "Channel ID": "$1I25",
         "DeviceName": "CL21A475KAQNNNE",
         "FootprintName": "C0805",
-        "Device": "2c23e4809642851b",
+        "Device": "3a0acac42c913615",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -328,7 +328,7 @@
     },
     "gge33": {
       "props": {
-        "Footprint": "9c36590d85adf635",
+        "Footprint": "283f3f9db3f384ef",
         "Designator": "C7",
         "LCSC Part Name": "4.7uF ±10% 25V",
         "Supplier Part": "C1779",
@@ -354,7 +354,7 @@
         "Channel ID": "$1I33",
         "DeviceName": "CL21A475KAQNNNE",
         "FootprintName": "C0805",
-        "Device": "2c23e4809642851b",
+        "Device": "3a0acac42c913615",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -382,7 +382,7 @@
     },
     "gge26": {
       "props": {
-        "Footprint": "9c36590d85adf635",
+        "Footprint": "283f3f9db3f384ef",
         "Designator": "C8",
         "LCSC Part Name": "4.7uF ±10% 25V",
         "Supplier Part": "C1779",
@@ -408,7 +408,7 @@
         "Channel ID": "$1I26",
         "DeviceName": "CL21A475KAQNNNE",
         "FootprintName": "C0805",
-        "Device": "2c23e4809642851b",
+        "Device": "3a0acac42c913615",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -436,7 +436,7 @@
     },
     "gge27": {
       "props": {
-        "Footprint": "9c36590d85adf635",
+        "Footprint": "283f3f9db3f384ef",
         "Designator": "C9",
         "LCSC Part Name": "100nF ±10% 50V",
         "Supplier Part": "C1711",
@@ -462,7 +462,7 @@
         "Channel ID": "$1I27",
         "DeviceName": "CL21B104KBCNNNC",
         "FootprintName": "C0805",
-        "Device": "f81e3cd8eca4647c",
+        "Device": "8c5346b3e902b61b",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -490,7 +490,7 @@
     },
     "gge29": {
       "props": {
-        "Footprint": "9c36590d85adf635",
+        "Footprint": "283f3f9db3f384ef",
         "Designator": "C10",
         "LCSC Part Name": "4.7uF ±10% 25V",
         "Supplier Part": "C1779",
@@ -516,7 +516,7 @@
         "Channel ID": "$1I29",
         "DeviceName": "CL21A475KAQNNNE",
         "FootprintName": "C0805",
-        "Device": "2c23e4809642851b",
+        "Device": "3a0acac42c913615",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -544,7 +544,7 @@
     },
     "gge34": {
       "props": {
-        "Footprint": "9c36590d85adf635",
+        "Footprint": "283f3f9db3f384ef",
         "Designator": "C11",
         "LCSC Part Name": "4.7uF ±10% 25V",
         "Supplier Part": "C1779",
@@ -570,7 +570,7 @@
         "Channel ID": "$1I34",
         "DeviceName": "CL21A475KAQNNNE",
         "FootprintName": "C0805",
-        "Device": "2c23e4809642851b",
+        "Device": "3a0acac42c913615",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -598,7 +598,7 @@
     },
     "gge35": {
       "props": {
-        "Footprint": "9c36590d85adf635",
+        "Footprint": "283f3f9db3f384ef",
         "Designator": "C12",
         "LCSC Part Name": "100nF ±10% 50V",
         "Supplier Part": "C1711",
@@ -624,7 +624,7 @@
         "Channel ID": "$1I35",
         "DeviceName": "CL21B104KBCNNNC",
         "FootprintName": "C0805",
-        "Device": "f81e3cd8eca4647c",
+        "Device": "8c5346b3e902b61b",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -652,7 +652,7 @@
     },
     "gge16": {
       "props": {
-        "Footprint": "2f6917b6d7844804",
+        "Footprint": "e6d510333f4eb6d2",
         "Designator": "H1",
         "LCSC Part Name": "1x20P 间距:2.54mm 方针 直插",
         "Supplier Part": "C22465880",
@@ -687,7 +687,7 @@
         "Channel ID": "$1I16",
         "DeviceName": "PZ254V-11-20P",
         "FootprintName": "HDR-TH_20P-P2.54-V-M-4",
-        "Device": "951451cdc6938d72",
+        "Device": "11344db9384c6ab2",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -841,7 +841,7 @@
     },
     "gge17": {
       "props": {
-        "Footprint": "2f6917b6d7844804",
+        "Footprint": "e6d510333f4eb6d2",
         "Designator": "H2",
         "LCSC Part Name": "1x20P 间距:2.54mm 方针 直插",
         "Supplier Part": "C22465880",
@@ -876,7 +876,7 @@
         "Channel ID": "$1I17",
         "DeviceName": "PZ254V-11-20P",
         "FootprintName": "HDR-TH_20P-P2.54-V-M-4",
-        "Device": "951451cdc6938d72",
+        "Device": "11344db9384c6ab2",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -1032,7 +1032,7 @@
       "props": {
         "Name": "TYPE-C 16PIN 2MD(073)",
         "Designator": "J1",
-        "Footprint": "5965f9bf4f790298",
+        "Footprint": "4886cc11b1b49733",
         "LCSC Part Name": "Type-C 母 卧贴",
         "Supplier Part": "C2765186",
         "Manufacturer": "SHOU HAN(首韩)",
@@ -1066,7 +1066,7 @@
         "Channel ID": "$1I1",
         "DeviceName": "TYPE-C 16PIN 2MD(073)",
         "FootprintName": "USB-C-SMD_TYPE-C-16PIN-2MD-073",
-        "Device": "e53bb142c0521eab",
+        "Device": "bed230f86033bed0",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -1178,7 +1178,7 @@
     },
     "gge23": {
       "props": {
-        "Footprint": "02ab05b699275147",
+        "Footprint": "15ecdffc6c7d4a75",
         "Designator": "J2",
         "LCSC Part Name": "间距:0.5mm P数:24P 翻盖式 下接",
         "Supplier Part": "C262669",
@@ -1207,7 +1207,7 @@
         "Channel ID": "$1I23",
         "DeviceName": "AFC01-S24FCA-00",
         "FootprintName": "FPC-SMD_24P-P0.50_AFC01-S24FCA-00",
-        "Device": "fa227bc805cfb74f",
+        "Device": "6576c2a9118199de",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -1403,7 +1403,7 @@
     },
     "gge12": {
       "props": {
-        "Footprint": "e6e57a0ff77eec8e",
+        "Footprint": "7c92103a34ace0a6",
         "Designator": "LED1",
         "LCSC Part Name": "0805 翠绿 高亮",
         "Supplier Part": "C2297",
@@ -1439,7 +1439,7 @@
         "Channel ID": "$1I12",
         "DeviceName": "KT-0805G",
         "FootprintName": "LED0805-R-RD",
-        "Device": "e9812ef5becd9e56",
+        "Device": "a087a1cf866495e1",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -1467,7 +1467,7 @@
     },
     "gge14": {
       "props": {
-        "Footprint": "e6e57a0ff77eec8e",
+        "Footprint": "7c92103a34ace0a6",
         "Designator": "LED2",
         "LCSC Part Name": "0805 红灯 高亮",
         "Supplier Part": "C2295",
@@ -1489,7 +1489,7 @@
         "Channel ID": "$1I14",
         "DeviceName": "KT-0805R",
         "FootprintName": "LED0805-R-RD",
-        "Device": "5e0e1b38511886fa",
+        "Device": "4d947492ed68f858",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -1519,7 +1519,7 @@
       "props": {
         "Name": "5.1kΩ",
         "Designator": "R1",
-        "Footprint": "026e3572207da9d9",
+        "Footprint": "4b384ed8b8b7114c",
         "LCSC Part Name": "厚膜电阻 5.1kΩ ±1%",
         "Supplier Part": "C27834",
         "Manufacturer": "UNI-ROYAL(厚声)",
@@ -1546,7 +1546,7 @@
         "Channel ID": "$1I2",
         "DeviceName": "0805W8F5101T5E",
         "FootprintName": "R0805",
-        "Device": "9e801b19824dcbaf",
+        "Device": "b00d2d254c0a1ed4",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -1576,7 +1576,7 @@
       "props": {
         "Name": "5.1kΩ",
         "Designator": "R2",
-        "Footprint": "026e3572207da9d9",
+        "Footprint": "4b384ed8b8b7114c",
         "LCSC Part Name": "厚膜电阻 5.1kΩ ±1%",
         "Supplier Part": "C27834",
         "Manufacturer": "UNI-ROYAL(厚声)",
@@ -1603,7 +1603,7 @@
         "Channel ID": "$1I3",
         "DeviceName": "0805W8F5101T5E",
         "FootprintName": "R0805",
-        "Device": "9e801b19824dcbaf",
+        "Device": "b00d2d254c0a1ed4",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -1633,7 +1633,7 @@
       "props": {
         "Name": "22Ω",
         "Designator": "R3",
-        "Footprint": "026e3572207da9d9",
+        "Footprint": "4b384ed8b8b7114c",
         "LCSC Part Name": "厚膜电阻 22Ω ±1%",
         "Supplier Part": "C17561",
         "Manufacturer": "UNI-ROYAL(厚声)",
@@ -1660,7 +1660,7 @@
         "Channel ID": "$1I4",
         "DeviceName": "0805W8F220JT5E",
         "FootprintName": "R0805",
-        "Device": "79886fd7dab19800",
+        "Device": "405e3c8e05be14a4",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -1690,7 +1690,7 @@
       "props": {
         "Name": "22Ω",
         "Designator": "R4",
-        "Footprint": "026e3572207da9d9",
+        "Footprint": "4b384ed8b8b7114c",
         "LCSC Part Name": "厚膜电阻 22Ω ±1%",
         "Supplier Part": "C17561",
         "Manufacturer": "UNI-ROYAL(厚声)",
@@ -1717,7 +1717,7 @@
         "Channel ID": "$1I5",
         "DeviceName": "0805W8F220JT5E",
         "FootprintName": "R0805",
-        "Device": "79886fd7dab19800",
+        "Device": "405e3c8e05be14a4",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -1747,7 +1747,7 @@
       "props": {
         "Name": "10kΩ",
         "Designator": "R5",
-        "Footprint": "026e3572207da9d9",
+        "Footprint": "4b384ed8b8b7114c",
         "LCSC Part Name": "厚膜电阻 10kΩ ±1%",
         "Supplier Part": "C17414",
         "Manufacturer": "UNI-ROYAL(厚声)",
@@ -1774,7 +1774,7 @@
         "Channel ID": "$1I19",
         "DeviceName": "0805W8F1002T5E_C17414",
         "FootprintName": "R0805",
-        "Device": "cad1fc49615cabb5",
+        "Device": "9fa2ebe37ee22577",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -1804,7 +1804,7 @@
       "props": {
         "Name": "10kΩ",
         "Designator": "R6",
-        "Footprint": "026e3572207da9d9",
+        "Footprint": "4b384ed8b8b7114c",
         "LCSC Part Name": "厚膜电阻 10kΩ ±1%",
         "Supplier Part": "C17414",
         "Manufacturer": "UNI-ROYAL(厚声)",
@@ -1831,7 +1831,7 @@
         "Channel ID": "$1I22",
         "DeviceName": "0805W8F1002T5E_C17414",
         "FootprintName": "R0805",
-        "Device": "cad1fc49615cabb5",
+        "Device": "9fa2ebe37ee22577",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -1861,7 +1861,7 @@
       "props": {
         "Name": "1kΩ",
         "Designator": "R7",
-        "Footprint": "026e3572207da9d9",
+        "Footprint": "4b384ed8b8b7114c",
         "LCSC Part Name": "1kΩ ±1% 125mW 厚膜电阻",
         "Supplier Part": "C17513",
         "Manufacturer": "UNI-ROYAL(厚声)",
@@ -1888,7 +1888,7 @@
         "Channel ID": "$1I11",
         "DeviceName": "0805W8F1001T5E",
         "FootprintName": "R0805",
-        "Device": "278deae086f78619",
+        "Device": "830ed78da0e455ea",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -1918,7 +1918,7 @@
       "props": {
         "Name": "1kΩ",
         "Designator": "R8",
-        "Footprint": "026e3572207da9d9",
+        "Footprint": "4b384ed8b8b7114c",
         "LCSC Part Name": "1kΩ ±1% 125mW 厚膜电阻",
         "Supplier Part": "C17513",
         "Manufacturer": "UNI-ROYAL(厚声)",
@@ -1945,7 +1945,7 @@
         "Channel ID": "$1I13",
         "DeviceName": "0805W8F1001T5E",
         "FootprintName": "R0805",
-        "Device": "278deae086f78619",
+        "Device": "830ed78da0e455ea",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -1975,7 +1975,7 @@
       "props": {
         "Name": "4.7Ω",
         "Designator": "R9",
-        "Footprint": "026e3572207da9d9",
+        "Footprint": "4b384ed8b8b7114c",
         "LCSC Part Name": "4.7Ω ±5% 125mW 厚膜电阻",
         "Supplier Part": "C25316",
         "Manufacturer": "UNI-ROYAL(厚声)",
@@ -2002,7 +2002,7 @@
         "Channel ID": "$1I28",
         "DeviceName": "0805W8J047JT5E",
         "FootprintName": "R0805",
-        "Device": "b146ec0b162a449a",
+        "Device": "8af5086ecf259119",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -2032,7 +2032,7 @@
       "props": {
         "Name": "4.7kΩ",
         "Designator": "R12",
-        "Footprint": "026e3572207da9d9",
+        "Footprint": "4b384ed8b8b7114c",
         "LCSC Part Name": "4.7kΩ ±1% 125mW 厚膜电阻",
         "Supplier Part": "C17673",
         "Manufacturer": "UNI-ROYAL(厚声)",
@@ -2059,7 +2059,7 @@
         "Channel ID": "$1I36",
         "DeviceName": "0805W8F4701T5E",
         "FootprintName": "R0805",
-        "Device": "a7005eb3ece2c6f4",
+        "Device": "eddf69e5169eff43",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -2089,7 +2089,7 @@
       "props": {
         "Name": "4.7kΩ",
         "Designator": "R13",
-        "Footprint": "026e3572207da9d9",
+        "Footprint": "4b384ed8b8b7114c",
         "LCSC Part Name": "4.7kΩ ±1% 125mW 厚膜电阻",
         "Supplier Part": "C17673",
         "Manufacturer": "UNI-ROYAL(厚声)",
@@ -2116,7 +2116,7 @@
         "Channel ID": "$1I37",
         "DeviceName": "0805W8F4701T5E",
         "FootprintName": "R0805",
-        "Device": "a7005eb3ece2c6f4",
+        "Device": "eddf69e5169eff43",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -2146,7 +2146,7 @@
       "props": {
         "Name": "10kΩ",
         "Designator": "R14",
-        "Footprint": "026e3572207da9d9",
+        "Footprint": "4b384ed8b8b7114c",
         "LCSC Part Name": "厚膜电阻 10kΩ ±1%",
         "Supplier Part": "C17414",
         "Manufacturer": "UNI-ROYAL(厚声)",
@@ -2173,7 +2173,7 @@
         "Channel ID": "$1I30",
         "DeviceName": "0805W8F1002T5E_C17414",
         "FootprintName": "R0805",
-        "Device": "cad1fc49615cabb5",
+        "Device": "9fa2ebe37ee22577",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -2203,7 +2203,7 @@
       "props": {
         "Name": "10kΩ",
         "Designator": "R15",
-        "Footprint": "026e3572207da9d9",
+        "Footprint": "4b384ed8b8b7114c",
         "LCSC Part Name": "厚膜电阻 10kΩ ±1%",
         "Supplier Part": "C17414",
         "Manufacturer": "UNI-ROYAL(厚声)",
@@ -2230,7 +2230,7 @@
         "Channel ID": "$1I31",
         "DeviceName": "0805W8F1002T5E_C17414",
         "FootprintName": "R0805",
-        "Device": "cad1fc49615cabb5",
+        "Device": "9fa2ebe37ee22577",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -2258,7 +2258,7 @@
     },
     "gge18": {
       "props": {
-        "Footprint": "214c70219247b1e7",
+        "Footprint": "04087296d251839f",
         "Designator": "SW1",
         "LCSC Part Name": "5.1*5.1*1.5mm 立贴 轻触开关",
         "Supplier Part": "C318884",
@@ -2294,7 +2294,7 @@
         "Channel ID": "$1I18",
         "DeviceName": "TS-1187A-B-A-B",
         "FootprintName": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
-        "Device": "6eb77fc5e1fdde54",
+        "Device": "0afffb56a7e8497a",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -2336,7 +2336,7 @@
     },
     "gge21": {
       "props": {
-        "Footprint": "214c70219247b1e7",
+        "Footprint": "04087296d251839f",
         "Designator": "SW2",
         "LCSC Part Name": "5.1*5.1*1.5mm 立贴 轻触开关",
         "Supplier Part": "C318884",
@@ -2372,7 +2372,7 @@
         "Channel ID": "$1I21",
         "DeviceName": "TS-1187A-B-A-B",
         "FootprintName": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
-        "Device": "6eb77fc5e1fdde54",
+        "Device": "0afffb56a7e8497a",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -2414,7 +2414,7 @@
     },
     "gge7": {
       "props": {
-        "Footprint": "e90f20bd2c8b58c0",
+        "Footprint": "2131e64dc5168be9",
         "Designator": "U1",
         "LCSC Part Name": "3.3V 600mA 6V",
         "Supplier Part": "C51118",
@@ -2448,7 +2448,7 @@
         "Channel ID": "$1I7",
         "DeviceName": "AP2112K-3.3TRG1",
         "FootprintName": "SOT-25-5_L2.9-W1.6-P0.95-LS2.8-BL",
-        "Device": "a8330e3e5ee96917",
+        "Device": "6ec90e83e3082248",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -2497,7 +2497,7 @@
     },
     "gge15": {
       "props": {
-        "Footprint": "d06226cc6dfacd17",
+        "Footprint": "a2891dd3e5e74bd1",
         "Designator": "U2",
         "LCSC Part Name": "不带固件 不带固件 通用型Wi-Fi+低功耗蓝牙MCU模组",
         "Supplier Part": "C2913204",
@@ -2530,7 +2530,7 @@
         "Channel ID": "$1I15",
         "DeviceName": "ESP32-S3-WROOM-1-N8R2",
         "FootprintName": "WIRELM-SMD_ESP32-S3-WROOM-1",
-        "Device": "baf02fa64798a4a1",
+        "Device": "40680772f850f083",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -2831,7 +2831,7 @@
     },
     "gge24": {
       "props": {
-        "Footprint": "6deeaa87e8fd1f99",
+        "Footprint": "40432bc757ef3a06",
         "Designator": "U3",
         "LCSC Part Name": "2.8V 450mA 6V",
         "Supplier Part": "C53099",
@@ -2865,7 +2865,7 @@
         "Channel ID": "$1I24",
         "DeviceName": "ME6211C28M5G-N",
         "FootprintName": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
-        "Device": "c3eb06a89a2ec980",
+        "Device": "e3538434fd50d5e9",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },
@@ -2914,41 +2914,41 @@
     },
     "gge32": {
       "props": {
-        "Footprint": "6deeaa87e8fd1f99",
+        "Footprint": "40432bc757ef3a06",
         "Designator": "U4",
-        "LCSC Part Name": "1.5V 300mA 6V",
-        "Supplier Part": "C53100",
-        "Manufacturer": "MICRONE(南京微盟)",
-        "Manufacturer Part": "ME6211C15M5G-N",
+        "LCSC Part Name": "1.5V 250mA 5.5V",
+        "Supplier Part": "C133570",
+        "Manufacturer": "TI(德州仪器)",
+        "Manufacturer Part": "LP5907MFX-1.5/NOPB",
         "Supplier Footprint": "SOT-23-5",
         "JLCPCB Part Class": "Extended Part",
-        "Datasheet": "https://item.szlcsc.com/datasheet/ME6211C15M5G-N/54116.html",
+        "Datasheet": "https://www.ti.com/cn/lit/ds/symlink/lp5907.pdf",
         "Supplier": "LCSC",
         "Add into BOM": "yes",
         "3D Model": "0a2a1b8f50944f73965918ad6e5fe167",
         "3D Model Title": "SOT-23-5_L2.9-W1.6-H1.1-LS2.8-P0.95",
         "3D Model Transform": "114.173,109.636,0,180,0,0,0,0,0",
         "Output Configuration": "正极",
-        "Voltage - Supply": "6V",
+        "Voltage - Supply": "5.5V",
         "Output Voltage": "1.5V",
-        "Output Current": "300mA",
-        "Power Supply Rejection Ratio (PSRR)": "70dB@(1kHz)",
-        "Voltage Dropout": "-",
-        "standby current": "-",
-        "Noise": "-",
-        "Features": "使能控制",
-        "Operating Temperature": "-40℃~+85℃",
+        "Output Current": "250mA",
+        "Power Supply Rejection Ratio (PSRR)": "82dB@(1kHz)",
+        "Voltage Dropout": "120mV@(250mA)",
+        "standby current": "12uA",
+        "Noise": "6.5uVrms",
+        "Features": "热关断；使能控制；输出放电；短路保护；输入欠压保护",
+        "Operating Temperature": "-40℃~+125℃@(Tj)",
         "Output Type": "固定",
         "Number of Outputs": "1",
-        "Name": "ME6211C15M5G-N",
-        "Description": "输出极性:正极;工作电压:6V;输出电压:1.5V;输出电流:300mA;电源纹波抑制比(PSRR):70dB@(1kHz);输出类型:固定;",
+        "Name": "LP5907MFX-1.5/NOPB",
+        "Description": "输出极性:正极;工作电压:5.5V;输出电压:1.5V;输出电流:250mA;电源纹波抑制比(PSRR):82dB@(1kHz);输出类型:固定;",
         "Unique ID": "gge32",
         "Reuse Block": "",
         "Group ID": "",
         "Channel ID": "$1I32",
-        "DeviceName": "ME6211C15M5G-N",
+        "DeviceName": "LP5907MFX-1.5/NOPB",
         "FootprintName": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
-        "Device": "06ec060390dc76ba",
+        "Device": "01e3baf8fc2329c5",
         "PCB Layer": "TopLayer",
         "Convert to PCB": "yes"
       },

@@ -2215,9 +2215,9 @@ U4
 FOOTPRINT
 SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR
 PARTTYPE
-ME6211C15M5G-N
+LP5907MFX-1.5/NOPB
 DESCRIPTION
-输出极性:正极;工作电压:6V;输出电压:1.5V;输出电流:300mA;电源纹波抑制比(PSRR):70dB@(1kHz);输出类型:固定;
+输出极性:正极;工作电压:5.5V;输出电压:1.5V;输出电流:250mA;电源纹波抑制比(PSRR):82dB@(1kHz);输出类型:固定;
 Component Kind
 Standard
 Add into BOM
@@ -2225,29 +2225,29 @@ yes
 Convert to PCB
 yes
 Device
-ME6211C15M5G-N
+LP5907MFX-1.5/NOPB
 PCB Layer
 Default
 Symbol
-ME6211C15M5G
+LP5907MFX-1.5/NOPB
 Designator
 U4
 Unique ID
 gge32
 LCSC Part Name
-1.5V 300mA 6V
+1.5V 250mA 5.5V
 Supplier Part
-C53100
+C133570
 Manufacturer
-MICRONE(南京微盟)
+TI(德州仪器)
 Manufacturer Part
-ME6211C15M5G-N
+LP5907MFX-1.5/NOPB
 Supplier Footprint
 SOT-23-5
 JLCPCB Part Class
 Extended Part
 Datasheet
-https://item.szlcsc.com/datasheet/ME6211C15M5G-N/54116.html
+https://www.ti.com/cn/lit/ds/symlink/lp5907.pdf
 Supplier
 LCSC
 3D Model Title
@@ -2255,31 +2255,31 @@ SOT-23-5_L2.9-W1.6-H1.1-LS2.8-P0.95
 Output Configuration
 正极
 Voltage - Supply
-6V
+5.5V
 Output Voltage
 1.5V
 Output Current
-300mA
+250mA
 Power Supply Rejection Ratio (PSRR)
-70dB@(1kHz)
+82dB@(1kHz)
 Voltage Dropout
--
+120mV@(250mA)
 standby current
--
+12uA
 Noise
--
+6.5uVrms
 Features
-使能控制
+热关断；使能控制；输出放电；短路保护；输入欠压保护
 Operating Temperature
--40℃~+85℃
+-40℃~+125℃@(Tj)
 Output Type
 固定
 Number of Outputs
 1
 Name
-ME6211C15M5G-N
+LP5907MFX-1.5/NOPB
 Description
-输出极性:正极;工作电压:6V;输出电压:1.5V;输出电流:300mA;电源纹波抑制比(PSRR):70dB@(1kHz);输出类型:固定;
+输出极性:正极;工作电压:5.5V;输出电压:1.5V;输出电流:250mA;电源纹波抑制比(PSRR):82dB@(1kHz);输出类型:固定;
 Reuse Block
 
 Group ID
@@ -2655,7 +2655,7 @@ C8-1 CL21A475KAQNNNE-1 Input
 C9-1 CL21B104KBCNNNC-1 Passive 
 C10-1 CL21A475KAQNNNE-1 Input   
 R15-2 0805W8F1002T5E_C17414-2 Input   
-U4-2 ME6211C15M5G-N-VSS Passive 
+U4-2 LP5907MFX-1.5/NOPB-GND Passive 
 C7-1 CL21A475KAQNNNE-1 Input   
 C11-1 CL21A475KAQNNNE-1 Input   
 C12-1 CL21B104KBCNNNC-1 Passive 
@@ -2671,8 +2671,8 @@ H1-20 PZ254V-11-20P-20 Passive
 U3-1 ME6211C28M5G-N-VIN Passive 
 U3-3 ME6211C28M5G-N-CE Passive 
 C6-2 CL21A475KAQNNNE-2 Input   
-U4-1 ME6211C15M5G-N-VIN Passive 
-U4-3 ME6211C15M5G-N-CE Passive 
+U4-1 LP5907MFX-1.5/NOPB-IN Passive 
+U4-3 LP5907MFX-1.5/NOPB-EN Passive 
 C7-2 CL21A475KAQNNNE-2 Input   
 )
 (
@@ -2929,7 +2929,7 @@ C10-2 CL21A475KAQNNNE-2 Input
 (
 CAM_DVDD 
 J2-10 AFC01-S24FCA-00-10 Passive 
-U4-5 ME6211C15M5G-N-VOUT Passive 
+U4-5 LP5907MFX-1.5/NOPB-OUT Passive 
 C11-2 CL21A475KAQNNNE-2 Input   
 C12-2 CL21B104KBCNNNC-2 Passive 
 )
