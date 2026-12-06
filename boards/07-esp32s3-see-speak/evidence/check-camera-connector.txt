@@ -1,0 +1,35 @@
+  脚  甲 OmniVision   乙 乐鑫 S3-EYE    归一      应接         板上读回         结论    这根网络接到模组哪只脚
+  1  STRB           NC1            NC      （不接）       （没接）         一致  
+  2  AGND           AGND           AGND    GND        GND          一致  
+  3  SIO_D          SDA            SDA     CAM_SIOD   CAM_SIOD     一致  U2.4 IO4
+  4  AVDD           AVDD           AVDD    CAM_AVDD   CAM_AVDD     一致  
+  5  SIO_C          SCL            SCL     CAM_SIOC   CAM_SIOC     一致  U2.5 IO5
+  6  RESETB         RESET          RESET   CAM_RESET  CAM_RESET    一致  U2.23 IO21
+  7  VSYNC          VSYNC          VSYNC   CAM_VSYNC  CAM_VSYNC    一致  U2.6 IO6
+  8  PWDN           PWDN           PWDN    CAM_PWDN   CAM_PWDN     一致  U2.22 IO14
+  9  HREF           HREF           HREF    CAM_HREF   CAM_HREF     一致  U2.7 IO7
+ 10  DVDD           DVDD           DVDD    CAM_DVDD   CAM_DVDD     一致  
+ 11  DOVDD          DOVDD          DOVDD   CAM_DOVDD  CAM_DOVDD    一致  
+ 12  Y9             Y9             Y9      CAM_Y9     CAM_Y9       一致  U2.9 IO16
+ 13  XCLK           XCLK           XCLK    CAM_XCLK   CAM_XCLK     一致  U2.8 IO15
+ 14  Y8             Y8             Y8      CAM_Y8     CAM_Y8       一致  U2.10 IO17
+ 15  DGND           DGND           DGND    GND        GND          一致  
+ 16  Y7             Y7             Y7      CAM_Y7     CAM_Y7       一致  U2.11 IO18
+ 17  PCLK           PCLK           PCLK    CAM_PCLK   CAM_PCLK     一致  U2.21 IO13
+ 18  Y6             Y6             Y6      CAM_Y6     CAM_Y6       一致  U2.20 IO12
+ 19  Y2             Y2             Y2      CAM_Y2     CAM_Y2       一致  U2.19 IO11
+ 20  Y5             Y5             Y5      CAM_Y5     CAM_Y5       一致  U2.18 IO10
+ 21  Y3             Y3             Y3      CAM_Y3     CAM_Y3       一致  U2.17 IO9
+ 22  Y4             Y4             Y4      CAM_Y4     CAM_Y4       一致  U2.12 IO8
+ 23  Y1             NC2            NC      （不接）       （没接）         一致  
+ 24  Y0             NC3            NC      （不接）       （没接）         一致  
+说明：归一表（我定的）{'SIO_D': 'SDA', 'SIO_C': 'SCL', 'RESETB': 'RESET', 'STRB': 'NC', 'NC1': 'NC', 'NC2': 'NC', 'NC3': 'NC', 'Y1': 'NC', 'Y0': 'NC'}
+两份官方脚定义彼此一致 24 / 24
+插反了会怎样（排线翻面插，板上第 k 脚碰到模组第 25-k 脚）：
+  板上第  2 脚 GND       → 碰到模组第 23 脚 Y1
+  板上第  4 脚 CAM_AVDD  → 碰到模组第 21 脚 Y3
+  板上第 10 脚 CAM_DVDD  → 碰到模组第 15 脚 DGND
+  板上第 11 脚 CAM_DOVDD → 碰到模组第 14 脚 Y8
+  板上第 15 脚 GND       → 碰到模组第 10 脚 DVDD
+  插反时会把电源直接碰到模组的地。插好排线、先不通电，用万用表电阻档量：CAM_DVDD（板上第 10 脚）对 GND。接近 0 Ω 就是插反了，别通电
+排线座逐脚核对：J2 24 脚，一致 24，不一致 0 | 两份官方脚定义一致 24/24 | 问题 0 个

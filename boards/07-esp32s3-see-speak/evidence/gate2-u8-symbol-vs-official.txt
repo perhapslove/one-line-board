@@ -1,0 +1,19 @@
+ 1  官方=DIN        库符号=DIN        一致  官方功能: Digital Input Signal
+ 2  官方=GAIN_SLOT  库符号=GAIN_SLOT  一致  官方功能: In TDM mode, used for channel selection with SD_MODE (Table 
+ 3  官方=GND        库符号=GND        一致  官方功能: Ground
+ 4  官方=SD_MODE    库符号=SD_MODE#   不一致 <<<  官方功能: or LJ mode, SD_MODE selects the data channel (Table 5). In T（已登记：只是叫法不同）
+ 5  官方=N.C.       库符号=N.C.       一致  官方功能: No Connection
+ 6  官方=N.C.       库符号=N.C.       一致  官方功能: No Connection
+ 7  官方=VDD        库符号=VDD        一致  官方功能: Power-Supply Input
+ 8  官方=VDD        库符号=VDD        一致  官方功能: Power-Supply Input
+ 9  官方=OUTP       库符号=OUTP       一致  官方功能: Positive Speaker Amplifier Output
+10  官方=OUTN       库符号=OUTN       一致  官方功能: Negative Speaker Amplifier Output
+11  官方=GND        库符号=GND        一致  官方功能: Ground
+12  官方=N.C.       库符号=N.C.       一致  官方功能: No Connection
+13  官方=N.C.       库符号=N.C.       一致  官方功能: No Connection
+14  官方=LRCLK      库符号=LRCLK      一致  官方功能: Frame Clock. Left/right clock for I2S and LJ mode. Sync cloc
+15  官方=GND        库符号=GND        一致  官方功能: Ground
+16  官方=BCLK       库符号=BCLK       一致  官方功能: Bit Clock Input
+17  官方=EP         库符号=EP         一致  官方功能: Exposed Pad（功能说明在上下行）
+说明：裸露焊盘 EP 在官方表里没有脚号（写的是「—」），按「编了号的 16 只脚之后」记作第 17 脚，和元件库的编法一致。这一步是约定，不是官方原文
+U8（max98357a）：官方表解析出 17 脚 | 库符号 17 脚 | 一致 16 | 不一致 1（其中已登记 1，没登记 0）

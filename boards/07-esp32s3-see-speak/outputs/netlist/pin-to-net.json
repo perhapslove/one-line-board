@@ -1,0 +1,1532 @@
+{
+ "C1": {
+  "device": "CL21A106KAYNNNE_C15850",
+  "lcsc": "C15850",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "VBUS"
+   }
+  }
+ },
+ "C10": {
+  "device": "CL21A475KAQNNNE",
+  "lcsc": "C1779",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "CAM_AVDD"
+   }
+  }
+ },
+ "C11": {
+  "device": "CL21A475KAQNNNE",
+  "lcsc": "C1779",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "CAM_DVDD"
+   }
+  }
+ },
+ "C12": {
+  "device": "CL21B104KBCNNNC",
+  "lcsc": "C1711",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "CAM_DVDD"
+   }
+  }
+ },
+ "C13": {
+  "device": "CL21A106KAYNNNE_C15850",
+  "lcsc": "C15850",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "BAT"
+   }
+  }
+ },
+ "C14": {
+  "device": "CL21A106KAYNNNE_C15850",
+  "lcsc": "C15850",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "SYS"
+   }
+  }
+ },
+ "C15": {
+  "device": "CL21B104KBCNNNC",
+  "lcsc": "C1711",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "BAT_N"
+   },
+   "2": {
+    "name": "2",
+    "net": "DW_VCC"
+   }
+  }
+ },
+ "C16": {
+  "device": "CL21A106KAYNNNE_C15850",
+  "lcsc": "C15850",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "SYS"
+   }
+  }
+ },
+ "C17": {
+  "device": "CL21A106KAYNNNE_C15850",
+  "lcsc": "C15850",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "SYS"
+   }
+  }
+ },
+ "C18": {
+  "device": "CL21B104KBCNNNC",
+  "lcsc": "C1711",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "TPS_VINA"
+   }
+  }
+ },
+ "C19": {
+  "device": "CL21A226MAQNNNE",
+  "lcsc": "C45783",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "3V3"
+   }
+  }
+ },
+ "C20": {
+  "device": "CL21A226MAQNNNE",
+  "lcsc": "C45783",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "3V3"
+   }
+  }
+ },
+ "C21": {
+  "device": "CL21A226MAQNNNE",
+  "lcsc": "C45783",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "3V3"
+   }
+  }
+ },
+ "C22": {
+  "device": "CL21B104KBCNNNC",
+  "lcsc": "C1711",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "BAT_ADC"
+   }
+  }
+ },
+ "C23": {
+  "device": "CL21A106KAYNNNE_C15850",
+  "lcsc": "C15850",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "SYS"
+   }
+  }
+ },
+ "C24": {
+  "device": "CL21B104KBCNNNC",
+  "lcsc": "C1711",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "SYS"
+   }
+  }
+ },
+ "C25": {
+  "device": "1206CG104J500NT",
+  "lcsc": "C46348",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "3V3"
+   }
+  }
+ },
+ "C4": {
+  "device": "CL21B104KBCNNNC",
+  "lcsc": "C1711",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "3V3"
+   }
+  }
+ },
+ "C5": {
+  "device": "CL21B105KBFNNNE",
+  "lcsc": "C28323",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "EN"
+   }
+  }
+ },
+ "C6": {
+  "device": "CL21A475KAQNNNE",
+  "lcsc": "C1779",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "3V3"
+   }
+  }
+ },
+ "C7": {
+  "device": "CL21A475KAQNNNE",
+  "lcsc": "C1779",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "3V3"
+   }
+  }
+ },
+ "C8": {
+  "device": "CL21A475KAQNNNE",
+  "lcsc": "C1779",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "CAM_DOVDD"
+   }
+  }
+ },
+ "C9": {
+  "device": "CL21B104KBCNNNC",
+  "lcsc": "C1711",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "CAM_DOVDD"
+   }
+  }
+ },
+ "J1": {
+  "device": "TYPE-C 16PIN 2MD(073)",
+  "lcsc": "C2765186",
+  "pins": {
+   "13": {
+    "name": "EH",
+    "net": "GND"
+   },
+   "14": {
+    "name": "EH",
+    "net": "GND"
+   },
+   "A1B12": {
+    "name": "GND",
+    "net": "GND"
+   },
+   "A4B9": {
+    "name": "VBUS",
+    "net": "VBUS"
+   },
+   "A5": {
+    "name": "CC1",
+    "net": "CC1"
+   },
+   "A6": {
+    "name": "Dp1",
+    "net": "USB_DP"
+   },
+   "A7": {
+    "name": "Dn1",
+    "net": "USB_DN"
+   },
+   "A8": {
+    "name": "SBU1",
+    "net": ""
+   },
+   "B1A12": {
+    "name": "GND",
+    "net": "GND"
+   },
+   "B4A9": {
+    "name": "VBUS",
+    "net": "VBUS"
+   },
+   "B5": {
+    "name": "CC2",
+    "net": "CC2"
+   },
+   "B6": {
+    "name": "Dp2",
+    "net": "USB_DP"
+   },
+   "B7": {
+    "name": "Dn2",
+    "net": "USB_DN"
+   },
+   "B8": {
+    "name": "SBU2",
+    "net": ""
+   }
+  }
+ },
+ "J2": {
+  "device": "AFC01-S24FCA-00",
+  "lcsc": "C262669",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": ""
+   },
+   "2": {
+    "name": "2",
+    "net": "GND"
+   },
+   "3": {
+    "name": "3",
+    "net": "CAM_SIOD"
+   },
+   "4": {
+    "name": "4",
+    "net": "CAM_AVDD"
+   },
+   "5": {
+    "name": "5",
+    "net": "CAM_SIOC"
+   },
+   "6": {
+    "name": "6",
+    "net": "CAM_RESET"
+   },
+   "7": {
+    "name": "7",
+    "net": "CAM_VSYNC"
+   },
+   "8": {
+    "name": "8",
+    "net": "CAM_PWDN"
+   },
+   "9": {
+    "name": "9",
+    "net": "CAM_HREF"
+   },
+   "10": {
+    "name": "10",
+    "net": "CAM_DVDD"
+   },
+   "11": {
+    "name": "11",
+    "net": "CAM_DOVDD"
+   },
+   "12": {
+    "name": "12",
+    "net": "CAM_Y9"
+   },
+   "13": {
+    "name": "13",
+    "net": "CAM_XCLK"
+   },
+   "14": {
+    "name": "14",
+    "net": "CAM_Y8"
+   },
+   "15": {
+    "name": "15",
+    "net": "GND"
+   },
+   "16": {
+    "name": "16",
+    "net": "CAM_Y7"
+   },
+   "17": {
+    "name": "17",
+    "net": "CAM_PCLK"
+   },
+   "18": {
+    "name": "18",
+    "net": "CAM_Y6"
+   },
+   "19": {
+    "name": "19",
+    "net": "CAM_Y2"
+   },
+   "20": {
+    "name": "20",
+    "net": "CAM_Y5"
+   },
+   "21": {
+    "name": "21",
+    "net": "CAM_Y3"
+   },
+   "22": {
+    "name": "22",
+    "net": "CAM_Y4"
+   },
+   "23": {
+    "name": "23",
+    "net": ""
+   },
+   "24": {
+    "name": "24",
+    "net": ""
+   },
+   "25": {
+    "name": "25",
+    "net": "GND"
+   },
+   "26": {
+    "name": "26",
+    "net": "GND"
+   }
+  }
+ },
+ "J3": {
+  "device": "B2B-PH-K-S(LF)(SN)",
+  "lcsc": "C131337",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "BAT"
+   },
+   "2": {
+    "name": "2",
+    "net": "BAT_N"
+   }
+  }
+ },
+ "J4": {
+  "device": "PZ254V-11-02P",
+  "lcsc": "C492401",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "SPK_P"
+   },
+   "2": {
+    "name": "2",
+    "net": "SPK_N"
+   }
+  }
+ },
+ "L1": {
+  "device": "FHD4020S-1R5MT",
+  "lcsc": "C843298",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "TPS_L1"
+   },
+   "2": {
+    "name": "2",
+    "net": "TPS_L2"
+   }
+  }
+ },
+ "LED1": {
+  "device": "KT-0805R",
+  "lcsc": "C2295",
+  "pins": {
+   "1": {
+    "name": "A",
+    "net": "LED1_A"
+   },
+   "2": {
+    "name": "K",
+    "net": "BQ_CHG"
+   }
+  }
+ },
+ "LED2": {
+  "device": "KT-0805G",
+  "lcsc": "C2297",
+  "pins": {
+   "1": {
+    "name": "A",
+    "net": "LED_USER"
+   },
+   "2": {
+    "name": "K",
+    "net": "LED2_K"
+   }
+  }
+ },
+ "Q1": {
+  "device": "FS8205A_C908265",
+  "lcsc": "C908265",
+  "pins": {
+   "1": {
+    "name": "S1",
+    "net": "BAT_N"
+   },
+   "2": {
+    "name": "D1/D2",
+    "net": "PROT_D"
+   },
+   "3": {
+    "name": "S2",
+    "net": "GND"
+   },
+   "4": {
+    "name": "G2",
+    "net": "DW_OC"
+   },
+   "5": {
+    "name": "D1/D2",
+    "net": "PROT_D"
+   },
+   "6": {
+    "name": "G1",
+    "net": "DW_OD"
+   }
+  }
+ },
+ "R1": {
+  "device": "0805W8F5101T5E",
+  "lcsc": "C27834",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "CC1"
+   }
+  }
+ },
+ "R12": {
+  "device": "0805W8F4701T5E",
+  "lcsc": "C17673",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "CAM_SIOD"
+   },
+   "2": {
+    "name": "2",
+    "net": "3V3"
+   }
+  }
+ },
+ "R13": {
+  "device": "0805W8F4701T5E",
+  "lcsc": "C17673",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "CAM_SIOC"
+   },
+   "2": {
+    "name": "2",
+    "net": "3V3"
+   }
+  }
+ },
+ "R14": {
+  "device": "0805W8F1002T5E_C17414",
+  "lcsc": "C17414",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "CAM_RESET"
+   },
+   "2": {
+    "name": "2",
+    "net": "CAM_DOVDD"
+   }
+  }
+ },
+ "R15": {
+  "device": "0805W8F1002T5E_C17414",
+  "lcsc": "C17414",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "CAM_PWDN"
+   },
+   "2": {
+    "name": "2",
+    "net": "GND"
+   }
+  }
+ },
+ "R16": {
+  "device": "0805W8F2001T5E",
+  "lcsc": "C17604",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "BQ_ISET"
+   },
+   "2": {
+    "name": "2",
+    "net": "GND"
+   }
+  }
+ },
+ "R17": {
+  "device": "0805W8F1801T5E",
+  "lcsc": "C17398",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "BQ_ILIM"
+   },
+   "2": {
+    "name": "2",
+    "net": "GND"
+   }
+  }
+ },
+ "R18": {
+  "device": "0805W8F1002T5E_C17414",
+  "lcsc": "C17414",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "BQ_TS"
+   },
+   "2": {
+    "name": "2",
+    "net": "GND"
+   }
+  }
+ },
+ "R19": {
+  "device": "0805W8F1000T5E",
+  "lcsc": "C17408",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "BAT"
+   },
+   "2": {
+    "name": "2",
+    "net": "DW_VCC"
+   }
+  }
+ },
+ "R2": {
+  "device": "0805W8F5101T5E",
+  "lcsc": "C27834",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "CC2"
+   }
+  }
+ },
+ "R20": {
+  "device": "0805W8F1001T5E",
+  "lcsc": "C17513",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "DW_VM"
+   },
+   "2": {
+    "name": "2",
+    "net": "GND"
+   }
+  }
+ },
+ "R21": {
+  "device": "0805W8F1004T5E",
+  "lcsc": "C17514",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "3V3"
+   },
+   "2": {
+    "name": "2",
+    "net": "TPS_FB"
+   }
+  }
+ },
+ "R22": {
+  "device": "0805W8F1803T5E",
+  "lcsc": "C17501",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "TPS_FB"
+   },
+   "2": {
+    "name": "2",
+    "net": "GND"
+   }
+  }
+ },
+ "R23": {
+  "device": "0805W8F1003T5E",
+  "lcsc": "C149504",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "TPS_EN"
+   },
+   "2": {
+    "name": "2",
+    "net": "GND"
+   }
+  }
+ },
+ "R24": {
+  "device": "0805W8F4703T5E",
+  "lcsc": "C17709",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "BAT"
+   },
+   "2": {
+    "name": "2",
+    "net": "BAT_ADC"
+   }
+  }
+ },
+ "R25": {
+  "device": "0805W8F4703T5E",
+  "lcsc": "C17709",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "BAT_ADC"
+   },
+   "2": {
+    "name": "2",
+    "net": "GND"
+   }
+  }
+ },
+ "R26": {
+  "device": "0805W8F2201T5E",
+  "lcsc": "C17520",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "AMP_SD"
+   },
+   "2": {
+    "name": "2",
+    "net": "AMP_SDMODE"
+   }
+  }
+ },
+ "R27": {
+  "device": "0805W8F330JT5E",
+  "lcsc": "C17634",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "MIC_CLK"
+   },
+   "2": {
+    "name": "2",
+    "net": "MIC_CLK_M"
+   }
+  }
+ },
+ "R28": {
+  "device": "0805W8F330JT5E",
+  "lcsc": "C17634",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "MIC_DATA_M"
+   },
+   "2": {
+    "name": "2",
+    "net": "MIC_DATA"
+   }
+  }
+ },
+ "R29": {
+  "device": "0805W8F1003T5E",
+  "lcsc": "C149504",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "MIC_DATA"
+   },
+   "2": {
+    "name": "2",
+    "net": "GND"
+   }
+  }
+ },
+ "R3": {
+  "device": "0805W8F220JT5E",
+  "lcsc": "C17561",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "USB_DN"
+   },
+   "2": {
+    "name": "2",
+    "net": "IO19"
+   }
+  }
+ },
+ "R4": {
+  "device": "0805W8F220JT5E",
+  "lcsc": "C17561",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "USB_DP"
+   },
+   "2": {
+    "name": "2",
+    "net": "IO20"
+   }
+  }
+ },
+ "R5": {
+  "device": "0805W8F1002T5E_C17414",
+  "lcsc": "C17414",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "EN"
+   },
+   "2": {
+    "name": "2",
+    "net": "3V3"
+   }
+  }
+ },
+ "R6": {
+  "device": "0805W8F1002T5E_C17414",
+  "lcsc": "C17414",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "IO0"
+   },
+   "2": {
+    "name": "2",
+    "net": "3V3"
+   }
+  }
+ },
+ "R7": {
+  "device": "0805W8F1501T5E",
+  "lcsc": "C4310",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "LED1_A"
+   },
+   "2": {
+    "name": "2",
+    "net": "SYS"
+   }
+  }
+ },
+ "R8": {
+  "device": "0805W8F1001T5E",
+  "lcsc": "C17513",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "LED2_K"
+   }
+  }
+ },
+ "R9": {
+  "device": "0805W8J047JT5E",
+  "lcsc": "C25316",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "CAM_DOVDD"
+   },
+   "2": {
+    "name": "2",
+    "net": "CAM_AVDD"
+   }
+  }
+ },
+ "SW1": {
+  "device": "TS-1187A-B-A-B",
+  "lcsc": "C318884",
+  "pins": {
+   "1": {
+    "name": "A",
+    "net": "EN"
+   },
+   "2": {
+    "name": "B",
+    "net": ""
+   },
+   "3": {
+    "name": "C",
+    "net": ""
+   },
+   "4": {
+    "name": "D",
+    "net": "GND"
+   }
+  }
+ },
+ "SW2": {
+  "device": "TS-1187A-B-A-B",
+  "lcsc": "C318884",
+  "pins": {
+   "1": {
+    "name": "A",
+    "net": "IO0"
+   },
+   "2": {
+    "name": "B",
+    "net": ""
+   },
+   "3": {
+    "name": "C",
+    "net": ""
+   },
+   "4": {
+    "name": "D",
+    "net": "GND"
+   }
+  }
+ },
+ "SW3": {
+  "device": "MSK12C02",
+  "lcsc": "C431540",
+  "pins": {
+   "1": {
+    "name": "1",
+    "net": "GND"
+   },
+   "2": {
+    "name": "2",
+    "net": "TPS_EN"
+   },
+   "3": {
+    "name": "3",
+    "net": "SYS"
+   },
+   "4": {
+    "name": "4",
+    "net": "GND"
+   }
+  }
+ },
+ "U2": {
+  "device": "ESP32-S3-WROOM-1-N8R2",
+  "lcsc": "C2913204",
+  "pins": {
+   "1": {
+    "name": "GND",
+    "net": "GND"
+   },
+   "2": {
+    "name": "3V3",
+    "net": "3V3"
+   },
+   "3": {
+    "name": "EN",
+    "net": "EN"
+   },
+   "4": {
+    "name": "IO4",
+    "net": "CAM_SIOD"
+   },
+   "5": {
+    "name": "IO5",
+    "net": "CAM_SIOC"
+   },
+   "6": {
+    "name": "IO6",
+    "net": "CAM_VSYNC"
+   },
+   "7": {
+    "name": "IO7",
+    "net": "CAM_HREF"
+   },
+   "8": {
+    "name": "IO15",
+    "net": "CAM_XCLK"
+   },
+   "9": {
+    "name": "IO16",
+    "net": "CAM_Y9"
+   },
+   "10": {
+    "name": "IO17",
+    "net": "CAM_Y8"
+   },
+   "11": {
+    "name": "IO18",
+    "net": "CAM_Y7"
+   },
+   "12": {
+    "name": "IO8",
+    "net": "CAM_Y4"
+   },
+   "13": {
+    "name": "IO19",
+    "net": "IO19"
+   },
+   "14": {
+    "name": "IO20",
+    "net": "IO20"
+   },
+   "15": {
+    "name": "IO3",
+    "net": ""
+   },
+   "16": {
+    "name": "IO46",
+    "net": ""
+   },
+   "17": {
+    "name": "IO9",
+    "net": "CAM_Y3"
+   },
+   "18": {
+    "name": "IO10",
+    "net": "CAM_Y5"
+   },
+   "19": {
+    "name": "IO11",
+    "net": "CAM_Y2"
+   },
+   "20": {
+    "name": "IO12",
+    "net": "CAM_Y6"
+   },
+   "21": {
+    "name": "IO13",
+    "net": "CAM_PCLK"
+   },
+   "22": {
+    "name": "IO14",
+    "net": "CAM_PWDN"
+   },
+   "23": {
+    "name": "IO21",
+    "net": "CAM_RESET"
+   },
+   "24": {
+    "name": "IO47",
+    "net": ""
+   },
+   "25": {
+    "name": "IO48",
+    "net": "LED_USER"
+   },
+   "26": {
+    "name": "IO45",
+    "net": ""
+   },
+   "27": {
+    "name": "IO0",
+    "net": "IO0"
+   },
+   "28": {
+    "name": "IO35",
+    "net": ""
+   },
+   "29": {
+    "name": "IO36",
+    "net": ""
+   },
+   "30": {
+    "name": "IO37",
+    "net": ""
+   },
+   "31": {
+    "name": "IO38",
+    "net": "AMP_SD"
+   },
+   "32": {
+    "name": "IO39",
+    "net": "AMP_BCLK"
+   },
+   "33": {
+    "name": "IO40",
+    "net": "AMP_LRCLK"
+   },
+   "34": {
+    "name": "IO41",
+    "net": "MIC_CLK"
+   },
+   "35": {
+    "name": "IO42",
+    "net": "AMP_DIN"
+   },
+   "36": {
+    "name": "RXD0",
+    "net": ""
+   },
+   "37": {
+    "name": "TXD0",
+    "net": ""
+   },
+   "38": {
+    "name": "IO2",
+    "net": "MIC_DATA"
+   },
+   "39": {
+    "name": "IO1",
+    "net": "BAT_ADC"
+   },
+   "40": {
+    "name": "GND",
+    "net": "GND"
+   },
+   "41": {
+    "name": "GND",
+    "net": "GND"
+   }
+  }
+ },
+ "U3": {
+  "device": "ME6211C28M5G-N",
+  "lcsc": "C53099",
+  "pins": {
+   "1": {
+    "name": "VIN",
+    "net": "3V3"
+   },
+   "2": {
+    "name": "VSS",
+    "net": "GND"
+   },
+   "3": {
+    "name": "CE",
+    "net": "3V3"
+   },
+   "4": {
+    "name": "NC",
+    "net": ""
+   },
+   "5": {
+    "name": "VOUT",
+    "net": "CAM_DOVDD"
+   }
+  }
+ },
+ "U4": {
+  "device": "ME6211C15M5G-N",
+  "lcsc": "C53100",
+  "pins": {
+   "1": {
+    "name": "VIN",
+    "net": "3V3"
+   },
+   "2": {
+    "name": "VSS",
+    "net": "GND"
+   },
+   "3": {
+    "name": "CE",
+    "net": "3V3"
+   },
+   "4": {
+    "name": "NC",
+    "net": ""
+   },
+   "5": {
+    "name": "VOUT",
+    "net": "CAM_DVDD"
+   }
+  }
+ },
+ "U5": {
+  "device": "BQ24074RGTR",
+  "lcsc": "C54313",
+  "pins": {
+   "1": {
+    "name": "TS",
+    "net": "BQ_TS"
+   },
+   "2": {
+    "name": "BAT",
+    "net": "BAT"
+   },
+   "3": {
+    "name": "BAT",
+    "net": "BAT"
+   },
+   "4": {
+    "name": "CE#",
+    "net": "GND"
+   },
+   "5": {
+    "name": "EN2",
+    "net": "GND"
+   },
+   "6": {
+    "name": "EN1",
+    "net": "SYS"
+   },
+   "7": {
+    "name": "PGOOD#",
+    "net": ""
+   },
+   "8": {
+    "name": "VSS",
+    "net": "GND"
+   },
+   "9": {
+    "name": "CHG#",
+    "net": "BQ_CHG"
+   },
+   "10": {
+    "name": "OUT",
+    "net": "SYS"
+   },
+   "11": {
+    "name": "OUT",
+    "net": "SYS"
+   },
+   "12": {
+    "name": "ILIM",
+    "net": "BQ_ILIM"
+   },
+   "13": {
+    "name": "IN",
+    "net": "VBUS"
+   },
+   "14": {
+    "name": "TMR",
+    "net": ""
+   },
+   "15": {
+    "name": "ITERM",
+    "net": ""
+   },
+   "16": {
+    "name": "ISET",
+    "net": "BQ_ISET"
+   },
+   "17": {
+    "name": "EP",
+    "net": "GND"
+   }
+  }
+ },
+ "U6": {
+  "device": "DW01A_C351410",
+  "lcsc": "C351410",
+  "pins": {
+   "1": {
+    "name": "OD",
+    "net": "DW_OD"
+   },
+   "2": {
+    "name": "VM",
+    "net": "DW_VM"
+   },
+   "3": {
+    "name": "OC",
+    "net": "DW_OC"
+   },
+   "4": {
+    "name": "TD",
+    "net": ""
+   },
+   "5": {
+    "name": "VCC",
+    "net": "DW_VCC"
+   },
+   "6": {
+    "name": "GND",
+    "net": "BAT_N"
+   }
+  }
+ },
+ "U7": {
+  "device": "TPS63020DSJR",
+  "lcsc": "C15483",
+  "pins": {
+   "1": {
+    "name": "VINA",
+    "net": "TPS_VINA"
+   },
+   "2": {
+    "name": "GND",
+    "net": "GND"
+   },
+   "3": {
+    "name": "FB",
+    "net": "TPS_FB"
+   },
+   "4": {
+    "name": "VOUT",
+    "net": "3V3"
+   },
+   "5": {
+    "name": "VOUT",
+    "net": "3V3"
+   },
+   "6": {
+    "name": "L2",
+    "net": "TPS_L2"
+   },
+   "7": {
+    "name": "L2",
+    "net": "TPS_L2"
+   },
+   "8": {
+    "name": "L1",
+    "net": "TPS_L1"
+   },
+   "9": {
+    "name": "L1",
+    "net": "TPS_L1"
+   },
+   "10": {
+    "name": "VIN",
+    "net": "SYS"
+   },
+   "11": {
+    "name": "VIN",
+    "net": "SYS"
+   },
+   "12": {
+    "name": "EN",
+    "net": "TPS_EN"
+   },
+   "13": {
+    "name": "PS/SYNC",
+    "net": "TPS_VINA"
+   },
+   "14": {
+    "name": "PG",
+    "net": ""
+   },
+   "15": {
+    "name": "PGND",
+    "net": "GND"
+   }
+  }
+ },
+ "U8": {
+  "device": "MAX98357AETE+T",
+  "lcsc": "C910544",
+  "pins": {
+   "1": {
+    "name": "DIN",
+    "net": "AMP_DIN"
+   },
+   "2": {
+    "name": "GAIN_SLOT",
+    "net": "SYS"
+   },
+   "3": {
+    "name": "GND",
+    "net": "GND"
+   },
+   "4": {
+    "name": "SD_MODE#",
+    "net": "AMP_SDMODE"
+   },
+   "5": {
+    "name": "N.C.",
+    "net": ""
+   },
+   "6": {
+    "name": "N.C.",
+    "net": ""
+   },
+   "7": {
+    "name": "VDD",
+    "net": "SYS"
+   },
+   "8": {
+    "name": "VDD",
+    "net": "SYS"
+   },
+   "9": {
+    "name": "OUTP",
+    "net": "SPK_P"
+   },
+   "10": {
+    "name": "OUTN",
+    "net": "SPK_N"
+   },
+   "11": {
+    "name": "GND",
+    "net": "GND"
+   },
+   "12": {
+    "name": "N.C.",
+    "net": ""
+   },
+   "13": {
+    "name": "N.C.",
+    "net": ""
+   },
+   "14": {
+    "name": "LRCLK",
+    "net": "AMP_LRCLK"
+   },
+   "15": {
+    "name": "GND",
+    "net": "GND"
+   },
+   "16": {
+    "name": "BCLK",
+    "net": "AMP_BCLK"
+   },
+   "17": {
+    "name": "EP",
+    "net": "GND"
+   }
+  }
+ },
+ "U9": {
+  "device": "SPH0655LM4H-1-8",
+  "lcsc": "C22376158",
+  "pins": {
+   "1": {
+    "name": "DATA",
+    "net": "MIC_DATA_M"
+   },
+   "2": {
+    "name": "SELECT",
+    "net": "GND"
+   },
+   "3": {
+    "name": "GND",
+    "net": "GND"
+   },
+   "4": {
+    "name": "CLOCK",
+    "net": "MIC_CLK_M"
+   },
+   "5": {
+    "name": "VDD",
+    "net": "3V3"
+   }
+  }
+ }
+}
