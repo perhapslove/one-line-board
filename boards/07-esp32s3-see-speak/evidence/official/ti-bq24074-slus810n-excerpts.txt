@@ -527,3 +527,15 @@ NOTES 5. Vias are optional depending on application, refer to device data sheet.
 Figure 7-2 写 BQ24074 是 RGT0016B 封装；手册末尾的机械图和推荐焊盘图只有 RGT0016C 一种（Device Comparison Table 那一栏也只印了 RGT0016C）。
 B、C 两版差在哪，手册里没写；这块板按 RGT0016C 的推荐焊盘图核元件库的封装，记进 unverified。
 ===== 说明 END
+
+===== 7 Pin Functions：TD 是 BQ24072、BQ24073 的第 15 脚（BQ24074 的第 15 脚是 ITERM），不能悬空（转出文本第 448–456 行，原样；只给替代料比对案例用） =====
+                                                     Table 7-1. Pin Functions (continued)
+                    PIN
+                                             I/O                                                    DESCRIPTION
+ NAME        '72, '73     '74    '75, '79
+                                                   Termination Disable Input. Connect TD high to disable charger termination. Connect TD to VSS to enable
+                                                   charger termination. TD is checked during startup only and cannot be changed during operation. See the TD
+ TD            15         –         –         I
+                                                   section in this datasheet for a description of the behavior when termination is disabled. TD is internally pulled
+                                                   down to VSS with approximately 285 kΩ. Do not leave TD unconnected to ensure proper operation.
+===== 7 Pin Functions：TD END

@@ -1,0 +1,155 @@
+{
+ "board": "07-esp32s3-see-speak",
+ "designator": "U5",
+ "original": {
+  "device": "BQ24074RGTR",
+  "manufacturer": "TI(德州仪器)",
+  "lcsc": "C54313",
+  "footprint": "QFN-16_L3.0-W3.0-P0.50-TL-EP1.7",
+  "source": "编辑器命令行现读（SCH_Netlist.getNetlist）"
+ },
+ "candidate": {
+  "device": "BQ24073RGTR",
+  "manufacturer": "TI(德州仪器)",
+  "lcsc": "C15220",
+  "footprint": "QFN-16_L3.0-W3.0-P0.50-TL-EP1.7",
+  "source": "编辑器元件库现读（LIB_Device + LIB_Symbol.getGeometry）"
+ },
+ "rule": "引脚名转大写、去掉空白后逐脚比，别的字符都算数，不用别名表（同 SamePinout）",
+ "verdict": "引脚排列不同",
+ "same_pinout": false,
+ "different_pins": [
+  "15"
+ ],
+ "footprint_name_same": true,
+ "rows": [
+  {
+   "pin": "1",
+   "original": "TS",
+   "candidate": "TS",
+   "same": true,
+   "net": "BQ_TS"
+  },
+  {
+   "pin": "2",
+   "original": "BAT",
+   "candidate": "BAT",
+   "same": true,
+   "net": "BAT"
+  },
+  {
+   "pin": "3",
+   "original": "BAT",
+   "candidate": "BAT",
+   "same": true,
+   "net": "BAT"
+  },
+  {
+   "pin": "4",
+   "original": "CE#",
+   "candidate": "CE#",
+   "same": true,
+   "net": "GND"
+  },
+  {
+   "pin": "5",
+   "original": "EN2",
+   "candidate": "EN2",
+   "same": true,
+   "net": "GND"
+  },
+  {
+   "pin": "6",
+   "original": "EN1",
+   "candidate": "EN1",
+   "same": true,
+   "net": "SYS"
+  },
+  {
+   "pin": "7",
+   "original": "PGOOD#",
+   "candidate": "PGOOD#",
+   "same": true,
+   "net": ""
+  },
+  {
+   "pin": "8",
+   "original": "VSS",
+   "candidate": "VSS",
+   "same": true,
+   "net": "GND"
+  },
+  {
+   "pin": "9",
+   "original": "CHG#",
+   "candidate": "CHG#",
+   "same": true,
+   "net": "BQ_CHG"
+  },
+  {
+   "pin": "10",
+   "original": "OUT",
+   "candidate": "OUT",
+   "same": true,
+   "net": "SYS"
+  },
+  {
+   "pin": "11",
+   "original": "OUT",
+   "candidate": "OUT",
+   "same": true,
+   "net": "SYS"
+  },
+  {
+   "pin": "12",
+   "original": "ILIM",
+   "candidate": "ILIM",
+   "same": true,
+   "net": "BQ_ILIM"
+  },
+  {
+   "pin": "13",
+   "original": "IN",
+   "candidate": "IN",
+   "same": true,
+   "net": "VBUS"
+  },
+  {
+   "pin": "14",
+   "original": "TMR",
+   "candidate": "TMR",
+   "same": true,
+   "net": ""
+  },
+  {
+   "pin": "15",
+   "original": "ITERM",
+   "candidate": "TD",
+   "same": false,
+   "net": ""
+  },
+  {
+   "pin": "16",
+   "original": "ISET",
+   "candidate": "ISET",
+   "same": true,
+   "net": "BQ_ISET"
+  },
+  {
+   "pin": "17",
+   "original": "EP",
+   "candidate": "EP",
+   "same": true,
+   "net": "GND"
+  }
+ ],
+ "to_change": [
+  {
+   "pin": "15",
+   "original": "ITERM",
+   "candidate": "TD",
+   "net_in_project": "（没接）"
+  }
+ ],
+ "not_claimed": "本工具只比引脚号和引脚名，结论只有「引脚排列相同 / 不同」。它不判断电气参数、封装尺寸、功能是否等价，不断言「可以直接替换」。"
+}

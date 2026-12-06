@@ -1,0 +1,29 @@
+{
+  "_说明": "替代料逐脚比对的测试案例。候选料的引脚表（lib-*.json）是 2026-12-06 从编辑器元件库读出来存下的。tools/selftest.py 会不开编辑器把每个案例重算一遍；要对着元件库现读重算，用 python3 tools/olb.py compare <板子目录> <位号> --lcsc <立创编号>。结论只说引脚排列相同还是不同，不说能不能换。三个案例都是同一家（TI）同一系列、同一个库封装名的兄弟型号，挑它们是因为最容易被当成「换个后缀就行」。库存没查。",
+  "cases": [
+    {
+      "ref": "U7",
+      "candidate_file": "lib-C202140.json",
+      "candidate": "TPS63021DSJR（TI，C202140）",
+      "expect": "same",
+      "different_pins": [],
+      "note": "15 只脚名字全一样、库封装名也一样，工具判「引脚排列相同」，但**照这块板的接法换上去不对**：TPS63021 是固定 3.3 V 输出的版本，TI 手册 Pin Functions 写 FB「must be connected to VOUT on fixed output voltage versions」（摘录 evidence/official/ti-tps63020-slvs916i-excerpts.txt），这块板 FB 接的是 R21 1 MΩ / R22 180 kΩ 分压（反馈点 0.5 V）。换它就要把 FB 直接接 3V3、去掉 R21、R22；不改的话输出不会是 3.3 V（会偏到多少没算）。这正是「引脚名相同不等于能换」的例子。"
+    },
+    {
+      "ref": "U5",
+      "candidate_file": "lib-C15464.json",
+      "candidate": "BQ24075RGTR（TI，C15464）",
+      "expect": "different",
+      "different_pins": ["4", "7", "9", "15"],
+      "note": "第 4、7、9 脚只是写法不同（库里一个写 CE#、PGOOD#、CHG#，一个写 #CE、#PGOOD、#CHG），按 SamePinout 规则「别的字符都算数」所以算不一致。第 15 脚是真不同：BQ24074 是 ITERM（这块板不接 = 默认 10% 截止电流），BQ24075 是 SYSOFF。TI 手册：SYSOFF 内部约 5 MΩ 上拉到 VBAT，接高会断开电池到系统的管子，「Do not leave SYSOFF unconnected」。换上去第 15 脚悬空，电池可能供不了系统。另外手册 Device Comparison Table 里 BQ24075 的 VOVP 6.6 V（BQ24074 10.5 V）、VOUT(REG) 5.5 V（BQ24074 4.4 V）：SYS 不再稳在 4.4 V，而是跟着 USB 电压走（输入高过 5.5 V 才稳在 5.5 V），USB 5.25 V 时约 5.2 V（推断，没算管子压降），离 TPS63020、MAX98357A 的 5.5 V 上限很近（摘录 evidence/official/ti-bq24074-slus810n-excerpts.txt）。"
+    },
+    {
+      "ref": "U5",
+      "candidate_file": "lib-C15220.json",
+      "candidate": "BQ24073RGTR（TI，C15220）",
+      "expect": "different",
+      "different_pins": ["15"],
+      "note": "只差第 15 脚：BQ24074 是 ITERM，BQ24073 是 TD（终止充电关闭）。TI 手册：TD 内部约 285 kΩ 下拉到 VSS，「Do not leave TD unconnected to ensure proper operation」；这块板第 15 脚不接，换它要把第 15 脚接地（= 开着充电终止）。BQ24073 的 VOVP 6.6 V，比 BQ24074 的 10.5 V 低，插错 9 V 充电头时保护得更早断开；VOUT(REG) 同为 4.4 V。TD 那一段的原文是为这个案例补摘的（摘录末尾一节）。"
+    }
+  ]
+}

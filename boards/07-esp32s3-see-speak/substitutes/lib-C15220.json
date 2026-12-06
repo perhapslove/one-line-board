@@ -1,0 +1,84 @@
+{
+ "device": "BQ24073RGTR",
+ "manufacturer": "TI(德州仪器)",
+ "mpn": "BQ24073RGTR",
+ "lcsc": "C15220",
+ "footprint": "QFN-16_L3.0-W3.0-P0.50-TL-EP1.7",
+ "symbol": "BQ24073RGTR",
+ "datasheet": "https://www.ti.com/cn/lit/ds/symlink/bq24075.pdf",
+ "deviceUuid": "688cd45bee294197b2450514c6396ee5",
+ "symbolUuid": "bc9cb2d81a81496babd97f326dba752e",
+ "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+ "editorVersion": "4.1.126",
+ "pins": [
+  {
+   "pin": "1",
+   "name": "TS"
+  },
+  {
+   "pin": "2",
+   "name": "BAT"
+  },
+  {
+   "pin": "3",
+   "name": "BAT"
+  },
+  {
+   "pin": "4",
+   "name": "CE#"
+  },
+  {
+   "pin": "5",
+   "name": "EN2"
+  },
+  {
+   "pin": "6",
+   "name": "EN1"
+  },
+  {
+   "pin": "7",
+   "name": "PGOOD#"
+  },
+  {
+   "pin": "8",
+   "name": "VSS"
+  },
+  {
+   "pin": "9",
+   "name": "CHG#"
+  },
+  {
+   "pin": "10",
+   "name": "OUT"
+  },
+  {
+   "pin": "11",
+   "name": "OUT"
+  },
+  {
+   "pin": "12",
+   "name": "ILIM"
+  },
+  {
+   "pin": "13",
+   "name": "IN"
+  },
+  {
+   "pin": "14",
+   "name": "TMR"
+  },
+  {
+   "pin": "15",
+   "name": "TD"
+  },
+  {
+   "pin": "16",
+   "name": "ISET"
+  },
+  {
+   "pin": "17",
+   "name": "EP"
+  }
+ ],
+ "fetched": "2026-12-06T12:16:17"
+}

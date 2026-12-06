@@ -1,0 +1,132 @@
+{
+ "board": "07-esp32s3-see-speak",
+ "designator": "U7",
+ "original": {
+  "device": "TPS63020DSJR",
+  "manufacturer": "TI(德州仪器)",
+  "lcsc": "C15483",
+  "footprint": "VSON-14_L4.0-W3.0-P0.50-BL-EP_TI_DSJ",
+  "source": "编辑器命令行现读（SCH_Netlist.getNetlist）"
+ },
+ "candidate": {
+  "device": "TPS63021DSJR",
+  "manufacturer": "TI(德州仪器)",
+  "lcsc": "C202140",
+  "footprint": "VSON-14_L4.0-W3.0-P0.50-BL-EP_TI_DSJ",
+  "source": "编辑器元件库现读（LIB_Device + LIB_Symbol.getGeometry）"
+ },
+ "rule": "引脚名转大写、去掉空白后逐脚比，别的字符都算数，不用别名表（同 SamePinout）",
+ "verdict": "引脚排列相同",
+ "same_pinout": true,
+ "different_pins": [],
+ "footprint_name_same": true,
+ "rows": [
+  {
+   "pin": "1",
+   "original": "VINA",
+   "candidate": "VINA",
+   "same": true,
+   "net": "TPS_VINA"
+  },
+  {
+   "pin": "2",
+   "original": "GND",
+   "candidate": "GND",
+   "same": true,
+   "net": "GND"
+  },
+  {
+   "pin": "3",
+   "original": "FB",
+   "candidate": "FB",
+   "same": true,
+   "net": "TPS_FB"
+  },
+  {
+   "pin": "4",
+   "original": "VOUT",
+   "candidate": "VOUT",
+   "same": true,
+   "net": "3V3"
+  },
+  {
+   "pin": "5",
+   "original": "VOUT",
+   "candidate": "VOUT",
+   "same": true,
+   "net": "3V3"
+  },
+  {
+   "pin": "6",
+   "original": "L2",
+   "candidate": "L2",
+   "same": true,
+   "net": "TPS_L2"
+  },
+  {
+   "pin": "7",
+   "original": "L2",
+   "candidate": "L2",
+   "same": true,
+   "net": "TPS_L2"
+  },
+  {
+   "pin": "8",
+   "original": "L1",
+   "candidate": "L1",
+   "same": true,
+   "net": "TPS_L1"
+  },
+  {
+   "pin": "9",
+   "original": "L1",
+   "candidate": "L1",
+   "same": true,
+   "net": "TPS_L1"
+  },
+  {
+   "pin": "10",
+   "original": "VIN",
+   "candidate": "VIN",
+   "same": true,
+   "net": "SYS"
+  },
+  {
+   "pin": "11",
+   "original": "VIN",
+   "candidate": "VIN",
+   "same": true,
+   "net": "SYS"
+  },
+  {
+   "pin": "12",
+   "original": "EN",
+   "candidate": "EN",
+   "same": true,
+   "net": "TPS_EN"
+  },
+  {
+   "pin": "13",
+   "original": "PS/SYNC",
+   "candidate": "PS/SYNC",
+   "same": true,
+   "net": "TPS_VINA"
+  },
+  {
+   "pin": "14",
+   "original": "PG",
+   "candidate": "PG",
+   "same": true,
+   "net": ""
+  },
+  {
+   "pin": "15",
+   "original": "PGND",
+   "candidate": "PGND",
+   "same": true,
+   "net": "GND"
+  }
+ ],
+ "to_change": [],
+ "not_claimed": "本工具只比引脚号和引脚名，结论只有「引脚排列相同 / 不同」。它不判断电气参数、封装尺寸、功能是否等价，不断言「可以直接替换」。"
+}

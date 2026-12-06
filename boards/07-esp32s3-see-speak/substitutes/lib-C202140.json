@@ -1,0 +1,76 @@
+{
+ "device": "TPS63021DSJR",
+ "manufacturer": "TI(德州仪器)",
+ "mpn": "TPS63021DSJR",
+ "lcsc": "C202140",
+ "footprint": "VSON-14_L4.0-W3.0-P0.50-BL-EP_TI_DSJ",
+ "symbol": "TPS63021DSJR",
+ "datasheet": "https://www.ti.com/cn/lit/ds/symlink/tps63021.pdf",
+ "deviceUuid": "4e9293c5d099466597300286fbbab6bf",
+ "symbolUuid": "12e4d29b6b74409b874d34b36318283b",
+ "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+ "editorVersion": "4.1.126",
+ "pins": [
+  {
+   "pin": "1",
+   "name": "VINA"
+  },
+  {
+   "pin": "2",
+   "name": "GND"
+  },
+  {
+   "pin": "3",
+   "name": "FB"
+  },
+  {
+   "pin": "4",
+   "name": "VOUT"
+  },
+  {
+   "pin": "5",
+   "name": "VOUT"
+  },
+  {
+   "pin": "6",
+   "name": "L2"
+  },
+  {
+   "pin": "7",
+   "name": "L2"
+  },
+  {
+   "pin": "8",
+   "name": "L1"
+  },
+  {
+   "pin": "9",
+   "name": "L1"
+  },
+  {
+   "pin": "10",
+   "name": "VIN"
+  },
+  {
+   "pin": "11",
+   "name": "VIN"
+  },
+  {
+   "pin": "12",
+   "name": "EN"
+  },
+  {
+   "pin": "13",
+   "name": "PS/SYNC"
+  },
+  {
+   "pin": "14",
+   "name": "PG"
+  },
+  {
+   "pin": "15",
+   "name": "PGND"
+  }
+ ],
+ "fetched": "2026-12-06T12:16:06"
+}
