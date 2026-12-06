@@ -1,0 +1,34 @@
+# JST PH 系列（用 B2B-PH-K-S(LF)(SN)，2 位直插立式座）目录原文摘录
+# 文档：PH CONNECTOR「2.0mm pitch/Disconnectable Crimp style connectors」，TSSC017.01(PH)，4 页（pdfinfo 标题 TSSC017.01(PH)，CreationDate 2015-05-27）
+# 地址：立创商城给 C131337 挂的厂家资料 https://datasheet.lcsc.com/datasheet/pdf/6324c8615b21464c92f0a46fe6f6545c.pdf?productCode=C131337（海外站接口 pdfUrl；12-06 取）
+#       JST 官网没有去取；这份不是从厂家官网直接取的，写进 unverified。
+# SHA-256 53d4704a03e4fc2bf756a24d6c0dfaa80e9ef3a41ed28621a4eeba632967e8b9；转换：pdftotext -layout，按行号原样截取；孔位图是图，看图抄录
+# 版权归 J.S.T. Mfg.，只为核对出处而引用。
+
+===== 第 1 页 Specifications（转出文本第 9–19 行，只取右栏，左栏的字删掉了） =====
+• Current rating: 2A AC, DC (AWG #24)
+• Voltage rating: 100V AC, DC
+• Temperature range: -25˚C to +85˚C
+                        (including temperature rise in applying
+                         electrical current)
+• Contact resistance: Initial value/ 10m Ω max.
+                        After environmental testing/ 20m Ω max.
+• Insulation resistance: 1,000M Ω min.
+• Withstanding voltage: 800V AC/ minute
+• Applicable wire: AWG #32 to #24
+• Applicable PC board thickness: 0.8 to 1.6mm
+===== Specifications END
+
+===== 第 1 页 Through-hole type 孔位图（看图抄录）和注 =====
+Top entry type（viewed from soldering side）：脚距 2 ±0.05，孔 Ø0.7 +0.1/0。
+Note: 1. Tolerances are non-cumulative: ±0.05mm for all centers.
+      2. Hole dimensions differ according to the kind of PC board and piercing method. If PC boards made of hard material are used, the hole dimensions should be larger. The dimensions above should serve as a guideline. Contact JST for details.
+===== 孔位图 END
+
+===== 第 2 页 Through-hole type shrouded header 表（转出文本第 167–172 行，只留表头和 2 位那一行，空格压缩过） =====
+ Through-hole type shrouded header
+     Top entry type                                                     Circuits   Top entry type   Side entry type   A     B
+                                                                         2        B 2B -P H -K -S   S2B -P H -K -S    2.0   5.9
+===== 表 END
+（这一行的「B 2B -P H -K -S」就是 B2B-PH-K-S，转文本时字母间插了空格；A = 2.0 是两脚的距离，B = 5.9 是座子宽。）
+（JST 目录只编 Circuit No.1、No.2，不定正负极。电池插头的正负极各家电池不一样，这块板按「第 1 脚 = 电池正极」定，见 README。）

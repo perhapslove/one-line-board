@@ -1,0 +1,1082 @@
+{
+ "_说明": "板子阶梯第 7 级的板级配置：工程名、板框、禁止区域、散热过孔、丝印文字、布线规则、两个阶段的检查和没核实的清单。判据在第一次跑之前写定并提交，不看结果改。",
+ "prompt": "ESP32-S3 模组 + DVP 摄像头排线座 + 数字麦克风 + I2S 功放和喇叭座 + 单节锂电池充电 + USB Type-C。能用电池独立工作，插 USB 时边用边充。",
+ "project": {
+  "name": "esp32s3-see-speak-board",
+  "friendlyName": "ESP32-S3会看会说小设备板",
+  "description": "板子阶梯第 7 级：ESP32-S3 模组 + 24 脚 DVP 摄像头排线座 + PDM 数字麦克风 + MAX98357A I2S 功放和喇叭插座 + BQ24074 单节锂电充电和电源路径 + DW01A/FS8205A 电池保护 + TPS63020 升降压出 3.3 V + USB Type-C；电池独立工作，插 USB 时边用边充"
+ },
+ "schematic": {
+  "stub": 20
+ },
+ "pcb": {
+  "outline_mil": [
+   -300,
+   0,
+   1500,
+   2850
+  ],
+  "keepouts": [
+   {
+    "name": "J1-hole-left-top",
+    "layer": "top",
+    "rect_mil": [
+     527,
+     209,
+     565,
+     248
+    ],
+    "rules": [
+     "no-wire"
+    ],
+    "note": "沿用第 2 级：Type-C 座的定位孔（不镀铜的通孔）周围不走线，极速布线引擎不躲这种孔。按 J1 摆在 (660,177) 算的，J1 没挪"
+   },
+   {
+    "name": "J1-hole-left-bottom",
+    "layer": "bottom",
+    "rect_mil": [
+     527,
+     209,
+     565,
+     248
+    ],
+    "rules": [
+     "no-wire"
+    ],
+    "note": "沿用第 2 级：Type-C 座的定位孔（不镀铜的通孔）周围不走线，极速布线引擎不躲这种孔。按 J1 摆在 (660,177) 算的，J1 没挪"
+   },
+   {
+    "name": "J1-hole-right-top",
+    "layer": "top",
+    "rect_mil": [
+     755,
+     209,
+     793,
+     248
+    ],
+    "rules": [
+     "no-wire"
+    ],
+    "note": "沿用第 2 级：Type-C 座的定位孔（不镀铜的通孔）周围不走线，极速布线引擎不躲这种孔。按 J1 摆在 (660,177) 算的，J1 没挪"
+   },
+   {
+    "name": "J1-hole-right-bottom",
+    "layer": "bottom",
+    "rect_mil": [
+     755,
+     209,
+     793,
+     248
+    ],
+    "rules": [
+     "no-wire"
+    ],
+    "note": "沿用第 2 级：Type-C 座的定位孔（不镀铜的通孔）周围不走线，极速布线引擎不躲这种孔。按 J1 摆在 (660,177) 算的，J1 没挪"
+   },
+   {
+    "name": "SW3-hole-left-top",
+    "layer": "top",
+    "rect_mil": [
+     968.7,
+     66.1,
+     1013.2,
+     110.6
+    ],
+    "rules": [
+     "no-wire"
+    ],
+    "note": "拨动开关 SW3 的两个定位孔（库封装自带的不镀铜挖孔 ø35.43 mil，olb.py libfp C431540 读的，相对封装原点 (±59.05, -21.66)）周围不走线。极速布线引擎不躲不镀铜的孔（第 2 级 J1 定位孔那个坑）。矩形是孔外扩 4.5 mil，按 SW3 摆在 (1050,110)、不转算的，挪了 SW3 要跟着改"
+   },
+   {
+    "name": "SW3-hole-left-bottom",
+    "layer": "bottom",
+    "rect_mil": [
+     968.7,
+     66.1,
+     1013.2,
+     110.6
+    ],
+    "rules": [
+     "no-wire"
+    ],
+    "note": "拨动开关 SW3 的两个定位孔（库封装自带的不镀铜挖孔 ø35.43 mil，olb.py libfp C431540 读的，相对封装原点 (±59.05, -21.66)）周围不走线。极速布线引擎不躲不镀铜的孔（第 2 级 J1 定位孔那个坑）。矩形是孔外扩 4.5 mil，按 SW3 摆在 (1050,110)、不转算的，挪了 SW3 要跟着改"
+   },
+   {
+    "name": "SW3-hole-right-top",
+    "layer": "top",
+    "rect_mil": [
+     1086.8,
+     66.1,
+     1131.3,
+     110.6
+    ],
+    "rules": [
+     "no-wire"
+    ],
+    "note": "拨动开关 SW3 的两个定位孔（库封装自带的不镀铜挖孔 ø35.43 mil，olb.py libfp C431540 读的，相对封装原点 (±59.05, -21.66)）周围不走线。极速布线引擎不躲不镀铜的孔（第 2 级 J1 定位孔那个坑）。矩形是孔外扩 4.5 mil，按 SW3 摆在 (1050,110)、不转算的，挪了 SW3 要跟着改"
+   },
+   {
+    "name": "SW3-hole-right-bottom",
+    "layer": "bottom",
+    "rect_mil": [
+     1086.8,
+     66.1,
+     1131.3,
+     110.6
+    ],
+    "rules": [
+     "no-wire"
+    ],
+    "note": "拨动开关 SW3 的两个定位孔（库封装自带的不镀铜挖孔 ø35.43 mil，olb.py libfp C431540 读的，相对封装原点 (±59.05, -21.66)）周围不走线。极速布线引擎不躲不镀铜的孔（第 2 级 J1 定位孔那个坑）。矩形是孔外扩 4.5 mil，按 SW3 摆在 (1050,110)、不转算的，挪了 SW3 要跟着改"
+   },
+   {
+    "name": "U9-ring-top-no-wire",
+    "layer": "top",
+    "rect_mil": [
+     1330,
+     2592,
+     1410,
+     2671.8
+    ],
+    "rules": [
+     "no-wire"
+    ],
+    "note": "顶层整个接地环（进音孔外面那一圈，外径 ø1.625 mm = 64 mil）上不走线。第 4 级的教训：极速引擎对这种 4 段多边形拼成的环形焊盘读得不准，会让信号线擦着环走，DRC 报间距。矩形按 U9 摆在 (1370,2600)、转 180 度算：环心 (1370,2627.8)，左右各让出 40 mil、上面让出 44 mil；下边停在 y 2592，不压到下面第 4、2 脚（上沿约 2588.8）。顺带盖住进音孔，顶层孔口上不会有线。挪了 U9 要跟着改"
+   },
+   {
+    "name": "U9-port-bottom-no-copper",
+    "layer": "bottom",
+    "pad": "U9.3",
+    "half_mil": 40,
+    "rules": [
+     "no-wire",
+     "no-pour"
+    ],
+    "note": "照第 4 级：底层进音孔周围 80 mil 见方不走线、不铺铜。声音从这一面进来，孔口周围留干净"
+   },
+   {
+    "name": "U5-bottom-no-wire-under-body",
+    "layer": "bottom",
+    "pad": "U5.17",
+    "half_mil": 60,
+    "rules": [
+     "no-wire"
+    ],
+    "note": "充电芯片 BQ24074 正下方的底层不走线（芯片本体 3 mm 见方 = 半宽 59 mil），留一整块地铜给散热焊盘里的 4 个过孔把热传过来。它是这块板最热的芯片（最坏约 1.26 W，见 README 2.3）"
+   },
+   {
+    "name": "U7-bottom-no-wire-under-body",
+    "layer": "bottom",
+    "pad": "U7.15",
+    "half_mil": [
+     59,
+     79
+    ],
+    "rules": [
+     "no-wire"
+    ],
+    "note": "升降压 TPS63020 正下方的底层不走线，留地铜给散热焊盘里的 3 个过孔。U7 转 270 度后芯片本体 3 x 4 mm 是横 3、竖 4，所以 x 半宽 59、y 半宽 79"
+   }
+  ],
+  "vias": [
+   {
+    "name": "U5-EP-thermal",
+    "pad": "U5.17",
+    "net": "GND",
+    "hole_mil": 11.81,
+    "diameter_mil": 23.62,
+    "at_mil": [
+     [
+      19.69,
+      19.69
+     ],
+     [
+      -19.69,
+      19.69
+     ],
+     [
+      19.69,
+      -19.69
+     ],
+     [
+      -19.69,
+      -19.69
+     ]
+    ],
+    "note": "BQ24074 散热焊盘里 4 个过孔。TI 第 53 页 RGT0016C 推荐焊盘图的过孔离中心 0.58 mm、孔 ø0.2 mm（NOTES 5：过孔可选）；这里孔 0.3 mm、外径 0.6 mm（嘉立创双层板规则集的最小孔径 0.3 mm），离中心改成 0.5 mm（19.69 mil），这样外径 0.6 mm 的过孔整个落在库封装 1.70 mm 见方的散热焊盘里（过孔外沿 31.5 mil < 焊盘半宽 33.46 mil）。孔边到孔边 0.7 mm。库封装没有自带过孔（olb.py libfp C54313：vias 0）"
+   },
+   {
+    "name": "U7-EP-thermal",
+    "pad": "U7.15",
+    "net": "GND",
+    "hole_mil": 11.81,
+    "diameter_mil": 23.62,
+    "at_mil": [
+     [
+      0,
+      -50
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      50
+     ]
+    ],
+    "note": "TPS63020 散热焊盘（库封装 4.40 x 1.58 mm，U7 转 270 度后长边竖着）里 3 个过孔，沿长边每 50 mil 一个。TI 第 33 页 Example Via Layout 画了 15 个 ø0.2 mm 的过孔；这里按规则集最小孔 0.3 mm 只放得下一排 3 个（焊盘半宽 31.1 mil，过孔外沿 11.81 mil）。TPS63020 最坏损耗约 0.37 W、结温约 56 °C（原理图检查第 36 条），散热不是瓶颈，这 3 个主要是给 PGND 一条低阻的路到底层地。坐标相对散热焊盘中心、板子坐标方向"
+   }
+  ],
+  "texts": [
+   {
+    "name": "J3-plus",
+    "text": "+",
+    "pad": "J3.1",
+    "offset_mil": [
+     115,
+     0
+    ],
+    "layer": "top",
+    "size_mil": 60,
+    "line_mil": 8,
+    "note": "电池插座 J3 第 1 脚（BAT，电池正极）旁边印「+」。库封装的丝印只有外框，没有极性标记。J3 转 90 度后两只脚竖着排、第 1 脚在上；字放在插座外框右边（外框右沿约 x 1407、板边 1500），字高 60 mil（1.5 mm）、线宽 8 mil，都大于嘉立创丝印的最小要求（字高 1 mm、线宽 0.153 mm，没摘，写进 unverified）"
+   },
+   {
+    "name": "J3-minus",
+    "text": "-",
+    "pad": "J3.2",
+    "offset_mil": [
+     115,
+     0
+    ],
+    "layer": "top",
+    "size_mil": 60,
+    "line_mil": 8,
+    "note": "电池插座 J3 第 2 脚（BAT_N，电池负极，经保护管到地）旁边印「-」。用半角减号：默认字体里有没有全角负号没试"
+   }
+  ]
+ },
+ "routing": {
+  "gndNet": "GND",
+  "gndByPour": true,
+  "optimization": 1,
+  "maxAttempts": 3,
+  "powerNets": [
+   "3V3",
+   "VBUS"
+  ],
+  "powerWidth_mil": 20,
+  "fallbackWidth_mil": 10,
+  "engine": "ultra-fast",
+  "engineConfig": {
+   "rules": {
+    "clearance": 4.5,
+    "padClearance": 6.5
+   },
+   "classes": [
+    {
+     "name": "POWER",
+     "nets": [
+      "BAT",
+      "BAT_N",
+      "SYS",
+      "TPS_L1",
+      "TPS_L2"
+     ],
+     "neck": 10,
+     "priority": 10,
+     "widths": [
+      30,
+      20,
+      12
+     ]
+    },
+    {
+     "name": "SPK",
+     "nets": [
+      "SPK_P",
+      "SPK_N"
+     ],
+     "width": 20,
+     "neck": 10,
+     "priority": 5
+    }
+   ]
+  },
+  "_engineConfig说明": "rules 照第 4～6 级：极速布线引擎自己的间距设成不小于 DRC 规则集「嘉立创双层板工艺能力」里的两项（线到线 0.102 mm = 4.02 mil、线到贴片焊盘 0.152 mm = 5.98 mil）。classes：电池、电池负极、SYS、升降压两只开关脚这 5 根大电流网络先按 30 mil 布，放不下的地方允许退到 20、12 mil（widths 档；最坏 1.31 A 按 IPC 外层温升 20 °C 要约 11.3 mil，12 mil 也够），进 0.5 mm 脚距的焊盘时颈缩到 10 mil（BQ24074 焊盘宽 0.28 mm、TPS63020 0.25 mm）；功放输出 SPK_P、SPK_N 按 20 mil 布（照第 4 级）。这 7 根不放进 powerNets：加粗那一步会把线宽统一改成 powerWidth_mil，会把 30 mil 的线改细。线宽够不够由 PCB 阶段的 see-speak-layout 按电流逐段判。"
+ },
+ "checks": [
+  {
+   "name": "gate2-u2-symbol-vs-official",
+   "title": "关卡二：模组 U2 的库符号对乐鑫官方引脚表",
+   "stage": "schematic",
+   "type": "python",
+   "script": "../02-esp32s3-minimal/checks/gate2-u2-official-pins.py",
+   "args": [
+    "../02-esp32s3-minimal/evidence/official/espressif-wroom1-datasheet-v1.8-excerpts.txt",
+    "outputs/netlist/netlist-jlceda.json",
+    "U2",
+    "--allow",
+    "41:EPAD=GND"
+   ],
+   "evidence": "evidence/gate2-u2-symbol-vs-official.txt",
+   "note": "模组没换，沿用第 2 级已核的结论：脚本和官方摘录都用第 2 级目录里的那一份，这里只是对这块板的网表再跑一遍"
+  },
+  {
+   "name": "gate2-j2-symbol-vs-official",
+   "title": "关卡二：排线座 J2（钜硕 AFC01-S24FCA-00）的库符号和封装对厂家图纸",
+   "stage": "schematic",
+   "type": "python",
+   "script": "../05-esp32s3-camera/checks/gate2-camera-parts.py",
+   "args": [
+    "../05-esp32s3-camera/evidence/official/jushuo-afc01-s24fca-excerpts.txt",
+    "outputs/netlist/netlist-jlceda.json",
+    "J2",
+    "--format",
+    "afc01",
+    "--footprint",
+    "../05-esp32s3-camera/evidence/libfp-J2-C262669.json"
+   ],
+   "evidence": "evidence/gate2-j2-symbol-vs-official.txt",
+   "note": "排线座没换，沿用第 5 级的脚本、摘录和存下的封装焊盘表（按路径引用，不复制）"
+  },
+  {
+   "name": "gate2-u3-symbol-vs-official",
+   "title": "关卡二：2.8 V 稳压芯片 U3（ME6211C28）的库符号对南京微盟手册引脚表",
+   "stage": "schematic",
+   "type": "python",
+   "script": "../05-esp32s3-camera/checks/gate2-camera-parts.py",
+   "args": [
+    "../05-esp32s3-camera/evidence/official/microne-me6211-ver07-excerpts.txt",
+    "outputs/netlist/netlist-jlceda.json",
+    "U3",
+    "--format",
+    "me6211"
+   ],
+   "evidence": "evidence/gate2-u3-symbol-vs-official.txt",
+   "note": "沿用第 5 级"
+  },
+  {
+   "name": "gate2-u4-symbol-vs-official",
+   "title": "关卡二：1.5 V 稳压芯片 U4（ME6211C15）的库符号对南京微盟手册引脚表",
+   "stage": "schematic",
+   "type": "python",
+   "script": "../05-esp32s3-camera/checks/gate2-camera-parts.py",
+   "args": [
+    "../05-esp32s3-camera/evidence/official/microne-me6211-ver07-excerpts.txt",
+    "outputs/netlist/netlist-jlceda.json",
+    "U4",
+    "--format",
+    "me6211"
+   ],
+   "evidence": "evidence/gate2-u4-symbol-vs-official.txt",
+   "note": "沿用第 5 级（DVDD 1.5 V，仓库主人 12-05 拍板「按乐鑫的来」）"
+  },
+  {
+   "name": "camera-connector",
+   "title": "排线座逐脚核对：J2 每一脚接的网络，对 OmniVision 和乐鑫两份官方的摄像头排线脚定义",
+   "stage": "schematic",
+   "type": "python",
+   "script": "../05-esp32s3-camera/checks/camera-connector-check.py",
+   "args": [
+    "outputs/netlist/netlist-jlceda.json",
+    "../05-esp32s3-camera/evidence/official/omnivision-ov2640-module-hw-appnote-r1.04-excerpts.txt",
+    "../05-esp32s3-camera/evidence/official/espressif-esp32-s3-eye-camera-excerpts.txt",
+    "J2"
+   ],
+   "evidence": "evidence/check-camera-connector.txt",
+   "note": "沿用第 5 级的脚本和两份摘录；J2 的 26 只脚接法和第 5 级一样（摄像头那一半没改，只是三路电的输入从 VBUS 换成 3V3，那一条由 see-speak-wiring 判）"
+  },
+  {
+   "name": "gate2-u8-symbol-vs-official",
+   "title": "关卡二：功放 U8（MAX98357A）的库符号对 ADI 官方引脚表",
+   "stage": "schematic",
+   "type": "python",
+   "script": "../04-esp32s3-audio/checks/gate2-audio-official-pins.py",
+   "args": [
+    "../04-esp32s3-audio/evidence/official/adi-max98357a-datasheet-rev16-excerpts.txt",
+    "outputs/netlist/netlist-jlceda.json",
+    "U8",
+    "--format",
+    "max98357a",
+    "--allow",
+    "4:SD_MODE=SD_MODE#"
+   ],
+   "evidence": "evidence/gate2-u8-symbol-vs-official.txt",
+   "note": "功放沿用第 4 级那颗料（C910544），脚本和摘录都按路径引用。第 4 脚登记照第 4 级：官方 SD_MODE、库符号 SD_MODE#，原文「Pull SD_MODE low to place the device in shutdown」，# 是库里标低电平有效的写法"
+  },
+  {
+   "name": "gate2-u5-symbol-vs-official",
+   "title": "关卡二：U5（TI BQ24074RGTR）的库符号对官方引脚表，封装对官方推荐焊盘图",
+   "stage": "schematic",
+   "type": "python",
+   "script": "checks/gate2-see-speak-parts.py",
+   "args": [
+    "evidence/official/ti-bq24074-slus810n-excerpts.txt",
+    "outputs/netlist/netlist-jlceda.json",
+    "U5",
+    "--format",
+    "bq24074",
+    "--footprint",
+    "evidence/libfp-new-parts.json",
+    "--lcsc",
+    "C54313",
+    "--allow",
+    "4:CE=CE#",
+    "--allow",
+    "7:PGOOD=PGOOD#",
+    "--allow",
+    "9:CHG=CHG#",
+    "--allow",
+    "17:Thermal Pad=EP",
+    "--allow-fp",
+    "span=库封装两列信号焊盘中心距 3.00 mm，TI RGT0016C 推荐图 2.8 mm；同时焊盘长 0.85 mm 对 0.6 mm——内端离中心 1.075 mm 和 TI 的 1.10 mm 差 0.025 mm（脚本 pad_inner 一行），多出来的长度全在外端。焊盘往外加长对贴片无害（推断），工具改不了库封装，写进 unverified",
+    "--allow-fp",
+    "pad_len=同上一条：焊盘长 0.85 mm 对 TI 0.6 mm，加长的部分在芯片外面"
+   ],
+   "evidence": "evidence/gate2-u5-symbol-vs-official.txt",
+   "note": "四只脚登记为叫法不同，看过原文：第 4 脚 TI 叫 CE，Table 7-1 写「Charge Enable Active-Low Input」；第 7 脚 PGOOD「Open-drain Power Good Status Indication Output. PGOOD pulls to VSS when a valid input source is detected」；第 9 脚 CHG「Open-Drain Charging Status Indication Output. CHG pulls to VSS when the battery is charging」——三只都是低电平有效，TI 原文名字上面有横线（pdftotext 转出来丢了），库里写成 # 后缀。第 17 脚：TI 表里散热焊盘没有脚号、名字叫 Thermal Pad，库里编成第 17 脚、叫 EP，是同一块焊盘（Table 7-1「There is an internal electrical connection between the exposed thermal pad and the VSS pin」）。封装两项出入是 olb.py libfp 读出来以后、写这道检查之前就看到的；核的是 RGT0016C 的推荐图，手册引脚图写的是 RGT0016B，B、C 差在哪手册没写，写进 unverified"
+  },
+  {
+   "name": "gate2-u7-symbol-vs-official",
+   "title": "关卡二：U7（TI TPS63020DSJR）的库符号对官方引脚表，封装对官方推荐焊盘图",
+   "stage": "schematic",
+   "type": "python",
+   "script": "checks/gate2-see-speak-parts.py",
+   "args": [
+    "evidence/official/ti-tps63020-slvs916i-excerpts.txt",
+    "outputs/netlist/netlist-jlceda.json",
+    "U7",
+    "--format",
+    "tps63020",
+    "--footprint",
+    "evidence/libfp-new-parts.json",
+    "--lcsc",
+    "C15483"
+   ],
+   "evidence": "evidence/gate2-u7-symbol-vs-official.txt",
+   "note": "焊盘宽 0.25 对 0.24 mm、两排中心距 2.90 对 2.8 mm、焊盘长 0.70 对 0.6 mm 都正好落在 0.10 mm 容差边上，判一致（脚本把 mm 取到 0.001 再比）"
+  },
+  {
+   "name": "gate2-l1-symbol-vs-official",
+   "title": "关卡二：L1（长江微电 FHD4020S-1R5MT）的库符号对官方引脚表，封装对官方推荐焊盘图",
+   "stage": "schematic",
+   "type": "python",
+   "script": "checks/gate2-see-speak-parts.py",
+   "args": [
+    "evidence/official/cjiang-fhd4020s-excerpts.txt",
+    "outputs/netlist/netlist-jlceda.json",
+    "L1",
+    "--format",
+    "fhd4020",
+    "--footprint",
+    "evidence/libfp-new-parts.json",
+    "--lcsc",
+    "C843298",
+    "--allow-fp",
+    "gap=库封装两焊盘间隙 1.60 mm，长江微电推荐 1.9 mm",
+    "--allow-fp",
+    "depth=库封装焊盘深 1.60 mm，推荐 1.10 mm：焊盘往外多出 0.5 mm、往里多 0.15 mm，外沿 4.8 对 4.1 mm。焊盘比推荐的大，焊得上（推断），工具改不了库封装，写进 unverified",
+    "--allow-fp",
+    "width=库封装焊盘宽 3.50 mm，推荐 3.7 mm，窄 0.2 mm，写进 unverified"
+   ],
+   "evidence": "evidence/gate2-l1-symbol-vs-official.txt",
+   "note": "电感两端不分，脚名记作 1、2（摘录里写明）。长江微电手册的 PDF 是立创商城托管的，不是从厂家官网取的，写进 unverified"
+  },
+  {
+   "name": "gate2-u6-symbol-vs-official",
+   "title": "关卡二：U6（迪浦 DW01A）的库符号对官方引脚表",
+   "stage": "schematic",
+   "type": "python",
+   "script": "checks/gate2-see-speak-parts.py",
+   "args": [
+    "evidence/official/puolop-dw01a-excerpts.txt",
+    "outputs/netlist/netlist-jlceda.json",
+    "U6",
+    "--format",
+    "dw01a"
+   ],
+   "evidence": "evidence/gate2-u6-symbol-vs-official.txt",
+   "note": "只核引脚（SOT-23-6 通用封装，没核焊盘尺寸）；手册是立创商城托管的 PDF，写进 unverified"
+  },
+  {
+   "name": "gate2-q1-symbol-vs-official",
+   "title": "关卡二：Q1（富芯森美 FS8205A）的库符号对官方引脚表",
+   "stage": "schematic",
+   "type": "python",
+   "script": "checks/gate2-see-speak-parts.py",
+   "args": [
+    "evidence/official/fuxinsemi-fs8205a-excerpts.txt",
+    "outputs/netlist/netlist-jlceda.json",
+    "Q1",
+    "--format",
+    "fs8205a"
+   ],
+   "evidence": "evidence/gate2-q1-symbol-vs-official.txt",
+   "note": "图上没印脚号，官方一侧是看图按 SOT-23-6 通用编号读的（摘录里写明）；手册是立创商城托管的 PDF，写进 unverified"
+  },
+  {
+   "name": "gate2-j3-symbol-vs-official",
+   "title": "关卡二：J3（JST B2B-PH-K-S(LF)(SN)）的库符号对官方引脚表，封装对官方推荐焊盘图",
+   "stage": "schematic",
+   "type": "python",
+   "script": "checks/gate2-see-speak-parts.py",
+   "args": [
+    "evidence/official/jst-ph-excerpts.txt",
+    "outputs/netlist/netlist-jlceda.json",
+    "J3",
+    "--format",
+    "jstph",
+    "--footprint",
+    "evidence/libfp-new-parts.json",
+    "--lcsc",
+    "C131337",
+    "--allow-fp",
+    "hole=库封装孔径 0.9 mm，JST 推荐 0.7 +0.1/0 mm（0.7～0.8）。孔大 0.1 mm，插针更容易进、焊料多一点（推断），工具改不了库封装，写进 unverified"
+   ],
+   "evidence": "evidence/gate2-j3-symbol-vs-official.txt",
+   "note": "JST 不规定哪一脚是正极，这块板定第 1 脚 = 电池正极（BAT），PCB 上在插座旁印「+」「-」（board.json 的 pcb.texts，PCB 阶段 see-speak-layout 第 6 项核）。目录 PDF 是立创商城托管的，写进 unverified"
+  },
+  {
+   "name": "gate2-sw3-symbol-vs-official",
+   "title": "关卡二：SW3（首韩 MSK12C02）的库符号对官方引脚表，封装对官方推荐焊盘图",
+   "stage": "schematic",
+   "type": "python",
+   "script": "checks/gate2-see-speak-parts.py",
+   "args": [
+    "evidence/official/shouhan-msk12c02-excerpts.txt",
+    "outputs/netlist/netlist-jlceda.json",
+    "SW3",
+    "--format",
+    "msk12c02",
+    "--footprint",
+    "evidence/libfp-new-parts.json",
+    "--lcsc",
+    "C431540",
+    "--allow-fp",
+    "sig_len=库封装信号焊盘长 1.52 mm，首韩安装参考图 1.3 mm",
+    "--allow-fp",
+    "sig_to_hole=信号焊盘外端到定位孔中心线 3.01 mm，参考图 2.6 mm（和上一条是同一件事：焊盘往外加长了）",
+    "--allow-fp",
+    "mnt_pad=四只固定脚焊盘 1.20 x 0.70 mm，参考图 1.05 x 0.7 mm",
+    "--allow-fp",
+    "mnt_inner=固定脚左右内沿间距 6.00 mm，参考图 6.3 mm（外沿 8.4 mm 对得上，差在焊盘往里加宽了 0.15 mm）。四项都是库封装焊盘比参考图大，开关只管使能脚、不过大电流，工具改不了库封装，写进 unverified"
+   ],
+   "evidence": "evidence/gate2-sw3-symbol-vs-official.txt",
+   "note": "承认书 PDF 是立创商城托管的，写进 unverified"
+  },
+  {
+   "name": "gate2-j4-symbol-vs-official",
+   "title": "关卡二：J4（兴飞 PZ254V-11-02P）的库符号对官方引脚表，封装对官方推荐焊盘图",
+   "stage": "schematic",
+   "type": "python",
+   "script": "checks/gate2-see-speak-parts.py",
+   "args": [
+    "../06-esp32s3-motor/evidence/official/xfcn-pz254v-header-excerpts.txt",
+    "outputs/netlist/netlist-jlceda.json",
+    "J4",
+    "--format",
+    "xfcn2",
+    "--footprint",
+    "evidence/libfp-new-parts.json",
+    "--lcsc",
+    "C492401"
+   ],
+   "evidence": "evidence/gate2-j4-symbol-vs-official.txt",
+   "note": "兴飞排针图纸沿用第 6 级的摘录（按路径引用）"
+  },
+  {
+   "name": "gate2-u9-symbol-vs-official",
+   "title": "关卡二：U9（Syntiant SPH0655LM4H-1-8）的库符号对官方引脚表，封装对官方推荐焊盘图",
+   "stage": "schematic",
+   "type": "python",
+   "script": "checks/gate2-see-speak-parts.py",
+   "args": [
+    "evidence/official/syntiant-sph0655lm4h-1-reve-excerpts.txt",
+    "outputs/netlist/netlist-jlceda.json",
+    "U9",
+    "--format",
+    "sph0655",
+    "--footprint",
+    "evidence/libfp-new-parts.json",
+    "--lcsc",
+    "C22376158",
+    "--fpsrc",
+    "evidence/fpsrc-U9-C22376158.json",
+    "--allow",
+    "3:GROUND=GND",
+    "--allow-fp",
+    "ring_solid=库封装的接地环分成 4 段多边形，4 条缝各约 0.124 mm、一共盖住 317°；Syntiant 焊盘图的环是实心一整圈（分 4 段的是钢网，4X 0.200 的缝）。缝在焊盘上、不在钢网上，接地环的密封会不会受影响没核（推断：焊膏按钢网印、回流后可能连成整圈，也可能不连），工具改不了库封装，写进 unverified"
+   ],
+   "evidence": "evidence/gate2-u9-symbol-vs-official.txt",
+   "note": "第 3 脚官方叫 GROUND、库符号叫 GND，同一只接地脚。封装的进音孔是库封装自带的不镀铜挖孔 ø0.65 mm，落在 Syntiant 推荐的 PCB 孔径 0.6～1.0 mm 里（第 4 级停在这里：那颗麦克风的库封装孔只有 0.40 mm）"
+  },
+  {
+   "name": "see-speak-wiring",
+   "title": "接法、电源树、充电和电池保护、电流预算和发热：GPIO 表对网表（含上电毛刺、复位上拉）、BQ24074 外围、DW01A + FS8205A、TPS63020 外围、摄像头三路电、麦克风、功放、电池分压、最坏电流和每个件的额定值",
+   "stage": "schematic",
+   "type": "python",
+   "script": "checks/see-speak-wiring-check.py",
+   "args": [
+    "outputs/netlist/netlist-jlceda.json",
+    "../06-esp32s3-motor/evidence/official/espressif-esp32-s3-datasheet-v2.2-pin-reset-excerpts.txt",
+    "README.md",
+    "board.json"
+   ],
+   "evidence": "evidence/check-see-speak-wiring.txt",
+   "note": "39 条判据和出处写在脚本开头；GPIO 表从 README 第 1 节解析（表是唯一真相源，脚本里不另抄一份）；乐鑫上电毛刺和复位上下拉的摘录用第 6 级那一份"
+  },
+  {
+   "name": "antenna-keepout",
+   "title": "天线禁布：天线区里不能有铜",
+   "stage": "pcb",
+   "type": "eda",
+   "script": "../02-esp32s3-minimal/checks/antenna-keepout-check.js",
+   "args": {
+    "module": "U2",
+    "antenna": {
+     "halfW": 354.33,
+     "y0": 407.69,
+     "y1": 645.47
+    }
+   },
+   "numbers": [
+    "copperInAntennaZone",
+    "antennaOutsideBoard",
+    "antennaStartsAboveBoardTopBy_mil"
+   ]
+  },
+  {
+   "name": "camera-layout",
+   "title": "摄像头摆放：排线座靠板边、开口朝外；三路电的电源脚旁边有去耦电容；PCLK、XCLK 够短、没有支线",
+   "stage": "pcb",
+   "type": "eda",
+   "script": "../05-esp32s3-camera/checks/camera-layout-check.js",
+   "args": {
+    "conn": "J2",
+    "signalPads": 24,
+    "nailPads": [
+     "25",
+     "26"
+    ],
+    "maxEdgeGap_mil": 20,
+    "maxOverhang_mil": 40,
+    "maxAngle_deg": 10,
+    "supplyPins": [
+     {
+      "pin": "4",
+      "net": "CAM_AVDD"
+     },
+     {
+      "pin": "10",
+      "net": "CAM_DVDD"
+     },
+     {
+      "pin": "11",
+      "net": "CAM_DOVDD"
+     }
+    ],
+    "maxCapDistance_mm": 5,
+    "shortNets": [
+     "CAM_XCLK",
+     "CAM_PCLK"
+    ],
+    "maxShortNetLength_mm": 25
+   },
+   "numbers": [
+    "edge",
+    "edgeGap_mil",
+    "openingAngle_deg",
+    "capDistance_mm",
+    "netLength_mm",
+    "netPads",
+    "problemCount"
+   ],
+   "note": "沿用第 5 级的脚本和判据（排线座和走廊里三颗电容的位置没挪）：这些数是第 5 级定的，官方资料没给数"
+  },
+  {
+   "name": "audio-layout",
+   "title": "音频摆放：麦克风离功放和喇叭座够远、功放输出线够粗、进音孔开对了且孔里没有铜、去耦电容够近",
+   "stage": "pcb",
+   "type": "eda",
+   "script": "../04-esp32s3-audio/checks/audio-layout-check.js",
+   "args": {
+    "mic": "U9",
+    "micPortPad": "3",
+    "amp": "U8",
+    "connector": "J4",
+    "minMicToAmp_mm": 15,
+    "minMicToConnector_mm": 15,
+    "minSpkTrackToMic_mm": 10,
+    "spkNets": [
+     "SPK_P",
+     "SPK_N"
+    ],
+    "spkMinWidth_mil": 20,
+    "spkNeckRadius_mm": 1.5,
+    "hole": {
+     "minDiameter_mil": 23.62,
+     "maxDiameter_mil": 39.37,
+     "maxOffset_mil": 3,
+     "plated": false,
+     "noCopperRadiusExtra_mil": 4
+    },
+    "caps": [
+     {
+      "cap": "C25",
+      "ref": "U9",
+      "pad": "5",
+      "max_mm": 3
+     },
+     {
+      "cap": "C24",
+      "ref": "U8",
+      "pad": "7",
+      "max_mm": 3
+     },
+     {
+      "cap": "C23",
+      "ref": "U8",
+      "pad": "8",
+      "max_mm": 5
+     }
+    ]
+   },
+   "numbers": [
+    "micToAmp_mm",
+    "micToConnector_mm",
+    "spkTrackToMic_mm",
+    "spkThinOutsideNeck",
+    "spkWideSegments",
+    "holeOffset_mil",
+    "holeDiameter_mil",
+    "copperInHole",
+    "maxCapDistance_mm",
+    "problemCount"
+   ],
+   "note": "沿用第 4 级的脚本（按路径引用）。判据的出处：孔径 0.6～1.0 mm（23.62～39.37 mil）是 Syntiant 手册第 8 页 NOTES「the recommended PCB Hole Diameter is 0.6 ≤ D ≤ 1.0mm」；孔不镀铜是库封装自带挖孔的做法；15 mm、10 mm、20 mil、去耦 3 / 5 mm 照第 4 级（都是第 4 级定的，官方只说 as close as possible / wide, low-resistance）。脚本里那条反向自检「接地环每一段中心离孔心 20–32 mil」是按 TDK 那颗的环写的；这颗环 ø1.025 / ø1.625 mm，段中心离孔心约 26.1 mil，也落在里面"
+  },
+  {
+   "name": "see-speak-layout",
+   "title": "这块板的 PCB：大电流线宽（9 根网络按电流逐段算）、两颗芯片散热焊盘下的过孔、去耦电容和串联电阻离脚近、麦克风旁不放 Class 2 电容、插座和开关靠板边、电池插座的 + / - 丝印",
+   "stage": "pcb",
+   "type": "eda",
+   "script": "checks/see-speak-layout-check.js",
+   "args": {
+    "width": {
+     "ipc": {
+      "k": 0.048,
+      "dT_C": 20,
+      "copper_mil": 1.378
+     },
+     "neckRadius_mil": 60,
+     "trees": [
+      {
+       "net": "BAT",
+       "source": "J3",
+       "sinks_A": {
+        "U5": 1.35,
+        "C13": 0,
+        "R19": 0.001,
+        "R24": 0.0001
+       }
+      },
+      {
+       "net": "BAT_N",
+       "source": "J3",
+       "sinks_A": {
+        "Q1": 1.35,
+        "U6": 0.001,
+        "C15": 0
+       }
+      },
+      {
+       "net": "SYS",
+       "source": "U5",
+       "sinks_A": {
+        "U7": 1.0,
+        "U8": 0.5,
+        "R7": 0.003,
+        "SW3": 0.0001,
+        "C14": 0,
+        "C16": 0,
+        "C17": 0,
+        "C23": 0,
+        "C24": 0
+       }
+      },
+      {
+       "net": "TPS_L1",
+       "source": "U7",
+       "sinks_A": {
+        "L1": 1.2
+       }
+      },
+      {
+       "net": "TPS_L2",
+       "source": "L1",
+       "sinks_A": {
+        "U7": 1.2
+       }
+      },
+      {
+       "net": "3V3",
+       "source": "U7",
+       "sinks_A": {
+        "U2": 0.51,
+        "U3": 0.06,
+        "U4": 0.06,
+        "U9": 0.004,
+        "R5": 0.001,
+        "R6": 0.001,
+        "R12": 0.001,
+        "R13": 0.001
+       }
+      },
+      {
+       "net": "VBUS",
+       "source": "J1",
+       "sinks_A": {
+        "U5": 0.5,
+        "C1": 0
+       }
+      },
+      {
+       "net": "SPK_P",
+       "source": "U8",
+       "sinks_A": {
+        "J4": 0.5
+       }
+      },
+      {
+       "net": "SPK_N",
+       "source": "J4",
+       "sinks_A": {
+        "U8": 0.5
+       }
+      }
+     ]
+    },
+    "thermal": [
+     {
+      "ic": "U5",
+      "epPad": "17",
+      "net": "GND",
+      "epHalf_mil": [
+       33.46,
+       33.46
+      ],
+      "minViasInEp": 4,
+      "minHole_mil": 11.81
+     },
+     {
+      "ic": "U7",
+      "epPad": "15",
+      "net": "GND",
+      "epHalf_mil": [
+       31.1,
+       86.61
+      ],
+      "minViasInEp": 3,
+      "minHole_mil": 11.81
+     }
+    ],
+    "near": [
+     {
+      "part": "C1",
+      "pin": "U5.13",
+      "net": "VBUS",
+      "max_mm": 3
+     },
+     {
+      "part": "C14",
+      "pin": "U5.10",
+      "net": "SYS",
+      "max_mm": 3
+     },
+     {
+      "part": "C13",
+      "pin": "U5.3",
+      "net": "BAT",
+      "max_mm": 5
+     },
+     {
+      "part": "C16",
+      "pin": "U7.10",
+      "net": "SYS",
+      "max_mm": 3
+     },
+     {
+      "part": "C17",
+      "pin": "U7.11",
+      "net": "SYS",
+      "max_mm": 5
+     },
+     {
+      "part": "C19",
+      "pin": "U7.4",
+      "net": "3V3",
+      "max_mm": 3
+     },
+     {
+      "part": "C20",
+      "pin": "U7.4",
+      "net": "3V3",
+      "max_mm": 6
+     },
+     {
+      "part": "C21",
+      "pin": "U7.4",
+      "net": "3V3",
+      "max_mm": 6
+     },
+     {
+      "part": "C18",
+      "pin": "U7.1",
+      "net": "TPS_VINA",
+      "max_mm": 3
+     },
+     {
+      "part": "R22",
+      "pin": "U7.3",
+      "net": "TPS_FB",
+      "max_mm": 3
+     },
+     {
+      "part": "L1",
+      "pin": "U7.8",
+      "net": "TPS_L1",
+      "max_mm": 5
+     },
+     {
+      "part": "L1",
+      "pin": "U7.7",
+      "net": "TPS_L2",
+      "max_mm": 5
+     },
+     {
+      "part": "C15",
+      "pin": "U6.5",
+      "net": "DW_VCC",
+      "max_mm": 3
+     },
+     {
+      "part": "R28",
+      "pin": "U9.1",
+      "net": "MIC_DATA_M",
+      "max_mm": 3
+     },
+     {
+      "part": "R27",
+      "pin": "U2.34",
+      "net": "MIC_CLK",
+      "max_mm": 3
+     },
+     {
+      "part": "R29",
+      "pin": "U2.38",
+      "net": "MIC_DATA",
+      "max_mm": 3
+     },
+     {
+      "part": "C22",
+      "pin": "U2.39",
+      "net": "BAT_ADC",
+      "max_mm": 3
+     },
+     {
+      "part": "C4",
+      "pin": "U2.2",
+      "net": "3V3",
+      "max_mm": 3
+     },
+     {
+      "part": "R26",
+      "pin": "U8.4",
+      "net": "AMP_SDMODE",
+      "max_mm": 5
+     }
+    ],
+    "mic": {
+     "ref": "U9",
+     "vddPin": "5",
+     "c0g": [
+      "C25"
+     ],
+     "minClass2_mm": 5
+    },
+    "edge": [
+     {
+      "ref": "J4",
+      "edge": "right",
+      "maxGap_mil": 40,
+      "maxOverhang_mil": 0
+     },
+     {
+      "ref": "SW3",
+      "edge": "bottom",
+      "maxOverhang_mil": 80,
+      "minOverhang_mil": 10,
+      "why": "拨杆要伸出板边才拨得到"
+     },
+     {
+      "ref": "J1",
+      "edge": "bottom",
+      "maxGap_mil": 0,
+      "maxOverhang_mil": 40
+     }
+    ],
+    "marks": {
+     "ref": "J3",
+     "layer": 3,
+     "maxDistance_mm": 4,
+     "items": [
+      {
+       "pad": "1",
+       "net": "BAT",
+       "text": "+"
+      },
+      {
+       "pad": "2",
+       "net": "BAT_N",
+       "text": "-"
+      }
+     ]
+    }
+   },
+   "numbers": [
+    "requiredWidth_mil",
+    "tooThinSegments",
+    "thermal",
+    "near_mm",
+    "mic",
+    "edge",
+    "marks",
+    "problemCount"
+   ],
+   "note": "判据的出处：IPC-2221 外层公式和 k、温升 20 °C、1 oz 铜厚照第 6 级；电流由原理图检查 see-speak-wiring 第 39 条核过不小于最坏值（电池 1.31 A 取 1.35、升降压峰值 1.01 A 取 1.2、喇叭峰值 0.48 A 取 0.5、3V3 0.625 A 按负载拆开）；散热焊盘尺寸从 olb.py libfp 读的库封装；去耦距离 3 mm（100 nF、输入输出电容）、5 mm（第二颗、BAT 电容、电感）、6 mm（3 颗 22 µF 0805 并排的第 2、3 颗）是我定的——TI 只说 as close as possible，没给数；麦克风旁 Class 2 电容的 5 mm 是我定的，Syntiant 只说 near the microphone；J4 离右板边 ≤ 40 mil 照第 6 级端子；拨动开关拨杆伸出板边 10～80 mil、Type-C 座伸出 ≤ 40 mil 是我定的；+ / - 丝印离焊盘 ≤ 4 mm 是我定的"
+  }
+ ],
+ "unverified": [
+  "电路没仿真、没打样、没人复核，线是自动布的（极速布线引擎）；电池供电、边用边充都没上电试过",
+  "（沿自第 3 级）极速布线引擎的布线规则只对齐了 DRC 的两项间距，别的规则项没有逐项核对；依据只是布完后 DRC 0 条",
+  "（沿自第 3 级）极速引擎补布地线时不认铺出来的铜皮，接地除了铜皮还多连了很多段地线，没有清理",
+  "官方资料：风华 1206CG104J500NT、长江微电 FHD4020S、迪浦 DW01A、富芯森美 FS8205A、JST PH、首韩 MSK12C02 这 6 份手册是立创商城给料号挂的厂家 PDF（海外站接口 pdfUrl），不是从厂家官网直接取的",
+  "BQ24074：手册引脚图写的是 RGT0016B 封装，推荐焊盘图只有 RGT0016C，B、C 差在哪手册没写；库封装按 C 版核，两列焊盘中心距 3.0 对 2.8 mm、焊盘长 0.85 对 0.6 mm（多出的在外端）",
+  "BQ24074 结温约 96 °C 是用 TI 的 JEDEC 热阻 44.5 °C/W 算的；这是两层小板，散热焊盘下只有 4 个 0.3 mm 过孔，实际会更热，没测。芯片超过 125 °C 会自己降充电电流（TI 叫 thermal regulation），不会烧，但充得慢",
+  "TPS63020：PS/SYNC 接高 = 一直强制 PWM（照 TI Figure 7），轻负载效率比省电模式低，待机电流会大一些，没算多大；负载突变时 3V3 往下掉多少没仿真",
+  "TPS63020 散热焊盘里只放了 3 个 0.3 mm 过孔（TI 推荐图 15 个 0.2 mm），按损耗约 0.37 W 算不是瓶颈（推断）",
+  "电感 FHD4020S-1R5MT、拨动开关 MSK12C02、JST 插座、麦克风的库封装和厂家推荐焊盘有出入（焊盘偏大或孔偏大、麦克风接地环分 4 段），工具改不了库封装，都登记在关卡二的 --allow-fp 里",
+  "麦克风：Syntiant 手册只给了 1.8 V 供电时的电流，3.3 V 时的电流是按电压比例推的（约 4 mA）；接地环分 4 段对声学密封有没有影响没核",
+  "麦克风的进音孔 ø0.65 mm 是元件库封装自带的挖孔；机壳开孔（Syntiant 推荐 1.0～1.5 mm）和垫圈不在这块板的范围里",
+  "电池：板上没有 NTC，BQ24074 的 TS 脚接 10 kΩ 到地，充电时不看电池温度；电池插座反接没有保护（BQ24074 的 BAT 脚绝对最大值 -0.3 V），只靠丝印 + / - 和 README 提醒；JST PH 线序各家电池不统一",
+  "电池放到 2.5～3.0 V 之间时 DW01A 还没断（过放门限 2.4～2.6 V），TPS63020 仍能工作；程序应在 BAT_ADC 读到约 3.0 V 时自己关机，这一条是固件的事，板子管不了",
+  "只插 USB、不接电池时，射频 + 功放同时到峰值约要 1.06 A，USB500 只给 0.5 A，会掉电（README 2.1）；只插 USB 时能开机、能跑轻负载，没试",
+  "USB 只用 5.1 kΩ 下拉、不读 CC 上的电流档位，输入限流 500 mA；BQ24074 的 ILIM 1.8 kΩ 在 USB500 模式下不起作用（改接法时约 0.9 A）",
+  "BAT_ADC 接 ADC1 的说法（用 Wi-Fi 时 ADC2 不能用）来自乐鑫 ESP-IDF 文档，没摘",
+  "功放 8 Ω 喇叭是设计值；接 4 Ω 喇叭时最坏电池电流离 DW01A 过流起跳不到 20%（原理图检查打印了这一条），README 写明只能接 8 Ω",
+  "丝印字高 1 mm、线宽 0.153 mm 是嘉立创丝印的最小要求，凭记忆，没摘",
+  "PCB 去耦距离、麦克风旁 Class 2 电容 5 mm、拨杆伸出板边 10～80 mil 这些数是我定的，官方没给数"
+ ]
+}

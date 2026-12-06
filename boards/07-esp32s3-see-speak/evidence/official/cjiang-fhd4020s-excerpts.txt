@@ -1,0 +1,24 @@
+# 长江微电（CJIANG）FHD 系列绕线功率电感手册原文摘录（用 FHD4020S-1R5MT）
+# 文档：Wire Wound SMD Power Inductors – FHD Series，8 页（PDF 文字层是空的，全部看图抄录）
+# 地址：立创商城给 C843298 挂的厂家资料 https://datasheet.lcsc.com/datasheet/pdf/895b2de440259a112d2e51bc5015ac76.pdf?productCode=C843298（海外站接口 pdfUrl；12-05 第一轮取回）
+#       长江微电官网（页脚 WWWW.CJIANG.TW）没有去取；这份不是从厂家官网直接取的，写进 unverified。
+# SHA-256 b0660c9bfa322ef354f765eadd567723a75ed13677fa9fc9657185326b27bca9；pdftoppm -r 110 / -r 160 转成图看
+# 版权归原厂，只为核对出处而引用。
+
+===== 看图抄录：第 1 页 =====
+Operating temperature range : -40℃~+125℃ (Including self-heating)
+PRODUCT IDENTIFICATION：FHD 4020 S -1R5 M T = 型号 / 4.0x4.0x2.0 / S Type / 1.5µH / ±20% / Tape & Reel
+===== 看图抄录 END
+
+===== 看图抄录：第 2 页 SHAPE AND DIMENSIONS（单位 mm） =====
+FHD4020 Fig.2：A 4.0±0.2，B 4.0±0.2，C 2.0 Max.，D 3.1±0.2，E 0.95±0.2，F 2.1±0.2；推荐焊盘 a Typ. 1.9（两焊盘间隙 H）、b Typ. 1.10（焊盘深 I）、c Typ. 3.7（焊盘宽 G）
+===== 看图抄录 END
+
+===== 看图抄录：第 6 页 SPECIFICATIONS FHD4020S Series =====
+FHD4020S-1R5MT：Inductance 1.5±20%（1MHz/1V）；DCR Max. 0.038 Ω、Typ. 0.032 Ω；Isat Max. 7.70 A、Typ. 9.60 A；Irms Max. 5.20 A、Typ. 6.00 A
+Note: ※1: Rated current: Isat(max.) or Irms(max.), whichever is smaller;
+※2: Isat: Max. Value, DC current at which the inductance drops less than 30% from its value without current; Typ. Value, DC current at which the inductance drops 30% from its value without current;
+※3: Irms: DC current that causes the temperature rise (ΔT) from 20℃ ambient. For Max. Value, ΔT<40℃; for Typ. Value, ΔT is approximate 40℃.
+The part temperature (ambient + temp. rise) should not exceed 125℃ under worst case operating conditions.
+（读法：这家把「保证值」写在 Max. 一栏——在 7.70 A 时电感量下降不到 30%。）
+===== 看图抄录 END

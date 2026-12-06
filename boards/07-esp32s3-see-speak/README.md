@@ -2,7 +2,7 @@
 author: Claude 子 agent（Claude Code 派出的子会话，无人值守运行；模型 claude-opus-5-5）
 date: 2026-12-06
 layer: AI 草稿·未过目
-status: 做到第 1 阶段（GPIO 表、电源树和最坏电流预算、选料已定）。下一步：写三张表、官方资料摘录和板级检查判据，先提交判据再第一次跑。
+status: 做到第 2 阶段（三张表、官方资料摘录、两个阶段的板级检查判据已写定并提交，还没跑过）。下一步：python3 tools/olb.py run boards/07-esp32s3-see-speak --fresh，先过原理图阶段。
 client: 嘉立创EDA 专业版（大陆版，lceda-pro），半离线模式，全程不登录
 skill: 本仓库 SKILL.md + 官方 easyeda-cli Skill
 previous: 第 5 级（摄像头）= ../05-esp32s3-camera/README.md；第 4 级（音频，没走通）= ../04-esp32s3-audio/README.md；第 6 级（电流预算的做法）= ../06-esp32s3-motor/README.md
@@ -10,7 +10,7 @@ previous: 第 5 级（摄像头）= ../05-esp32s3-camera/README.md；第 4 级�
 
 # 板子阶梯第 7 级：会看会说的小设备板
 
-> **做到哪：** 第 1 阶段（GPIO 表、电源树、电流预算、选料）。**下一步：** 写 parts / nets / pcb-layout / board.json、摘录官方资料、写板级检查并先提交判据，再跑原理图阶段。
+> **做到哪：** 第 2 阶段：parts.json（69 颗）、nets.json（279 只脚）、pcb-layout.json、board.json（20 项板级检查、判据和出处）写定，新器件的官方资料摘录在 evidence/official/，**判据在第一次跑之前提交**。**下一步：** `python3 tools/olb.py run boards/07-esp32s3-see-speak --fresh`，先过原理图阶段（ERC、关卡一、关卡二和接法检查）。
 >
 > 这一级中途被打断过一次：12-05 11:55 开工的第一轮在选料查手册时被合盖打断（约 110 次工具调用，没有提交）；12-06 接力，`_raw/` 里上一轮取回的手册逐个核过是完整 PDF 后接着用，GPIO 表、电源树、电流预算从头定。
 
@@ -96,7 +96,7 @@ USB Type-C VBUS (5 V) ──► U5 BQ24074 充电 + 电源路径 ──► SYS (
 | 保护管 FS8205A 功耗 | 1.5 W | 0.11 W | 够 |
 | JST PH 电池插座 | 2 A | 1.31 A | 0.69 A |
 | TPS63020 输出电流 | 输入 > 2.5 V 时 2 A | 0.63 A | 输入 2.73 V 离 2.5 V 只差 0.23 V |
-| TPS63020 开关电流 | 3.5 A（最小限流值） | 峰值约 1.23 A | 够 |
+| TPS63020 开关电流 | 3.5 A（最小限流值） | 峰值约 1.00 A（TI 式 2，开关频率取最小 2.2 MHz、电感取 -20%） | 够 |
 | 电感 FHD4020S-1R5MT 饱和电流 | 7.7 A | 高于 TPS63020 限流最大值 4.5 A | 限流时也不饱和 |
 
 **3V3 在电池 3.0 V 时**：升降压芯片的输出由反馈电阻定，3.19～3.37 V（反馈电压 ±1%、电阻 ±1%），和输入是 2.73 V 还是 4.2 V 无关；输入离芯片能工作的下限 1.8 V 还有约 0.9 V；输出电流 0.63 A 离手册 2 A 还有约 1.4 A。负载突变时会往下掉多少，没仿真、没测（没核实）。

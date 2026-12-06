@@ -110,6 +110,30 @@ def check_board(bdir):
             E(f"board.json：孔 {hn} 要写 diameter_mil（孔径，单位 mil，大于 0）")
         if not isinstance(h.get("plated", False), bool):
             E(f"board.json：孔 {hn} 的 plated 只能是 true 或 false")
+    texts = (cfg.get("pcb") or {}).get("texts") or []
+    if not isinstance(texts, list):
+        E("board.json：pcb.texts 要写成列表")
+        texts = []
+    for t in texts:
+        tn = t.get("name") if isinstance(t, dict) else None
+        if not tn:
+            E("board.json：pcb.texts 的每一项要是对象，并且有 name")
+            continue
+        if not (isinstance(t.get("text"), str) and t["text"].strip()):
+            E(f"board.json：丝印文字 {tn} 要写 text（印什么字）")
+        if t.get("layer", "top") not in ("top", "bottom"):
+            E(f"board.json：丝印文字 {tn} 的 layer 只能是 top 或 bottom")
+        at = t.get("at_mil")
+        if at is not None and not (isinstance(at, list) and len(at) == 2 and all(isinstance(v, (int, float)) for v in at)):
+            E(f"board.json：丝印文字 {tn} 的 at_mil 要写成 [x, y]（单位 mil）")
+        if at is None and not re.fullmatch(r"[A-Za-z]+[0-9]+\.[A-Za-z0-9]+", str(t.get("pad", ""))):
+            E(f"board.json：丝印文字 {tn} 要写 at_mil（板子坐标），或 pad（写成 位号.焊盘号）配 offset_mil")
+        off = t.get("offset_mil")
+        if off is not None and not (isinstance(off, list) and len(off) == 2 and all(isinstance(v, (int, float)) for v in off)):
+            E(f"board.json：丝印文字 {tn} 的 offset_mil 要写成 [dx, dy]（单位 mil）")
+        for k in ("size_mil", "line_mil"):
+            if t.get(k) is not None and not (isinstance(t[k], (int, float)) and t[k] > 0):
+                E(f"board.json：丝印文字 {tn} 的 {k} 要是大于 0 的数")
     vias = (cfg.get("pcb") or {}).get("vias") or []
     if not isinstance(vias, list):
         E("board.json：pcb.vias 要写成列表")
@@ -194,6 +218,9 @@ def check_board(bdir):
     for v in vias:
         if isinstance(v, dict) and v.get("pad") and str(v["pad"]).split(".")[0] not in refset:
             E(f"board.json：过孔组 {v.get('name')} 用到的器件 {str(v['pad']).split('.')[0]} 不在 parts.json 里")
+    for t in texts:
+        if isinstance(t, dict) and t.get("pad") and str(t["pad"]).split(".")[0] not in refset:
+            E(f"board.json：丝印文字 {t.get('name')} 用到的器件 {str(t['pad']).split('.')[0]} 不在 parts.json 里")
     for h in holes:
         if isinstance(h, dict) and h.get("pad") and str(h["pad"]).split(".")[0] not in refset:
             E(f"board.json：孔 {h.get('name')} 用到的器件 {str(h['pad']).split('.')[0]} 不在 parts.json 里")

@@ -1,0 +1,106 @@
+# 富芯森美（FUXINSEMI）FS8205A 双 N 沟道 MOS 管手册原文摘录（只摘这块板用到的段落）
+# 文档：FS8205A N-Channel Enhancement Mode MOSFET，Ver2.1，4 页，页脚 www.fuxinsemi.com
+# 地址：立创商城给 C908265 挂的厂家资料 https://datasheet.lcsc.com/datasheet/pdf/5d5d336ed528176185784e3faf8fb551.pdf?productCode=C908265（海外站接口 pdfUrl；12-05 第一轮取回、12-06 核过是完整 PDF）
+#       富芯森美官网没有去取；这份不是从厂家官网直接取的，写进 unverified。
+# SHA-256 7896e3ce79a3accfd6cd8b7aecd420c72c173cef8ff2e552fa03e6c9bd67e796；转换：pdftotext -layout；行号按 text.split("\n") 数
+# 版权归原厂，只为核对出处而引用。
+
+===== 第 1 页 Product Summary、Marking（文字层）（转出文本第 1–46 行，原样） =====
+                                                                         FS8205A
+                                                                         N-Channel Enhancement Mode MOSFET
+
+
+
+
+Product Summary
+
+    V(BR)DSS               RDS(on)MAX             ID
+                       25mΩ@4.5V
+        20V                                      6A
+                       32mΩ@2.5V
+
+
+
+
+Feature                                                        Application
+    Advanced trench process technology                               Battery protection
+    High density cell design for ultra low on-resistance             Switching application
+
+
+
+
+Package                                                             Circuit diagram
+
+
+
+
+        SOT-23-6L
+
+
+Marking
+
+    G1     D1/D2      G2
+
+
+
+
+         8205A
+
+   S1      D1/D2      S2
+
+
+
+
+www.fuxinsemi.com                                          Page 1                                     Ver2.1
+===== 第 1 页 Product Summary、Marking（文字层） END
+
+===== Absolute maximum ratings、Electrical characteristics（转出文本第 52–92 行，原样） =====
+
+Absolute maximum ratings (Ta=25℃ unless otherwise noted)
+                                      Parameter                                        Symbol                Value                    Unit
+     Drain-Source Voltage                                                                VDS                  20                       V
+     Gate-Source Voltage                                                                 VGS                  ±12                      V
+     Continuous Drain Current                                                             ID                   6                       A
+     Pulsed Drain Current                                                                 IDM                 25                       A
+     Power Dissipation                                                                    PD                  1.5                      W
+     Junction Temperature                                                                 TJ               -55 ~ +150                 ℃
+     Storage Temperature                                                                 TSTG              -55 ~ +150                 ℃
+Electrical characteristics (TA=25 oC, unless otherwise noted)
+                       Parameter                                    Symbol           Test Condition            Min.     Typ.   Max.        Unit
+     Static Characteristics
+     Drain-source breakdown voltage                                 V(BR)DSS   VGS = 0V, ID =250µA             20                            V
+     Zero gate voltage drain current                                  IDSS     VDS =20V,VGS = 0V                                1          µA
+     Gate-body leakage current                                        IGSS     VGS =±12V, VDS = 0V                             ±100        nA
+     Gate threshold voltage                                         VGS(th)    VDS =VGS, ID =250µA             0.5             1.2           V
+
+                                                1)
+                                                                               VGS =4.5V, ID =6.0A                      18     25
+     Drain-source on-resistance                                     RDS(on)                                                                mΩ
+                                                                               VGS =2.5V, ID =5.0A                      23     32
+                                               1)
+     Forward transconductance                                         gFS      VDS =5V, ID =7A                  9                            S
+                                              2)
+     Dynamic characteristics
+     Input Capacitance                                                Ciss                                              800
+     Output Capacitance                                              Coss      VDS =8V,VGS =0V,f =1MHz                  155                  pF
+     Reverse Transfer Capacitance                                     Crss                                              125
+     Total Gate Charge                                                Qg                                                11
+     Gate-Source Charge                                               Qgs      VDS =10V,VGS =4.5V,ID =4A                2.3                nC
+     Gate-Drain Charge                                                Qgd                                               2.5
+     Turn-on delay time                                              td(on)                                             13
+     Turn-on rise time                                                 tr      VDD=10V,VGS=4V,                           54
+                                                                                                                                           nS
+     Turn-off delay time                                             td(off)   ID =1A,,RGEN=10Ω                         18
+     Turn-off fall time                                                tf                                               11
+     Source-Drain Diode characteristics
+     Diode Forward voltage                                            VDS      VGS =0V, IS=4.0A                                1.2           V
+Notes:
+1)       Pulse Test: Pulse Width < 300µs, Duty Cycle ≤2%.
+===== Absolute maximum ratings、Electrical characteristics END
+
+===== 看图抄录：第 1 页 Marking 和 Circuit diagram（pdftoppm -r 100 转成图看） =====
+Marking 图：上排从左到右印 G1、D1/D2、G2；下排从左到右印 S1、D1/D2、S2；圆点（第 1 脚标记）在左下角。
+Circuit diagram：两颗 N 沟道管，D1、D2 连在一起；G1、S1 是第一颗，G2、S2 是第二颗。
+图上没有印脚号。按 SOT-23-6 的通用编号（第 1 脚在圆点处，俯视逆时针）读作：1 S1、2 D1/D2、3 S2、4 G2、5 D1/D2、6 G1。
+（这一行是看图加通用编号推出来的，不是手册原文；可信度低于程序从表格里解析的。）
+===== 看图抄录 END

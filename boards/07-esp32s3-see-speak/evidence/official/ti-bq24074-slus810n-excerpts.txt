@@ -1,0 +1,529 @@
+# TI BQ2407x（用 BQ24074）数据手册原文摘录（只摘这块板用到的段落）
+# 文档：BQ2407x Standalone 1-Cell 1.5-A Linear Battery Charger with PowerPath datasheet (Rev. N)，SLUS810N，SEPTEMBER 2008 – REVISED OCTOBER 2021，55 页
+# 地址：https://www.ti.com/lit/ds/symlink/bq24074.pdf （厂家官网；12-06 用 curl 重新下载一次，SHA-256 和 _raw/official/ti-bq24074.pdf 一致；pdfinfo 标题、页数和上面一致）
+# SHA-256 4fe4e4f9855501f83b400c6932e3098439e51c50539e40dc45b44a8d509e8db1；转换：pdftotext -layout；行号按 text.split("\n") 数
+# 注意：第 53 页推荐焊盘图是图，在末尾「看图抄录」一节，可信度低于程序转出的文本。
+# 版权归 Texas Instruments，只为核对出处而引用。
+
+===== 6 Device Comparison Table：BQ24074 的 VOVP 10.5 V、VBAT(REG) 4.2 V、VOUT(REG) 4.4 V（转出文本第 262–277 行，原样） =====
+
+
+6 Device Comparison Table
+                                                                                                                  OPTIONAL
+    PART NUMBER (1) (2)    VOVP        VBAT(REG)        VOUT(REG)            VDPPM             TS METHOD                            PACKAGE
+                                                                                                                  FUNCTION
+         BQ24072           6.6 V         4.2 V        VBAT + 225 mV     VO(REG) – 100 mV                              TD
+         BQ24073           6.6 V         4.2 V            4.4 V         VO(REG) – 100 mV                              TD
+         BQ24074           10.5 V        4.2 V            4.4 V         VO(REG) – 100 mV                             ITERM
+         BQ24075           6.6 V         4.2 V            5.5 V               4.3 V           Current Based         SYSOFF
+         BQ24076           6.6 V         4.4 V        VBAT + 225 mV     VO(REG) – 100 mV                            SYSOFF
+                                                                                                                                    RGT0016C
+         BQ24078           6.6 V        4.35 V        VBAT + 225 mV     VO(REG) – 100 mV                            SYSOFF
+         BQ24079           6.6 V         4.1 V            5.5 V               4.3 V                                 SYSOFF
+        BQ24072T           6.6 V         4.2 V        VBAT + 225 mV     VO(REG) – 100 mV                              TD
+        BQ24075T           6.6 V         4.2 V            5.5 V               4.3 V           Voltage Based         SYSOFF
+===== 6 Device Comparison Table：BQ24074 的 VOVP 10.5 V、VBAT(REG) 4.2 V、VOUT(REG) 4.4 V END
+
+===== Figure 7-2 BQ24074 RGT0016B 引脚图（俯视）（转出文本第 326–352 行，原样） =====
+
+
+
+
+                                                            16     15        14      13
+
+                                                   TS   1                                  12          ILIM
+
+                                                  BAT   2                                  11          OUT
+                                                                   Thermal
+                                                  BAT   3              Pad                 10          OUT
+
+                                                  CE    4                                  9           CHG
+
+                                                            5      6         7       8
+
+
+
+
+                                                            EN2    EN1
+                                                                             PGOOD
+                                                                                     VSS        Not to scale
+
+
+
+                                  Figure 7-2. BQ24074 RGT0016B Package 16 Pins Top View
+
+===== Figure 7-2 BQ24074 RGT0016B 引脚图（俯视） END
+
+===== Table 7-1 Pin Functions（'74 一栏是 BQ24074）（转出文本第 388–470 行，原样） =====
+
+              Figure 7-3. BQ24075 RGT0016C Package, BQ24079 RGT0016B Package 16 Pins Top View
+
+                                                                   Table 7-1. Pin Functions
+                        PIN
+                                                  I/O                                                            DESCRIPTION
+    NAME       '72, '73        '74     '75, '79
+                                                        Charger Power Stage Output and Battery Voltage Sense Input. Connect BAT to the positive terminal of the
+    BAT          2, 3          2, 3     2, 3      I/O
+                                                        battery. Bypass BAT to VSS with a 4.7-μF to 47-μF ceramic capacitor.
+                                                        Charge Enable Active-Low Input. Connect CE to a high logic level to disable battery charging. OUT is active
+                                                        and battery supplement mode is still available. Connect CE to a low logic level to enable the battery charger.
+    CE            4             4         4        I
+                                                        CE is internally pulled down with approximately 285 kΩ. Do not leave CE unconnected to ensure proper
+                                                        operation.
+                                                        Open-Drain Charging Status Indication Output. CHG pulls to VSS when the battery is charging. CHG is high
+    CHG           9             9         9       O     impedance when charging is complete and when charger is disabled. Connect CHG to the desired logic
+                                                        voltage rail using a 1kΩ-100kΩ resistor, or use with an LED for visual indication.
+    EN1           6             6         6        I    Input Current Limit Configuration Inputs. Use EN1 and EN2 control the maximum input current and enable
+                                                        USB compliance. See Table 7-2 for the description of the operation states. EN1 and EN2 are internally pulled
+    EN2           5             5         5        I    down with ≉285 kΩ. Do not leave EN1 or EN2 unconnected to ensure proper operation.
+                                                        Adjustable Current Limit Programming Input. Connect a 1100-Ω to 8-kΩ resistor from ILIM to VSS to program
+    ILIM         12            12        12        I    the maximum input current (EN2=1, EN1=0). The input current includes the system load and the battery
+                                                        charge current. Leaving ILIM unconnected disables all charging.
+                                                        Input Power Connection. Connect IN to the external DC supply (AC adapter or USB port). The input operating
+                                                        range is 4.35 V to 6.6 V (BQ24072, BQ24073, BQ24075, and BQ24079) or 4.35 V to 10.5 V (bq24074). The
+    IN           13            13        13        I
+                                                        input can accept voltages up to 26 V without damage but operation is suspended. Connect bypass capacitor
+                                                        1 μF to 10 μF to VSS.
+                                                        Fast Charge Current Programming Input. Connect a 590-Ω to 8.9-kΩ resistor from ISET to VSS to program
+                                                        the fast charge current level. Charging is disabled if ISET is left unconnected. While charging, the voltage at
+    ISET         16            16        16       I/O
+                                                        ISET reflects the actual charging current and can be used to monitor charge current. See Section 9.3.5.1 for
+                                                        more details.
+                                                        Termination Current Programming Input. Connect a 0-Ω to 15-kΩ resistor from ITERM to VSS to program the
+    ITERM         –            15         –        I    termination current. Leave ITERM unconnected to set the termination current to the default 10% termination
+                                                        threshold.
+                                                        System Supply Output. OUT provides a regulated output when the input is below the OVP threshold and
+                                                        above the regulation voltage. When the input is out of the operation range, OUT is connected to VBAT except
+    OUT         10, 11        10, 11   10, 11     O
+                                                        when SYSOFF is high (BQ24075 and BQ24079 only). Connect OUT to the system load. Bypass OUT to VSS
+                                                        with a 4.7-μF to 47-μF ceramic capacitor.
+                                                        Open-drain Power Good Status Indication Output. PGOOD pulls to VSS when a valid input source is
+    PGOOD         7             7         7       O     detected. PGOOD is high-impedance when the input power is not within specified limits. Connect PGOOD to
+                                                        the desired logic voltage rail using a 1-kΩ to 100-kΩ resistor, or use with an LED for visual indication.
+                                                        System Enable Input. Connect SYSOFF high to turn off the FET connecting the battery to the system
+                                                        output. When an adapter is connected, charging is also disabled. Connect SYSOFF low for normal operation.
+    SYSOFF        –             –        15        I
+                                                        SYSOFF is internally pulled up to VBAT through a large resistor (approximately 5 MΩ). Do not leave SYSOFF
+                                                        unconnected to ensure proper operation.
+
+
+
+
+8          Submit Document Feedback                                                                                             Copyright © 2021 Texas Instruments Incorporated
+
+                                              Product Folder Links: BQ24072 BQ24073 BQ24074 BQ24075 BQ24079
+                                                                                               BQ24072, BQ24073, BQ24074, BQ24075, BQ24079
+www.ti.com                                                                                           SLUS810N – SEPTEMBER 2008 – REVISED OCTOBER 2021
+
+                                                     Table 7-1. Pin Functions (continued)
+                    PIN
+                                             I/O                                                    DESCRIPTION
+ NAME        '72, '73     '74    '75, '79
+                                                   Termination Disable Input. Connect TD high to disable charger termination. Connect TD to VSS to enable
+                                                   charger termination. TD is checked during startup only and cannot be changed during operation. See the TD
+ TD            15         –         –         I
+                                                   section in this datasheet for a description of the behavior when termination is disabled. TD is internally pulled
+                                                   down to VSS with approximately 285 kΩ. Do not leave TD unconnected to ensure proper operation.
+                                                   There is an internal electrical connection between the exposed thermal pad and the VSS pin of the device.
+ Thermal                                           The thermal pad must be connected to the same potential as the VSS pin on the printed circuit board. Do not
+                —         —        —         –
+ Pad                                               use the thermal pad as the primary ground input for the device. VSS pin must be connected to ground at all
+                                                   times.
+                                                   Timer Programming Input. TMR controls the pre-charge and fast-charge safety timers. Connect TMR to VSS
+ TMR           14         14       14         I    to disable all safety timers. Connect a 18-kΩ to 72-kΩ resistor between TMR and VSS to program the timers a
+                                                   desired length. Leave TMR unconnected to set the timers to the default values.
+                                                   External NTC Thermistor Input. Connect the TS input to the NTC thermistor in the battery pack. TS monitors a
+ TS             1         1         1         I    10kΩ NTC thermistor. For applications that do not use the TS function, connect a 10-kΩ fixed resistor from TS
+                                                   to VSS to maintain a valid voltage level on TS.
+ VSS            8         8         8        –     Ground. Connect to the thermal pad and to the ground rail of the circuit.
+
+
+===== Table 7-1 Pin Functions（'74 一栏是 BQ24074） END
+
+===== Table 7-2 EN1/EN2 Settings（转出文本第 471–480 行，原样） =====
+                                                            Table 7-2. EN1/EN2 Settings
+                                            EN2       EN1      MAXIMUM INPUT CURRENT INTO IN PIN
+                                             0          0      100 mA. USB100 mode
+                                             0          1      500 mA. USB500 mode
+                                             1          0      Set by an external resistor from ILIM to VSS
+                                             1          1      Standby (USB suspend mode)
+
+
+
+
+===== Table 7-2 EN1/EN2 Settings END
+
+===== 8.1 Absolute Maximum Ratings（转出文本第 486–508 行，原样） =====
+
+8 Specifications
+8.1 Absolute Maximum Ratings(1)
+over the 0°C to 125°C operating free-air temperature range (unless otherwise noted)
+                                                                                                    MIN                  MAX                 UNIT
+                                    IN (with respect to VSS)                                        –0.3                    28                 V
+                                    BAT (with respect to VSS)                                       –0.3                    5                  V
+ VI       Input Voltage
+                                    OUT, EN1, EN2, CE, TS, ISET, PGOOD, CHG, ILIM,
+                                                                                                    –0.3                    7                  V
+                                    TMR, ITERM, SYSOFF, TD (with respect to VSS)
+ II       Input Current             IN                                                                                      1.6                A
+                                    OUT                                                                                     5                  A
+          Output Current
+ IO                                 BAT (Discharge mode)                                                                    5                  A
+          (Continuous)
+                                    BAT (Charging mode)                                                                  1.5(2)                A
+          Output Sink Current       CHG, PGOOD                                                                              15                mA
+ TJ       Junction temperature                                                                      –40                     150                °C
+ Tstg     Storage temperature                                                                       –65                     150                °C
+
+(1)      Stresses beyond those listed under Absolute Maximum Ratings may cause permanent damage to the device. These are stress ratings
+         only, and functional operation of the device at these or any other conditions beyond those indicated under Section 8.3 is not implied.
+===== 8.1 Absolute Maximum Ratings END
+
+===== 8.3 Recommended Operating Conditions（转出文本第 524–548 行，原样） =====
+(2)      JEDEC document JEP157 states that 250-V CDM allows safe manufacturing with a standard ESD control process.
+
+
+8.3 Recommended Operating Conditions
+                                                                                                                     MIN          MAX        UNIT
+                 IN voltage range                                                                                    4.35            26       V
+ VI                                               ’72, ’73, ‘75, '79                                                 4.35           6.4
+                 IN operating voltage range                                                                                                   V
+                                                  ‘74                                                                4.35         10.2
+ IIN             Input current, IN pin                                                                                              1.5       A
+ IOUT            Current, OUT pin                                                                                                   4.5       A
+ IBAT            Current, BAT pin (Discharging)                                                                                     4.5       A
+ ICHG            Current, BAT pin (Charging)                                                                                      1.5(2)      A
+ TJ              Junction Temperature                                                                                 –40          125        °C
+ RILIM           Maximum input current programming resistor                                                          1100         8000        Ω
+ RISET           Fast-charge current programming resistor (1)                                                         590         8900        Ω
+ RITERM          Termination current programming resistor                                                               0            15       kΩ
+ RTMR            Timer programming resistor                                                                            18            72       kΩ
+
+(1)      Use a 1% tolerance resistor for RISET to avoid issues with the RISET short test when using the maximum charge current setting.
+(2)      The IC operational charging life is reduced to 20,000 hours, when charging at 1.5A and 125°C. The thermal regulation feature reduces
+         charge current if the IC’s junction temperature reaches 125°C; thus without a good thermal design the maximum programmed charge
+         current may not be reached.
+
+
+===== 8.3 Recommended Operating Conditions END
+
+===== 8.4 Thermal Information（转出文本第 558–571 行，原样） =====
+8.4 Thermal Information
+                                                                                                           BQ2407x
+                                            THERMAL METRIC(1)                                                 RGT               UNIT
+                                                                                                            16 PINS
+ RθJA             Junction-to-ambient thermal resistance                                                      44.5
+ RθJC(top)        Junction-to-case (top) thermal resistance                                                   54.2
+ RθJB             Junction-to-board thermal resistance                                                        17.2
+                                                                                                                                °C/W
+ ψJT              Junction-to-top characterization parameter                                                  1.0
+ ψJB              Junction-to-board characterization parameter                                                17.1
+ RθJC(bot)        Junction-to-case (bottom) thermal resistance                                                3.8
+
+(1)     For more information about traditional and new thermal metrics, see the Semiconductor IC Package Thermal Metrics application
+        report.
+===== 8.4 Thermal Information END
+
+===== 8.5 Electrical Characteristics：输入、OVP、静态电流、电源路径、补电短路判定（转出文本第 579–655 行，原样） =====
+SLUS810N – SEPTEMBER 2008 – REVISED OCTOBER 2021                                                                                                                    www.ti.com
+
+
+8.5 Electrical Characteristics
+Over junction temperature range (0° ≤ TJ ≤ 125°C) and the recommended supply voltage range (unless otherwise noted)
+                              PARAMETER                                                      TEST CONDITIONS                           MIN             TYP         MAX     UNIT
+ INPUT
+ UVLO           Undervoltage lock-out                                  VIN: 0 V → 4 V                                                   3.2             3.3          3.4    V
+ Vhys           Hysteresis on UVLO                                     VIN: 4 V → 0 V                                                  200                          300    mV
+                                                                       Input power detected when VIN > VBAT + VIN(DT)
+ VIN(DT)        Input power detection threshold                                                                                         55               80         130    mV
+                                                                       VBAT = 3.6 V, VIN: 3.5 V → 4 V
+ Vhys           Hysteresis on VIN(DT)                                  VBAT = 3.6 V, VIN: 4 V → 3.5 V                                   20                                 mV
+                                                                       Time measured from VIN: 0 V → 5 V 1 μs
+ tDGL(PGOOD)    Deglitch time, input power detected status                                                                                              1.2                ms
+                                                                       rise-time to PGOOD = LO
+                                                                       VIN: 5 V → 7 V                   (’72, ’73, ’75, '79)            6.4             6.6          6.8
+ VOVP           Input overvoltage protection threshold                                                                                                                      V
+                                                                       VIN: 5 V → 11 V                  (’74)                         10.2             10.5        10.8
+                                                                       VIN: 7 V → 5V                    (’72, ’73, ’75, '79)                            110
+ Vhys           Hysteresis on OVP                                                                                                                                          mV
+                                                                       VIN: 11 V → 5 V                  (’74)                                          175
+ tDGL(OVP)      Input overvoltage blanking time (OVP fault deglitch)                                                                                     50                 μs
+                                                                       Time measured from VIN: 11 V → 5 V with 1 μs
+ tREC           Input overvoltage recovery time                                                                                                         1.2                ms
+                                                                       fall-time to PGOOD = LO
+ ILIM, ISET SHORT-CIRCUIT DETECTION (CHECKED DURING STARTUP)
+ ISC            Current source                                         VIN > UVLO and VIN > VBAT + VIN(DT)                                              1.3                mA
+ VSC                                                                   VIN > UVLO and VIN > VBAT + VIN(DT)                                             520                 mV
+ QUIESCENT CURRENT
+                                                                       CE = LO or HI, input power not detected,
+ IBAT(PDWN)     Sleep current into BAT pin                                                                                                              4.3          6.5   μA
+                                                                       No load on OUT pin, TJ = 85°C
+                                                                       EN1= HI, EN2=HI, VIN = 6 V, TJ= 85°C                                            41.3          50
+ IIN            Standby current into IN pin                                                                                                                                μA
+                                                                       EN1= HI, EN2=HI, VIN = 10 V, TJ= 85°C                                           99.8         200
+                                                                       CE = LO, VIN = 6 V, no load on OUT pin,
+ ICC            Active supply current, IN pin                                                                                                           1.1          1.5   mA
+                                                                       VBAT > VBAT(REG), (EN1, EN2) ≠ (HI, HI)
+ POWER PATH
+ VDO(IN-OUT)    VIN – VOUT                                             VIN = 4.3 V, IIN = 1 A, VBAT = 4.2 V                                            300          475    mV
+ VDO(BAT-OUT)   VBAT – VOUT                                            IOUT = 1 A, VIN = 0 V, VBAT > 3 V                                                 50         100    mV
+                                                                       VIN > VOUT + VDO(IN-OUT), VBAT < 3.2 V                           3.3             3.4          3.5
+                OUT pin voltage regulation (BQ24072)                                                                                VBAT +          VBAT +       VBAT +
+                                                                       VIN > VOUT + VDO(IN-OUT), VBAT ≥ 3.2 V
+ VO(REG)                                                                                                                            150mV           225mV        270mV      V
+                OUT pin voltage regulation (BQ24073, BQ24074)          VIN > VOUT + VDO(IN-OUT)                                         4.3             4.4          4.5
+                OUT pin voltage regulation (BQ24075, BQ24079)          VIN > VOUT + VDO(IN-OUT)                                         5.4             5.5          5.6
+                                                                       EN1 = LO, EN2 = LO                                               90               95         100
+                                                                                                                                                                           mA
+ IINmax         Maximum input current                                  EN1 = HI, EN2 = LO                                              450             475          500
+                                                                       EN2 = HI, EN1 = LO                                                        KILIM/RILIM                A
+                                                                       ILIM = 500 mA to 1.5 A                                         1500            1610         1720
+ KILIM          Maximum input current factor                                                                                                                               AΩ
+                                                                       ILIM = 200 mA to 500 mA                                        1330            1525         1720
+ IINmax         Programmable input current limit range                 EN2 = HI, EN1 = LO, RILIM = 8 kΩ to 1.1 kΩ                      200                         1500    mA
+ VIN-DPM        Input voltage threshold when input current is reduced EN2 = LO, EN1 = X                                               4.35              4.5        4.63     V
+                                                                                                                                  VO(REG) –       VO(REG) –    VO(REG) –
+                Output voltage threshold when charging current is                                       (’72, ’73, ’74)                                                     V
+ VDPPM                                                                                                                              180mV           100mV         30mV
+                reduced
+                                                                                                        (’75, '79)                      4.2             4.3          4.4    V
+                                                                                                                                              VOUT ≤ VBAT –
+ VBSUP1         Enter battery supplement mode                          VBAT = 3.6 V, RILIM = 1.5 kΩ, RLOAD = 10 Ω → 2 Ω                                                     V
+                                                                                                                                                     40mV
+                                                                                                                                              VOUT ≥ VBAT–
+ VBSUP2         Exit battery supplement mode                           VBAT = 3.6 V, RILIM = 1.5 kΩ, RLOAD = 2 Ω → 10 Ω                                                     V
+                                                                                                                                                     20mV
+ VO(SC1)        Output short-circuit detection threshold, power-on     VIN > VUVLO and VIN > VBAT + VIN(DT)                             0.8             0.9           1     V
+                Output short-circuit detection threshold, supplement
+ VO(SC2)                                                               VIN > VUVLO and VIN > VBAT + VIN(DT)                            200             250          300    mV
+                mode VBAT – VOUT > VO(SC2) indicates short-circuit
+ tDGL(SC2)      Deglitch time, supplement mode short circuit                                                                                           250                  μs
+ tREC(SC2)      Recovery time, supplement mode short circuit                                                                                             60                ms
+
+
+
+===== 8.5 Electrical Characteristics：输入、OVP、静态电流、电源路径、补电短路判定 END
+
+===== 8.5 Electrical Characteristics（续）：充电电压、快充电流系数、预充、定时器、NTC、热调节（转出文本第 657–735 行，原样） =====
+12         Submit Document Feedback                                                                                            Copyright © 2021 Texas Instruments Incorporated
+
+                                                Product Folder Links: BQ24072 BQ24073 BQ24074 BQ24075 BQ24079
+                                                                                                                BQ24072, BQ24073, BQ24074, BQ24075, BQ24079
+www.ti.com                                                                                                            SLUS810N – SEPTEMBER 2008 – REVISED OCTOBER 2021
+
+8.5 Electrical Characteristics (continued)
+Over junction temperature range (0° ≤ TJ ≤ 125°C) and the recommended supply voltage range (unless otherwise noted)
+                               PARAMETER                                                     TEST CONDITIONS                                MIN               TYP           MAX     UNIT
+ BATTERY CHARGER
+ IBAT           Source current for BAT pin short-circuit detection      VBAT = 1.5 V                                                           4               7.5            11    mA
+ VBAT(SC)       BAT pin short-circuit detection threshold               VBAT rising                                                          1.6               1.8             2     V
+                                                                                                        ('72, '73, '74, '75)                4.16              4.20           4.23
+ VBAT(REG)      Battery charge voltage                                                                                                                                               V
+                                                                                                        ('79)                              4.059            4.100          4.141
+ VLOWV          Pre-charge to fast-charge transition threshold          VIN > VUVLO and VIN > VBAT + VIN(DT)                                 2.9                    3         3.1    V
+ tDGL1(LOWV)    Deglitch time on pre-charge to fast-charge transition                                                                                          25                   ms
+ tDGL2(LOWV)    Deglitch time on fast-charge to pre-charge transition                                                                                          25                   ms
+                                                                        VBAT(REG) > VBAT > VLOWV, VIN = 5 V CE = LO,
+                Battery fast charge current range                                                                                            100                            1500    mA
+                                                                        EN1 = LO, EN2 = HI
+ ICHG                                                                   CE = LO, EN1= LO, EN2 = HI,
+                Battery fast charge current                             VBAT > VLOWV, VIN = 5 V, IINmax > ICHG, no load on OUT pin,                   KISET/RISET                    A
+                                                                        thermal loop and DPPM loop not active
+ KISET          Fast charge current factor                                                                                                   797              890            975    AΩ
+ IPRECHG        Pre-charge current                                                                                                                  KPRECHG/RISET                    A
+ KPRECHG        Pre-charge current factor                                                                                                     70               88            106    AΩ
+                                                                        CE = LO, (EN1, EN2) ≠ (LO, LO),
+                                                                        VBAT > VRCH, t < tMAXCH, VIN = 5 V, DPPM loop and thermal      0.09×ICHG         0.1×ICHG       0.11×ICHG
+                Termination comparator detection threshold              loop not active
+ ITERM                                                                                                                                                                               A
+                (internally set)                                        CE = LO, (EN1, EN2) = (LO, LO),
+                                                                        VBAT > VRCH, t < tMAXCH, VIN = 5 V, DPPM loop and thermal     0.027×ICHG       0.033×ICHG 0.040×ICHG
+                                                                        loop not active
+ IBIAS(ITERM)   Current for external termination-setting resistor       VIN > VUVLO and VIN > VBAT + VIN(DT)                                  72               75             78    μA
+                Termination current threshold (externally set)
+ ITERM                                                                                                                                       KITERM × RITERM / RISET                 A
+                (BQ24074)
+                                                                        USB500 or ISET mode(EN1, EN2) ≠ (LO, LO)
+                                                                        CE = LO, VBAT > VRCH, t < tMAXCH, VIN = 5 V, DPPM loop and        0.0225           0.0300         0.0375
+                K Factor for termination detection threshold            thermal loop not active
+ KITERM                                                                                                                                                                              A
+                (externally set) (BQ24074)                              USB100 mode (EN1, EN2) = (LO, LO),
+                                                                        CE = LO, VBAT > VRCH, t < tMAXCH, VIN = 5 V, DPPM loop and         0.008           0.0100          0.012
+                                                                        thermal loop not active
+ tDGL(TERM)     Deglitch time, termination detected                                                                                                            25                   ms
+                                                                                                                                      VBAT(REG) –      VBAT(REG) – VBAT(REG) –
+ VRCH           Recharge detection threshold                            VIN > VUVLO and VIN > VBAT + VIN(DT)                                                                         V
+                                                                                                                                          140mV            100mV        60mV
+ tDGL(RCH)      Deglitch time, recharge threshold detected                                                                                                    62.5                  ms
+                                                                        VBAT = 3.6 V. Time measured from
+ tDGL(NO-IN)    Delay time, input power loss to OUT LDO turn-off                                                                                               20                   ms
+                                                                        VIN: 5 V → 3 V 1 μs fall-time
+ IBAT(DET)      Sink current for battery detection                      VBAT = 2.5 V                                                           5               7.5            10    mA
+ tDET           Battery detection timer                                 BAT high or low                                                                       250                   ms
+ BATTERY CHARGING TIMERS
+ tPRECHG        Pre-charge safety timer value                           TMR = floating                                                      1440             1800           2160     s
+ tMAXCHG        Charge safety timer value                               TMR = floating                                                    14400             18000          21600     s
+ tPRECHG        Pre-charge safety timer value                           18 kΩ < RTMR < 72 kΩ                                                         RTMR × KTMR                     s
+ tMAXCHG        Charge safety timer value                               18 kΩ < RTMR < 72 kΩ                                                        10×R TMR ×KTMR                   s
+ KTMR           Timer factor                                                                                                                  36               48             60    s/kΩ
+ BATTERY-PACK NTC MONITOR(1)
+ INTC           NTC bias current                                        VIN > UVLO and VIN > VBAT + VIN(DT)                                   72               75             78    μA
+ VHOT           High temperature trip point                             Battery charging, VTS Falling                                        270              300            330    mV
+ VHYS(HOT)      Hysteresis on high trip point                           Battery charging, VTS Rising from VHOT                                                 30                   mV
+ VCOLD          Low temperature trip point                              Battery charging, VTS Rising                                        2000             2100           2200    mV
+ VHYS(COLD)     Hysteresis on low trip point                            Battery charging, VTS Falling from VCOLD                                              300                   mV
+ tDGL(TS)       Deglitch time, pack temperature fault detection         TS fault detected to charger disable                                                   50                   ms
+ VDIS(TS)       TS function disable threshold (BQ24072, BQ24073)        TS unconnected                                                                VIN - 200mV                    V
+ THERMAL REGULATION
+ TJ(REG)        Temperature regulation limit                                                                                                                  125                    °C
+ TJ(OFF)        Thermal shutdown temperature                            TJ Rising                                                                             155                    °C
+ TJ(OFF-HYS)    Thermal shutdown hysteresis                                                                                                                    20                    °C
+
+
+
+
+Copyright © 2021 Texas Instruments Incorporated                                                                                              Submit Document Feedback                      13
+                                                Product Folder Links: BQ24072 BQ24073 BQ24074 BQ24075 BQ24079
+===== 8.5 Electrical Characteristics（续）：充电电压、快充电流系数、预充、定时器、NTC、热调节 END
+
+===== 8.5 Electrical Characteristics（续）：EN1、EN2、CE 的逻辑电平（转出文本第 739–750 行，原样） =====
+8.5 Electrical Characteristics (continued)
+Over junction temperature range (0° ≤ TJ ≤ 125°C) and the recommended supply voltage range (unless otherwise noted)
+                                                          PARAMETER                                             TEST CONDITIONS                                                                MIN            TYP         MAX    UNIT
+ LOGIC LEVELS ON EN1, EN2, CE, SYSOFF, TD
+ VIL          Logic LOW input voltage                                                                                                                                                             0                        0.4    V
+ VIH          Logic HIGH input voltage                                                                                                                                                          1.4                         6     V
+ IIL          Input sink current                                                                 VIL= 0 V                                                                                                                   1    μA
+ IIH          Input source current                                                               VIH= 1.4 V                                                                                                                10    μA
+ LOGIC LEVELS ON PGOOD, CHG
+ VOL          Output LOW voltage                                                                 ISINK = 5 mA                                                                                                              0.4    V
+
+
+===== 8.5 Electrical Characteristics（续）：EN1、EN2、CE 的逻辑电平 END
+
+===== 10.2.2.2 计算 ISET、ILIM 的式子（转出文本第 2114–2131 行，原样） =====
+operation
+10.2.2.2 Calculations
+10.2.2.2.1 Program the Fast Charge Current (ISET):
+RISET = KISET / ICHG
+KISET = 890 AΩ from the electrical characteristics table.
+RISET = 890 AΩ / 0.8 A = 1.1125 kΩ
+Select the closest standard value, which for this case is 1.13 kΩ. Connect this resistor between ISET (pin 16)
+and VSS.
+10.2.2.2.2 Program the Input Current Limit (ILIM)
+RILIM = KILIM / II_MAX
+KILIM = 1550 AΩ from the electrical characteristics table.
+RISET = 1550 AΩ / 1.3 A = 1.192 kΩ
+Select the closest standard value, which for this case is 1.18 kΩ. Connect this resistor between ILIM (pin 12) and
+VSS.
+10.2.2.2.3 Program the Termination Current Threshold (ITERM) (BQ24074 only)
+RITERM = ITERM × RISET / 0.030
+RISET = 1.13 kΩ from the above calculation.
+RITERM = 110 mA × 1.13 kΩ / 0.030 = 4.143 kΩ
+===== 10.2.2.2 计算 ISET、ILIM 的式子 END
+
+===== 10.2.2.3–10.2.2.5 TS 不用时接 10 kΩ、CHG 灯接法、IN/OUT/BAT 电容（转出文本第 2148–2166 行，原样） =====
+
+10.2.2.3 TS Function
+Use a 10-kΩ NTC thermistor in the battery pack (103AT-2). For applications that do not require the TS
+monitoring function, connect a 10-kΩ resistor from TS to VSS to set the TS voltage at a valid level and maintain
+charging.
+10.2.2.4 CHG and PGOOD
+LED Status: Connect a 1.5-kΩ resistor in series with a LED between OUT and CHG to indicate charging status.
+Connect a 1.5-kΩ resistor in series with a LED between OUT and PGOOD to indicate when a valid input source
+is connected.
+Processor Monitoring Status: Connect a pullup resistor (on the order of 100 kΩ) between the power rail of the
+processor and CHG and PGOOD.
+10.2.2.5 Selecting IN, OUT, and BAT Pin Capacitors
+In most applications, all that is needed is a high-frequency decoupling capacitor (ceramic) on the power pin,
+input, output and battery pins. Using the values shown on the application diagram, is recommended. After
+evaluation of these voltage signals with real system operational conditions, one can determine if capacitance
+values can be adjusted toward the minimum recommended values (DC load application) or higher values for
+fast high amplitude pulsed load applications. Note if designed high input voltage sources (bad adaptors or wrong
+adaptors), the capacitor needs to be rated appropriately. Ceramic capacitors are tested to 2x their rated values
+so a 16-V capacitor may be adequate for a 30-V transient (verify tested rating with capacitor manufacturer).
+===== 10.2.2.3–10.2.2.5 TS 不用时接 10 kΩ、CHG 灯接法、IN/OUT/BAT 电容 END
+
+===== Figure 10-12 BQ24074 单独充电的应用图（文字层，器件位置乱序）（转出文本第 2316–2361 行，原样） =====
+
+                                                                             R4                               R5
+                                                                         1.5 kW                               1.5 kW
+
+                                                                                                                                              SYSTEM
+
+
+
+
+                         Adaptor
+                                                                                                        CHG
+                                                                                        PGOOD
+                           DC+                                               IN                                 OUT
+                                                                                                                                     C2
+                          GND                               C1                                                                       4.7 mF
+                                                          1 mF
+                                                                             VSS
+
+                                                                                      BQ24074
+                                                                                                                 EN2
+
+                                                                                                                 EN1
+                                                                             TS
+                                                                                                                TMR
+
+                                                                                                                   CE
+                                                                             BAT
+                                                            C3
+                                                PACK+      4.7mF
+
+                                                                              ITERM
+                                      TEMP
+
+
+                                                                                           ILM                   ISET
+
+
+
+                                              PACK-
+                                                                        R1                        R2                    R3
+                                                                   4.12 kW                        1.18 kW               1.13 kW
+
+
+
+
+                       Figure 10-12. Using BQ24074 in a Standalone Charger Application
+===== Figure 10-12 BQ24074 单独充电的应用图（文字层，器件位置乱序） END
+
+===== 12.1 Layout Guidelines（转出文本第 2442–2457 行，原样） =====
+12.1 Layout Guidelines
+•    To obtain optimal performance, the decoupling capacitor from IN to GND (thermal pad) and the output filter
+     capacitors from OUT to GND (thermal pad) should be placed as close as possible to the BQ2407x, with short
+     trace runs to both IN, OUT and GND (thermal pad).
+•    All low-current GND connections should be kept separate from the high-current charge or discharge paths
+     from the battery. Use a single-point ground technique incorporating both the small signal ground path and the
+     power ground path.
+•    The high current charge paths into IN pin and from the OUT pin must be sized appropriately for the maximum
+     charge current in order to avoid voltage drops in these traces
+•    The BQ2407x family is packaged in a thermally enhanced MLP package. The package includes a thermal
+     pad to provide an effective thermal contact between the IC and the printed circuit board (PCB); this thermal
+     pad is also the main ground connection for the device. Connect the thermal pad to the PCB ground
+     connection. Full PCB design guidelines for this package are provided in the QFN/SON PCB Attachment
+     Application Note.
+
+
+===== 12.1 Layout Guidelines END
+
+===== 看图抄录：第 53 页 RGT0016C EXAMPLE BOARD LAYOUT（pdftoppm -r 110 转成图看，图号 4222419/E 07/2025） =====
+LAND PATTERN EXAMPLE, EXPOSED METAL SHOWN, SCALE:20X
+16X (0.6)：信号焊盘长 0.6 mm；16X (0.24)：信号焊盘宽 0.24 mm；12X (0.5)：脚距 0.5 mm
+(2.8)：两列信号焊盘中心距 2.8 mm（横、竖各一个；看图判断尺寸线两端落在焊盘中心线上，不是外边）
+(□1.68)：中间散热焊盘 1.68 mm 见方；(0.58) TYP：散热焊盘里过孔离中心 0.58 mm；(Ø0.2) TYP VIA：过孔 0.2 mm
+(R0.05) ALL PAD CORNERS；NON SOLDER MASK DEFINED (PREFERRED)：阻焊开窗比铜大 0.07 MAX ALL AROUND
+NOTES 4. This package is designed to be soldered to a thermal pad on the board.
+NOTES 5. Vias are optional depending on application, refer to device data sheet. If any vias are implemented, refer to their locations shown on this view.
+第 1 脚在左列最上、第 4 脚左列最下、第 5～8 脚下排、第 9～12 脚右列（从下往上）、第 13～16 脚上排（从右往左）：逆时针编号
+===== 看图抄录 END
+
+===== 说明：封装名 =====
+Figure 7-2 写 BQ24074 是 RGT0016B 封装；手册末尾的机械图和推荐焊盘图只有 RGT0016C 一种（Device Comparison Table 那一栏也只印了 RGT0016C）。
+B、C 两版差在哪，手册里没写；这块板按 RGT0016C 的推荐焊盘图核元件库的封装，记进 unverified。
+===== 说明 END

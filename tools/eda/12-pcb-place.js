@@ -8,6 +8,7 @@
 //   结果每重跑一次就多叠一份（03 板跑了 5 次，叠了 10 块）。所以改成全删。封装自带的区域不在 getAll 的返回里，不受影响。
 //   第三种写法（04 板加的）：{"pad":"U3.3","half_mil":14}，以那只焊盘的中心为中心的正方形。
 // holes（可选，04 板加的）：板上自己开的孔，见下面「板上自己开的孔」。
+// texts（可选，07 板加的）：丝印文字，见文件末尾「丝印文字」。
 const p = await eda.dmt_Project.getCurrentProjectInfo();
 if (!p) throw new Error('没有当前工程');
 const b = p.data.find(d => d.itemType === 'Board');
@@ -98,6 +99,27 @@ for (const k of keepouts || []) {
     if (!g) throw new Error('create 返回空');
     out.keepouts.push({ name: g.getState_RegionName(), layer: g.getState_Layer(), rules: g.getState_RuleType(), rect_mil: rect.map(r), id: g.getState_PrimitiveId() });
   } catch (e) { out.keepoutErrors.push({ name: k.name, e: String(e && e.message || e) }); }
+}
+// 丝印文字（07 板加的）：pcb.texts 每项 {"name":"…","text":"+","layer":"top"|"bottom","size_mil":60,"line_mil":8}，
+//   位置写 "at_mil":[x,y]（板子坐标），或 "pad":"J3.1" + "offset_mil":[dx,dy]（相对那只焊盘中心，板子坐标方向）。文字中心对在这一点（对齐方式 CENTER）。
+//   用处：电池插座的 + / − 标记（库封装的丝印只有外框）。每次跑这一步先删掉板上内容和表里某一项相同的文字，再按表重建，重跑不会叠。
+//   只删内容相同的：区域那个坑（名字读不回来、只能全删）这里不用踩，文字的内容读得回来。
+out.texts = []; out.textErrors = []; out.textsRemoved = 0;
+const TL = { top: 3, bottom: 4 }; const want = __CLI__.args.texts || [];
+if (want.length) {
+  const same = new Set(want.map(t => String(t.text)));
+  const old = (await eda.pcb_PrimitiveString.getAll()).filter(s => same.has(String(s.getState_Text()))).map(s => s.getState_PrimitiveId());
+  if (old.length) { await eda.pcb_PrimitiveString.delete(old); out.textsRemoved = old.length; }
+}
+for (const t of want) {
+  let at = t.at_mil;
+  if (!at && t.pad) { const c = padCenter(t.pad); const [dx, dy] = t.offset_mil || [0, 0]; if (c) at = [c[0] + dx, c[1] + dy]; }
+  if (!at || !TL[t.layer || 'top'] || !t.text) { out.textErrors.push({ name: t.name, e: '位置（at_mil 或 pad）、层或文字没写对' }); continue; }
+  try {
+    const g = await eda.pcb_PrimitiveString.create(TL[t.layer || 'top'], at[0], at[1], String(t.text), 'default', t.size_mil || 60, t.line_mil || 8, 5, 0, false, 0, (t.layer || 'top') === 'bottom', false);
+    if (!g) throw new Error('create 返回空');
+    out.texts.push({ name: t.name, id: g.getState_PrimitiveId(), text: g.getState_Text(), layer: g.getState_Layer(), x: r(g.getState_X()), y: r(g.getState_Y()), size: g.getState_FontSize() });
+  } catch (e) { out.textErrors.push({ name: t.name, e: String(e && e.message || e) }); }
 }
 out.saved = await eda.pcb_Document.save();
 return out;

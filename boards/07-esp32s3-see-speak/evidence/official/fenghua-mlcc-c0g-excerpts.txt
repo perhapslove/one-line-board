@@ -1,0 +1,99 @@
+# 风华（FH）通用型片式陶瓷电容规格书原文摘录（只摘「型号里的 CG 是什么介质」）
+# 文档：GENERAL TYPE MLCC 产品规格书「通用型系列片式陶瓷电容器」，30 页（pdfinfo 标题是一个和产品无关的文件名，内容是风华的通用 MLCC 规格书）
+# 地址：立创商城给 C46348（1206CG104J500NT）挂的厂家资料 https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf?productCode=C46348（海外站接口 pdfUrl；12-06 取）
+#       风华官网没有去取；这份不是从厂家官网直接取的，写进 unverified。
+# SHA-256 705023d3be0454148a96fc2715d249a32d8ff442e70b64d1116d3490ed1d8136；转换：pdftotext -layout，按行号原样截取
+# 版权归原厂，只为核对出处而引用。
+
+===== 介质分类：C0G 是 Ⅰ类、X5R/X7R 是 Ⅱ类（转出文本第 83–101 行，原样） =====
+*高频类：此类介质材料的电容器为Ⅰ类电容器。其中 C0G、C0H 电容器电性能最稳定，几乎不随温度、电压和时间的变化而
+
+变化，适用于低损耗，稳定性要求高的高频电路。
+
+High frequency Type:
+
+This kind of dielectric material is considered as Class Ⅰ capacitor. C0G and C0H capacitors have the most stable electrica
+
+l performance, which almost does not change with the change of temperature, Voltage or time, they are suitable for the low
+
+-loss and high stability requirement circuits.
+
+*X7R、X7S、X7T、X6S、X6T、X5R、：此类介质材料的电容器为Ⅱ类电容器，具有较高的介电常数，容量比Ⅰ类电容器
+
+高，具有较稳定的温度特性，适用于容量范围广，稳定性要求不高的电路中，如隔直、耦合、旁路、鉴频等电路中。
+
+X7R、X5R、X7S、X6S：X7R、X5R、 X7S、X6S material is a kind of material has high dielectric constant. The capacitor
+
+made of this kind material is considered as Class Ⅱ capacitor whose capacitance is higher than that of class Ⅰ. These
+===== 介质分类：C0G 是 Ⅰ类、X5R/X7R 是 Ⅱ类 END
+
+===== 型号表示法：介质种类代码 CG = C0G（转出文本第 124–189 行，原样） =====
+◆型号表示法
+ How To Order
+             0805                    CG                    102               K                  500                   N                     T
+
+
+                                                      标称容量
+                                                                                              额定电压                                     包装方式
+         尺寸规格                                         Nominal
+                                                                                            Rated Voltage                            Package Styles
+         Size Code                                   Capacitance
+                                                                                            单位(unit)：V
+  尺寸                                          表示方式               实际值                                                               表示方式         包装方式
+                      长×宽                                                            表示方式
+  代码                                          Express            Actual                             实际值                            Express      Package
+              EIA     (L×W)                                                          Express
+  Size                                        Method             Value                            Actual Value                     Method        Styles
+                       mm                                                            Method
+  Code
+                                                                                                                                                编带 7 寸
+  1005    01005       0.40×0.20                  0R5              0.5                    6R3            6.3                                      盘包装
+  0201       0201     0.60×0.30                                                                                                        T        Braided 7
+                                                 1R0              1.0                                                                           inch disc
+  0402       0402     1.00×0.50                                                          500          50×10   0
+                                                                                                                                                 packing
+  0603       0603     1.60×0.80                                                                                                                 编带13 寸
+                                                 102           10×102
+                                                                                         201          20×101                                     盘包装
+  0805       0805     2.00×1.25               注：头两位数字为有效数                                                                              D         Braided
+                                                                                     注：头两位数字为有效数                                                 13 inch
+  1206       1206     3.20×1.60               字，第三位数字为 0 的个
+                                                                                     字，第三位数字为 0 的个                                                 disc
+                                              数；R 为小数点。                                                                                          packing
+  1210       1210     3.20×2.50                                                      数；R 为小数点。
+                                              Note: the first two digits             Note: the first two digits
+  1808       1808     4.50×2.00               are significant; third digit           are significant; third digit
+                                              denotes number of zeros;               denotes number of
+  1812       1812     4.50×3.20                                                      zeros; R=decimal point.
+                                              R=decimal point.
+
+
+                          介质种类
+                                                                  容量误差                                                     端头材料
+                       Dielectric Code
+                                                             Capacitance Tolerance                                   Terminal Material Styles
+                    介质种类                            代码          误差                   备注
+                                 介质材料                                                                                                      表示方式
+                    Dielectric                                Tolerance              Note                         端头类别
+                                 Dielectric         Code                                                                                   Express
+                     Code                                                                                     Termination Styles
+                                                     A         ±0.05pF       A、B、C、D 级误                                                    Method
+                       CG          C0G                                       差适用于容量≤
+                                                     B         ±0.10pF
+                        X          X5R                                       10pF 的产品。                            三层电镀端头
+                                                     C         ±0.25pF
+                        B          X7R                                             These                          Nickel Barrier                N
+                                                     D         ±0.50pF                                             Termination
+                       BS          X7S                                         Capacitance
+                                                     F           ±1%
+                       BT          X7T                                        tolerance A，
+                                                     G           ±2%
+                       DS          X6S                                        B, C, D are just
+                                                     J           ±5%           applicable the
+                       DT          X6T
+                                                     K           ±10%           capacitance
+                                                     M           ±20%        that equals to or
+                                                     A         ±0.05pF       less than 10pF。
+===== 型号表示法：介质种类代码 CG = C0G END
+
+（读法：1206CG104J500NT = 1206 尺寸、CG 介质 = C0G、104 = 100 nF、J = ±5%、500 = 50 V、N 三层电镀端头、T 编带。型号逐段对应是照「型号表示法」那张表读的。）

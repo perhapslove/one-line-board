@@ -1,0 +1,437 @@
+# TI TPS6302x（用 TPS63020，可调输出）数据手册原文摘录（只摘这块板用到的段落）
+# 文档：TPS6302x High Efficiency Single Inductor Buck-boost Converter with 4-A Switches datasheet (Rev. I)，SLVS916I，JULY 2010 – REVISED OCTOBER 2019，34 页
+# 地址：https://www.ti.com/lit/ds/symlink/tps63020.pdf （厂家官网；12-06 用 curl 重新下载一次，SHA-256 和 _raw/official/ti-tps63020.pdf 一致）
+# SHA-256 d117773bb7370fd79377bc70ce987eec3469ea5979547a09df52fca5f95b2e69；转换：pdftotext -layout；行号按 text.split("\n") 数
+# 注意：第 13 页 Figure 7、第 8 页 Figure 3、第 18 页效率曲线、第 32–33 页封装和推荐焊盘图是图，在末尾「看图抄录」一节，可信度低于程序转出的文本。
+# 版权归 Texas Instruments，只为核对出处而引用。
+
+===== 1 Features：输入 2.5 V 以上、3.3 V 输出时 2 A（转出文本第 11–17 行，原样；右栏是 3 Description，排在同一行） =====
+1 Features                                                                         3 Description
+•
+1     Input voltage range: 1.8 V to 5.5 V                                          The TPS6302x devices provide a power supply
+                                                                                   solution for products powered by either a two-cell or
+•     Adjustable output voltage: 1.2 V to 5.5 V                                    three-cell alkaline, NiCd or NiMH battery, a one-cell
+•     Output current for VIN > 2.5 V, VOUT = 3.3 V: 2 A                            Li-ion or Li-polymer battery, supercapacitors or other
+•     High efficiency over the entire load range                                   supply rails. Output currents up to 3 A are supported.
+===== 1 Features END
+
+===== Revision History：Rev G 起图 7 等去掉了 VINA 到 VIN 的连线（转出文本第 141–146 行，原样） =====
+Changes from Revision F (March 2019) to Revision G                                                                                                                                   Page
+
+•   Changed the Simplified Schematic, removed the connection from VINA to VIN .................................................................. 1
+•   Changed Figure 7, removed the connection from VINA to VIN .......................................................................................... 13
+•   Changed Figure 28, removed the connection from VINA to VIN ........................................................................................ 21
+
+===== Revision History：Rev G 起图 7 等去掉了 VINA 到 VIN 的连线 END
+
+===== 5 Pin Configuration and Functions：DSJ 引脚图和 Pin Functions（转出文本第 205–262 行，原样） =====
+5 Pin Configuration and Functions
+
+                                                            DSJ Package
+                                                14-Pin VSON with Exposed Thermal Pad
+                                                              Top View
+
+
+                                                                PGND     PGND   PGND   PGND
+
+
+
+
+                                        VINA           1                                      14    PG
+
+                                         GND           2                                      13    PS/SYNC
+
+                                           FB          3                                      12    EN
+                                                                       Thermal Pad
+                                        VOUT           4                                      11    VIN
+
+                                        VOUT           5                                      10    VIN
+
+                                           L2          6                                      9     L1
+
+                                           L2          7                                      8     L1
+
+
+
+
+                                                No t to scale
+
+                                                                PGND     PGND   PGND   PGND
+
+
+                                                                       Pin Functions
+            PIN
+                               I/O                                                             DESCRIPTION
+NAME                NO.
+EN                  12          I     Enable input (1 enabled, 0 disabled), must not be left open
+FB                   3          I     Voltage feedback of adjustable versions, must be connected to VOUT on fixed output voltage
+                                      versions
+GND                  2          –     Control / logic ground
+L1                  8, 9        I     Connection for inductor
+L2                  6, 7        I     Connection for inductor
+PG                  14          O     Output power good (1 good, 0 failure; open-drain), can be left open
+PGND                            –     Power ground
+PS/SYNC             13          I     Enable / disable power save mode (1 disabled, 0 enabled, clock signal for synchronization), must
+                                      not be left open
+VIN               10, 11        I     Supply voltage for power stage
+VINA                 1          I     Supply voltage for control stage
+VOUT                4, 5        O     Buck-boost converter output
+Exposed                         –
+                                      The exposed thermal pad is connected to PGND.
+Thermal Pad
+
+
+
+
+===== 5 Pin Configuration and Functions：DSJ 引脚图和 Pin Functions END
+
+===== 6.1 Absolute Maximum Ratings（转出文本第 268–281 行，原样） =====
+
+
+6 Specifications
+6.1 Absolute Maximum Ratings
+over operating free-air temperature range (unless otherwise noted) (1)
+                                                                                                                  MIN             MAX      UNIT
+                                                         VIN, VINA, VOUT, PS/SYNC, EN, FB, PG                     –0.3              7           V
+          (2)
+Voltage                                                  L1, L2 (DC)                                              –0.3              7           V
+                                                         L1, L2 (AC, less than 10 ns) (3)                             –3           10           V
+Operating junction temperature, TJ                                                                                 –40             150      °C
+Storage temperature, Tstg                                                                                          –65             150      °C
+
+(1)   Stresses beyond those listed under Absolute Maximum Ratings may cause permanent damage to the device. These are stress ratings
+===== 6.1 Absolute Maximum Ratings END
+
+===== 6.3 Recommended Operating Conditions、6.4 Thermal Information（转出文本第 300–318 行，原样） =====
+
+6.3 Recommended Operating Conditions
+                                                                                                         MIN       NOM         MAX        UNIT
+Supply voltage at VIN, VINA                                                                              1.8                       5.5      V
+Operating free air temperature, TA                                                                       –40                        85     °C
+Operating junction temperature, TJ                                                                       –40                       125     °C
+
+
+6.4 Thermal Information
+                                                                                                            TPS6302x
+                                             THERMAL METRIC (1)                                            DSJ (VSON)                    UNIT
+                                                                                                               14 PINS
+RθJA                  Junction-to-ambient thermal resistance                                                    41.8                     °C/W
+RθJC(top)             Junction-to-case (top) thermal resistance                                                  47                      °C/W
+RθJB                  Junction-to-board thermal resistance                                                       17                      °C/W
+ψJT                   Junction-to-top characterization parameter                                                 0.9                     °C/W
+ψJB                   Junction-to-board characterization parameter                                              16.8                     °C/W
+RθJC(bot)             Junction-to-case (bottom) thermal resistance                                               3.6                     °C/W
+
+===== 6.3 Recommended Operating Conditions、6.4 Thermal Information END
+
+===== 6.5 Electrical Characteristics（转出文本第 324–370 行，原样） =====
+
+Copyright © 2010–2019, Texas Instruments Incorporated                                              Submit Documentation Feedback                    5
+                                                    Product Folder Links: TPS63020 TPS63021
+TPS63020, TPS63021
+SLVS916I – JULY 2010 – REVISED OCTOBER 2019                                                                                          www.ti.com
+
+
+6.5 Electrical Characteristics
+over recommended free-air temperature range and over recommended input voltage range (typical at an ambient temperature
+range of 25°C) (unless otherwise noted)
+                        PARAMETER                                     TEST CONDITIONS                       MIN      TYP     MAX        UNIT
+DC/DC STAGE
+            Input voltage                                                                                    1.8               5.5       V
+VIN         Minimum input voltage for start-up                0°C ≤ TA ≤ 85°C                                1.5      1.8      1.9       V
+            Minimum input voltage for start-up                                                               1.5      1.8      2.0       V
+            TPS63020 output voltage                                                                          1.2               5.5       V
+VOUT
+            Duty cycle in step down conversion                                                             20%
+            TPS63020 feedback voltage                                                                       495      500       505      mV
+VFB_PWM                                                       PS/SYNC = VIN
+            TPS63021 output voltage                                                                       3.267       3.3    3.333       V
+            TPS63020 feedback voltage / TPS63021 output       PS/SYNC = GND; referenced to
+VFB_PS                                                                                                     0.6%                5%
+            voltage regulation in PS mode                     VFB_PWM
+            Maximum line regulation                                                                                 0.5%
+            Maximum load regulation                                                                                 0.5%
+f           Oscillator frequency                                                                           2200     2400     2600       kHz
+            Frequency range for synchronization                                                            2200     2400     2600       kHz
+ISW         Average switch current limit                      VIN = VINA = 3.6 V, TA = 25°C                3500     4000     4500       mA
+            High side switch on resistance                    VIN = VINA = 3.6 V                                       50               mΩ
+            Low side switch on resistance                     VIN = VINA = 3.6 V                                       50               mΩ
+                            VIN and VINA                      IOUT = 0 mA, VEN = VIN = VINA = 3.6                      25       50       μA
+            Quiescent
+Iq                                                            V,
+            current         VOUT                                                                                        5       10       μA
+                                                              VOUT = 3.3 V
+            TPS63021 FB input impedance                       VEN = HIGH                                                1               MΩ
+IS          Shutdown current                                  VEN = 0 V, VIN = VINA = 3.6 V                           0.1        1       μA
+CONTROL STAGE
+            Under voltage lockout threshold                   VINA voltage decreasing                        1.4      1.5      1.6       V
+UVLO
+            Under voltage lockout hysteresis                                                                         200                mV
+VIL         EN, PS/SYNC input low voltage                                                                                      0.4       V
+VIH         EN, PS/SYNC input high voltage                                                                   1.2                         V
+            EN, PS/SYNC input current                         Clamped to GND or VINA                                 0.01      0.1       μA
+            PG output low voltage                             VOUT = 3.3 V, IPGL = 10 μA                             0.04      0.4       V
+            PG output leakage current                                                                                0.01      0.1       μA
+===== 6.5 Electrical Characteristics END
+
+===== 7.1 Overview：GND 和 PGND 单点相连、关断时负载和输入断开（转出文本第 436–446 行，原样） =====
+connected to that pin. At fixed output voltages, FB must be connected to the output voltage to directly sense the
+voltage. Fixed output voltage versions use a trimmed internal resistive divider. The feedback voltage will be
+compared with the internal reference voltage to generate a stable and accurate output voltage.
+The device uses four internal N-channel MOSFETs to maintain synchronous power conversion at all possible
+operating conditions. This enables the device to keep high efficiency over a wide input voltage and output power
+range.
+To avoid ground shift problems due to the high currents in the switches, two separate ground pins GND and
+PGND are used. The reference for all control functions is the GND pin. The power switches are connected to
+PGND. Both grounds must be connected on the PCB at only one point, ideally close to the GND pin. Due to the
+4-switch topology, the load is always disconnected from the input during shutdown of the converter. To protect
+the device from overheating an internal temperature sensor is implemented.
+===== 7.1 Overview：GND 和 PGND 单点相连、关断时负载和输入断开 END
+
+===== 7.4.4 Power Save Mode：PS/SYNC 接高 = 关掉省电模式（转出文本第 663–684 行，原样） =====
+Device Functional Modes (continued)
+7.4.4 Power Save Mode and Synchronization
+The PS/SYNC pin can be used to select different operation modes. Power save mode is used to improve
+efficiency at light load. To enable power save mode, PS/SYNC must be set low. If PS/SYNC is set low, then
+power save mode is entered when the average inductor current gets lower than about 100 mA. At this point, the
+converter operates with reduced switching frequency and with a minimum quiescent current to maintain high
+efficiency. See Figure 6 for detailed operation of the power save mode.
+During the power save mode, the output voltage is monitored with a comparator by the threshold comp low and
+comp high. When the device enters power save mode, the converter stops operating and the output voltage
+drops. The slope of the output voltage depends on the load and the value of output capacitance. As the output
+voltage falls below the comp low threshold set to 2.5% typical above VOUT, the device ramps up the output
+voltage again, by starting operation using a programmed average inductor current higher than required by the
+current load condition. Operation can last one or several pulses. The converter continues these pulses until the
+comp high threshold, set to typically 3.5% above VOUT nominal, is reached and the average inductance current
+gets lower than about 100 mA. When the load increases above the minimum forced inductor current of about 100
+mA, the device automatically switches to pulse width modulation (PWM) mode.
+The power save mode can be disabled by programming high at the PS/SYNC. Connecting a clock signal at
+PS/SYNC forces the device to synchronize to the connected clock frequency.
+Synchronization is done by a phase-locked loop (PLL), so synchronizing to lower and higher frequencies
+compared to the internal clock works without any issues. The PLL can also tolerate missing clock pulses without
+the converter malfunctioning. The PS/SYNC input supports standard logic thresholds.
+
+===== 7.4.4 Power Save Mode：PS/SYNC 接高 = 关掉省电模式 END
+
+===== 8.2 Typical Application 文字层（Figure 7 应用电路）和 8.2.1、Table 1、8.2.2 电感取值（转出文本第 730–793 行，原样） =====
+
+
+                                                              L1            L2
+                              VIN                                                                              VOUT
+                         2.5 V to 5.5 V                                                                   3.3 V at 1.5 A
+                                                           VIN              VOUT
+
+                                                                 TPS630 20            R1
+                                                 C1                                   1 MŸ      C2
+                                                 2×10 µF                                        3×22 µF
+                                                                                 FB
+                                                                                                            R3
+                                                                                      R2                    1 MŸ
+                                                           VINA
+                                                                                      180 kŸ
+                                                           EN
+                                                           PS/SYNC
+                                                                                                             Power
+                                                                                                             Goo d
+                                                                                 PG
+                                                 C3
+                                                 100 nF
+                                                             GND        PGND
+
+
+
+
+                                                        Figure 7. Application Circuit
+
+8.2.1 Design Requirements
+The design guideline provides a component selection to operate the device within the recommended operating
+conditions. See Table 1 for possible inductor and capacitor combinations.
+For the fixed output voltage option, the feedback pin needs to be connected to the VOUT pin.
+
+                               Table 1. Matrix of Output Capacitor and Inductor Combinations
+      NOMINAL                                               NOMINAL OUTPUT CAPACITOR VALUE [µF] (2)
+  INDUCTOR VALUE
+       [µH] (1)                           2×22                              3×22               4×22                        ≥ 100
+           1.0                                                               +                  +                           +
+                                                                                (3)
+           1.5                             +                                +                   +                           +
+           2.2                                                                                  +                           +
+
+(1)   Inductor tolerance and current derating is anticipated. The effective inductance can vary by 20% and –30%.
+(2)   Capacitance tolerance and DC bias voltage derating is anticipated. The effective capacitance can vary by 20% and –50%.
+(3)   Typical application. Other check marks indicate possible filter combinations.
+
+Copyright © 2010–2019, Texas Instruments Incorporated                                                 Submit Documentation Feedback     13
+                                                    Product Folder Links: TPS63020 TPS63021
+TPS63020, TPS63021
+SLVS916I – JULY 2010 – REVISED OCTOBER 2019                                                                                www.ti.com
+
+
+8.2.2 Detailed Design Procedure
+The TPS6302x series of buck-boost converter has internal loop compensation. Therefore, the external inductor
+and output capacitors have to be selected to work with the internal compensation. When selecting the external
+components, a low limit for the inductor value exists to avoid subharmonic oscillation which can be caused by a
+far too fast ramp up of the inductor current. For the TPS6302x series, the inductor value must be kept at or
+above 1 µH.
+In particular, either 1 µH or 1.5 µH is recommended working at an output current between 1.5 A and 2 A. If
+operating with a lower load current, it is also possible to use 2.2 µH.
+Selecting a larger output capacitor value is less critical because the corner frequency moves to lower
+frequencies.
+
+===== 8.2 Typical Application 文字层（Figure 7 应用电路）和 8.2.1、Table 1、8.2.2 电感取值 END
+
+===== 8.2.2.2 电感：峰值电流式、饱和电流留 20%、推荐电感表（转出文本第 815–858 行，原样） =====
+For high efficiencies, the inductor must have a low DC resistance to minimize conduction losses. Especially at
+high-switching frequencies, the core material has a high impact on efficiency. When using small chip inductors,
+the efficiency is reduced mainly due to higher inductor core losses. This needs to be considered when selecting
+the appropriate inductor. The inductor value determines the inductor ripple current. The larger the inductor value,
+the smaller the inductor ripple current and the lower the conduction losses of the converter. Conversely, larger
+inductor values cause a slower load transient response. Use Equation 2 to avoid saturation of the inductor when
+calculating the peak current for the inductor in steady state operation. Only the equation which defines the switch
+current in boost mode is shown because this provides the highest value of current and represents the critical
+current value for selecting the right inductor.
+                                  V    -V
+      Duty Cycle Boost       D=    OUT   IN
+                                    V
+                                     OUT                                                                                            (1)
+                  Iout       Vin ´ D
+      IPEAK =             +
+              η ´ (1 - D)   2 ´ f ´ L
+      where
+           •   D = duty cycle in boost mode
+           •   f = converter switching frequency (typical 2.5 MHz)
+           •   L = inductor value
+           •   η = estimated converter efficiency (use the number from the efficiency curves or 0.9 as an assumption)               (2)
+
+14     Submit Documentation Feedback                                               Copyright © 2010–2019, Texas Instruments Incorporated
+
+                                              Product Folder Links: TPS63020 TPS63021
+                                                                                                              TPS63020, TPS63021
+www.ti.com                                                                                   SLVS916I – JULY 2010 – REVISED OCTOBER 2019
+
+
+
+                                                          NOTE
+                 The calculation must be done for the minimum input voltage in boost mode.
+
+Calculating the maximum inductor current using the actual operating conditions gives the minimum saturation
+current of the inductor needed. It is recommended to choose an inductor with a saturation current 20% higher
+than the value calculated using Equation 2. Table 2 lists the possible inductors.
+
+                                             Table 2. List of Recommended Inductors (1)
+  INDUCTOR              SATURATION                      DCR [mΩ]             PART NUMBER            MANUFACTURER         SIZE (LxWxH
+  VALUE [µH]            CURRENT [A]                                                                                          mm)
+       1.5                     5.1                         15                XFL4020-152ME               Coilcraft         4 x 4 x 2.1
+       1.5                     5.4                         24               FDV0530S-H-1R5M              muRata             5x5x3
+
+(1)   See Third-party Products Disclaimer.
+===== 8.2.2.2 电感：峰值电流式、饱和电流留 20%、推荐电感表 END
+
+===== 8.2.2.3–8.2.3 输出电容 3 × 22 µF、输入电容 10 µF、VINA 旁路 ≤ 0.22 µF、反馈电阻（转出文本第 860–906 行，原样） =====
+8.2.2.3      Output Capacitor Selection
+For the output capacitor, it is recommended to use of small ceramic capacitors placed as close as possible to the
+VOUT and PGND pins of the IC. The recommended nominal output capacitors are three times 22 µF. If, for any
+reason, the application requires the use of large capacitors that cannot be placed close to the IC, use a smaller
+ceramic capacitor in parallel to the large capacitor. Place the small capacitor as close as possible to the VOUT
+and PGND pins of the IC.
+There are no additional requirements regarding minimum ESR. There is also no upper limit for the output
+capacitance value. Larger capacitors cause lower output voltage ripple as well as lower output voltage drop
+during load transients.
+
+8.2.2.4      Input Capacitor Selection
+A 10 µF input capacitor is recommended to improve line transient behavior of the regulator and EMI behavior of
+the total power supply circuit. An X5R or X7R ceramic capacitor placed as close as possible to the VIN and
+PGND pins of the IC is recommended. This capacitance can be increased without limit. If the input supply is
+located more than a few inches from the TPS6302x converter, additional bulk capacitance can be required in
+addition to the ceramic bypass capacitors. An electrolytic or tantalum capacitor with a value of 47 µF is a typical
+choice.
+
+8.2.2.5      Bypass Capacitor
+To make sure that the internal control circuits are supplied with a stable low noise supply voltage, a capacitor can
+be connected between VINA and GND. Using a ceramic capacitor with a value of 0.1 µF is recommended. The
+value of this capacitor must not be higher than 0.22 µF.
+
+8.2.3 Setting The Output Voltage
+When the adjustable output voltage version TPS63020 is used, the output voltage is set by an external resistor
+divider. The resistor divider must be connected between VOUT, FB, and GND. The feedback voltage is 500 mV
+nominal. The low-side resistor R2 (between FB and GND) must be kept in the range of 200 kΩ. Use Equation 3
+to calculate the high-side resistor R1 (between VOUT and FB).
+                 æV       ö
+       R1 = R2 × ç OUT - 1÷
+                   V
+                 è FB     ø
+       where
+             •     VFB= 500 mV                                                                                                       (3)
+
+                                     Table 3. Resistor Selection For Typical Output Voltages
+                      VOUT                                           R1                                          R2
+                      2.5 V                                        750 kΩ                                      180 kΩ
+                      3.3 V                                         1 MΩ                                       180 kΩ
+                      3.6 V                                        1.1 MΩ                                      180 kΩ
+
+Copyright © 2010–2019, Texas Instruments Incorporated                                           Submit Documentation Feedback            15
+                                                   Product Folder Links: TPS63020 TPS63021
+TPS63020, TPS63021
+SLVS916I – JULY 2010 – REVISED OCTOBER 2019                                                                                       www.ti.com
+
+
+===== 8.2.2.3–8.2.3 输出电容 3 × 22 µF、输入电容 10 µF、VINA 旁路 ≤ 0.22 µF、反馈电阻 END
+
+===== Table 4 3.3 V 输出时 TI 用的元件（转出文本第 908–925 行，原样） =====
+                       VOUT                                                R1                                       R2
+                       4.5 V                                             1.43 MΩ                                  180 kΩ
+                       5V                                                1.6 MΩ                                   180 kΩ
+
+
+8.2.4 Application Curves
+
+                    Table 4. Components for Application Characteristic Curves for VOUT = 3.3 V (1) (2)
+REFERENCE       DESCRIPTION                                     PART NUMBER                         MANUFACTURER
+U1              High Efficiency Single Inductor Buck-Boost      TPS63020 or TPS63021                Texas Instruments
+                Converter With 4-A Switches
+L1              1.5 μH, 4 mm x 4 mm x 2 mm                      XFL4020-152ML                       Coilcraft
+C1              2 × 10 μF 6.3 V, 0603, X5R ceramic              GRM188R60J106ME84D                  muRata
+C2              3 × 22 μF 6.3 V, 0603, X5R ceramic              GRM188R60J226MEAOL                  muRata
+C3              0.1 μF, X5R or X7R ceramic                      Standard                            Standard
+R1              1 MΩ at TPS63020, 0 Ω at TPS63021               Standard                            Standard
+R2              180 kΩ at TPS63020, not used at TPS63021        Standard                            Standard
+R3              1 MΩ                                            Standard                            Standard
+===== Table 4 3.3 V 输出时 TI 用的元件 END
+
+===== 10.1 Layout Guidelines（转出文本第 1437–1448 行，原样） =====
+10.1 Layout Guidelines
+For all switching power supplies, the layout is an important step in the design, especially at high peak currents
+and high switching frequencies. If the layout is not carefully done, the regulator can show stability problems as
+well as EMI problems. Therefore, use wide and short traces for the main current path and for the power ground
+tracks. Place the input capacitor, output capacitor, and the inductor as close as possible to the IC. Use a
+common ground node for power ground and a different one for control ground to minimize the effects of ground
+noise. Connect these ground nodes at any place close to one of the ground pins of the IC.
+The feedback divider must be placed as close as possible to the control ground pin of the IC. To lay out the
+control ground, short traces are recommended as well, separation from the power ground traces. This avoids
+ground shift problems, which can occur due to superimposition of power ground current and control ground
+current.
+
+===== 10.1 Layout Guidelines END
+
+===== 看图抄录：第 8 页 Figure 3 Functional Block Diagram (TPS63020)（pdftoppm -r 110 转成图看） =====
+VIN 经芯片内部一个电阻接到 VINA（图上 VIN 那条线往下经一个电阻符号到 VINA 引脚）；VINA 供 Device Control、Modulator 等控制部分。
+GND 接 Device Control 一侧；PGND 接四个开关管的下管。
+===== 看图抄录 END
+
+===== 看图抄录：第 13 页 Figure 7 Application Circuit（Rev I 版） =====
+VIN 2.5 V to 5.5 V；L1 1.5 µH 接在 L1、L2 之间；C1 2×10 µF 从 VIN 到地；VOUT 3.3 V at 1.5 A；C2 3×22 µF；R1 1 MΩ（VOUT 到 FB）、R2 180 kΩ（FB 到地）；R3 1 MΩ（VOUT 到 PG，Power Good）。
+VINA、EN、PS/SYNC 三只脚在图上连在一起，经 C3 100 nF 到地；**这一点和 VIN 之间没有画线**（Revision History：Rev G 起去掉了 VINA 到 VIN 的连线）。GND、PGND 都接地。
+（这块板的理解，推断：VINA 由芯片内部电阻从 VIN 供电（见 Figure 3），外面只要一颗不大于 0.22 µF 的旁路电容；EN 在 TI 的图上跟着 VINA 一直开，这块板改由拨动开关控制。）
+===== 看图抄录 END
+
+===== 看图抄录：第 18 页 Figure 11 Efficiency Versus Output Current, TPS63021, Power Save Disabled =====
+TPS63021 是固定 3.3 V 输出的那一颗（同一芯片）；VIN = 2.4 V 那条曲线在 0.5～0.7 A 时约 89%～90%，VIN = 3.6 V 约 93%（看图估读，读数粗）。
+Figure 9（TPS63020、Power Save Disabled）：VIN = 2.4 V、VOUT = 4.5 V 在 0.6 A 附近约 88%。这块板的预算取 85%（比读到的低几个百分点留余量，这个数是我定的）。
+===== 看图抄录 END
+
+===== 看图抄录：第 32 页 THERMAL PAD MECHANICAL DATA、第 33 页 LAND PATTERN DATA（DSJ, R-PVSON-N14） =====
+第 32 页 Exposed Thermal Pad Dimensions（Bottom View）：露出的散热焊盘 2.85±0.10 x 1.58±0.10 mm；1 脚在左上、7 脚右上、8 脚右下、14 脚左下（底视图）。
+第 33 页 Example Board Layout：12x(0.5) 脚距 0.5 mm；(2,8) 两排焊盘中心距 2.8 mm；Example Pad Geometry (0,24) TYP x (0,6) TYP：焊盘 0.24 x 0.6 mm；(0,07) All around 阻焊外扩（Non Solder Mask Defined）。
+第 33 页 Example Via Layout Design：(4,4) x (1,58)：中间铜 4.4 x 1.58 mm（含两头伸出的部分）；(2,85)；15x(Ø0,2) 过孔；4x(0,23)、6x(0,46)、(0,5)TYP 等标注是两头伸出部分和焊盘的间隔。
+Example Stencil Design 0.125 mm Stencil Thickness：14x(0,6)、14x(0,24)、81% solder coverage by printed area on center thermal pad。
+===== 看图抄录 END

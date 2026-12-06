@@ -470,8 +470,9 @@ class Runner:
         place = self.b.load("pcb-layout.json")["place"]
         keepouts = self.b.cfg["pcb"].get("keepouts") or []
         holes = self.b.cfg["pcb"].get("holes") or []
+        texts = self.b.cfg["pcb"].get("texts") or []
         v = self.invoke("12-pcb-place.js", {"place": place, "board": self.outline(), "drawOutline": True, "reset": True, "keepouts": keepouts,
-                                            "holes": holes}, raw="08-pcb-place", timeout_ms=180000)
+                                            "holes": holes, "texts": texts}, raw="08-pcb-place", timeout_ms=180000)
         ol = self.outline()
         nums = {"moved": v["moved"], "wanted": len(place), "missingInLayout": len(v["missing"]), "notOnPcb": len(v["notOnPcb"]),
                 "board_mm": f"{(ol[2] - ol[0]) * MIL:.2f} x {(ol[3] - ol[1]) * MIL:.2f}", "cleared": v.get("cleared")}
@@ -489,6 +490,12 @@ class Runner:
             if v.get("holeErrors") or len(v.get("holes") or []) != len(holes):
                 raise Fail(f"board.json 里配了 {len(holes)} 个要开的孔，只建出 {len(v.get('holes') or [])} 个："
                            f"{json.dumps(v.get('holeErrors'), ensure_ascii=False)[:300]}。检查 pcb.holes 每一项的 pad（写成 位号.焊盘号）和 diameter_mil。",
+                           nums, ["_raw/08-pcb-place.json"])
+        if texts:
+            nums.update(textsWanted=len(texts), textsMade=len(v.get("texts") or []), textsRemovedFirst=v.get("textsRemoved"))
+            if v.get("textErrors") or len(v.get("texts") or []) != len(texts):
+                raise Fail(f"board.json 里配了 {len(texts)} 处丝印文字，只建出 {len(v.get('texts') or [])} 处："
+                           f"{json.dumps(v.get('textErrors'), ensure_ascii=False)[:300]}。检查 pcb.texts 每一项的 text、layer、at_mil 或 pad。",
                            nums, ["_raw/08-pcb-place.json"])
         nums.update(self.footprint_via_nets("08-pcb-place-fpvias"))
         return {"numbers": nums, "evidence": ["_raw/08-pcb-place.json", "_raw/08-pcb-place-fpvias.json"]}

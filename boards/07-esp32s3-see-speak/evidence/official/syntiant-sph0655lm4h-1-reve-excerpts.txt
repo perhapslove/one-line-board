@@ -1,0 +1,68 @@
+# Syntiant（原 Knowles SiSonic）SPH0655LM4H-1 数据手册原文摘录（只摘这块板用到的部分）
+# 文档：DATASHEET SPH0655LM4H-1 Rev E-1，「MULTIMODE DIGITAL BOTTOM PORT SISONIC™ MICROPHONE」，© 2024 Syntiant Corp.，12 页（pdfinfo CreationDate 2024-11-28）
+# 地址：https://pub-6bab7784affa4e918cecdeaf9b754429.r2.dev/syntiant.com/products/sensors/mems/SPH0655LM4H-1_Cornell_II_Datasheet_RevE-1.pdf
+#       （厂家产品页 https://www.syntiant.com/platform/sensors-and-microphones/mems/ 上 Cornell 2 / SPH0655LM4H-1 那一行的下载链接；12-05 第一轮取回，12-06 用 curl 再取一次，SHA-256 相同）
+# SHA-256 8cf957a865658ac8c299734cd1046223bd3c414f933a6cfa835df1791112e0db
+# 在产状态：12-06 取的产品页（_raw/official/syntiant-mems-portfolio-20261206.html）把 SPH0655LM4H-1 列在 MEMS 麦克风表里（Cornell 2、Digital PDM、Bottom、SNR 66、AOP 132.5、灵敏度 -37 ±1、3.50 x 2.65 x 0.98），
+#         整页没有 EOL / NRND / Not Recommended / End of Life / Obsolete 这些字（程序搜过）。产品页没有单独的「生产状态」一栏，所以「在产」是按「列在现行产品表里、没标停产」判的。
+# 立创编号 C22376158 的型号是 SPH0655LM4H-1-8（-8 是 13 英寸卷盘包装，手册第 11 页包装表；同一颗芯片）。
+# 注意：这份手册的表格和图全是图片，pdftotext 转出来只有标题（转出文本在 _raw/official/sph0655-revE.txt）。下面全部是「看图抄录」：
+#       pdftoppm -r 100 把第 2、3、5、8 页转成图（_raw/official/sph-e-02.png 等）看着抄，可信度低于程序转出的文本；尺寸标注看不清的放大看过。
+# 版权归 Syntiant，只为核对出处而引用。
+
+===== 看图抄录：第 8 页 MECHANICAL SPECIFICATIONS 的引脚表 =====
+Pin # | Pin Name | Type      | Description
+1     | DATA     | Digital O | PDM Output
+2     | SELECT   | Digital I | Lo/Hi (L/R) Select; Connect to Vdd or GND
+3     | GROUND   | Power     | Ground
+4     | CLOCK    | Digital I | Clock Input
+5     | Vdd      | Power     | Power Supply
+读作：1 DATA、2 SELECT、3 GROUND、4 CLOCK、5 Vdd
+===== 看图抄录 END
+
+===== 看图抄录：第 8 页 Example Land Pattern（俯视，单位 mm） =====
+焊盘 1、2 在左列（1 在上），5、4 在右列（5 在上），第 3 脚是下面的一圈接地环，环中间是进音孔。
+4X 0.725：信号焊盘横向宽 0.725；4X 0.522：信号焊盘竖向高 0.522
+2X 1.675：左右两列焊盘中心距 1.675；0.475：中线到焊盘内边 0.475（= (1.675 − 0.725) / 2）
+2X 0.822：上下两行焊盘的间距 0.822（尺寸线两端都落在焊盘上边）
+1.513：第 2 脚焊盘上边到接地环圆心 1.513
+Ø1.625：接地环外径；Ø1.025：接地环内径（实心一整圈，没有缝）
+Ø "AP" - SEE NOTE：进音孔，见下面的 NOTES
+Example Solder Stencil Pattern：钢网的接地环分成 4 段，4X 0.200 的缝（缝只在钢网上，焊盘图上的环是一整圈）
+===== 看图抄录 END
+
+===== 看图抄录：第 8 页 NOTES（原文） =====
+Pick Area only extends to 0.25 mm of any edge or hole unless otherwise specified.
+Dimensions are in millimeters unless otherwise specified.
+Tolerance is ±0.15mm unless otherwise specified
+In the acoustic path, the recommended PCB Hole Diameter is 0.6 ≤ D ≤ 1.0mm, the recommended Gasket Cavity Diameter is D ≥ 1.0mm and the recommended Case Hole Diameter is 1.0 ≤ D ≤ 1.5mm. Further optimizations based on application should be performed.
+外形表：Length (L) 3.5 ±0.10；Width (W) 2.65 ±0.10；Height (H) 0.98 ±0.10；Acoustic Port (AP) Ø0.325 ±0.05；PCB Thickness (T) 0.307 ±0.05
+===== 看图抄录 END
+
+===== 看图抄录：第 2 页 Table 2: General Microphone Specifications（Vdd=1.8 V 等测试条件） =====
+Supply Voltage | Vdd | 1.65 / 1.8 / 3.6 V（min / typ / max）
+Data Format | ½ Cycle PDM
+Clock Input Capacitance Cin 15 pF typ；Data Output Capacitance Cout 55 pF typ；Data Output Load Cload 110 pF max
+SELECT (high) Vdd-0.2 ～ 3.6 V；SELECT (low) -0.3 ～ 0.2 V
+Short Circuit Current Isc（Grounded DATA pin）1 ～ 20 mA
+Startup Time（Powered Down → Active）35 ms max
+===== 看图抄录 END
+
+===== 看图抄录：第 3 页 Table 3: Normal Mode（Vdd=1.8 V, Fclock = 2.4 MHz, SELECT grounded, no load） =====
+Supply Current Idd：Fclock = 1.2 MHz 650 / 690 µA；1.536 MHz 750 / 820；2.4 MHz 800 / 1000 / 1200；3.072 MHz 1225 / 1350；4.8 MHz 1850 / 2000（typ / max，µA）
+Sensitivity -38 / -37 / -36 dBFS（94 dB SPL @ 1 kHz）；SNR 64.5～66 dB(A)
+Table 4: Low-Power Mode（Fclock = 768 kHz）：Supply Current 240 / 260 / 330 µA
+（手册只给了 Vdd = 1.8 V 时的电流，3.3 V 供电时的电流没给。这块板预算按 4.8 MHz 最大 2.0 mA 再按电压比例放大到约 4 mA，这是推断。）
+===== 看图抄录 END
+
+===== 看图抄录：第 5 页 Figure 3 State Diagram、Figure 5 单麦克风应用电路、NOTES、Table 7 =====
+Figure 3：Normal Mode 1.1 MHz ≤ Fclock ≤ 4.8 MHz, 1.65V ≤ Vdd ≤ 3.6V；Low-Power Mode 500 kHz ≤ Fclock ≤ 900 kHz；Sleep Mode Fclock < 250 kHz；Powered Down Mode Vdd = 0V
+Figure 5: Typical Single-Microphone Application Circuit：Vdd 经 Zrf 到麦克风 Vdd，Vdd 对地 0.1µF；SEL 一脚标「NC」；CLOCK、DATA 各串 Zrf；DATA 在麦克风一侧串 Rterm，CLOCK 在处理器一侧串 Rterm。
+NOTES（原文）：
+All Ground pins must be connected to ground.
+If necessary to improve RF performance, optional series components (resistors, ferrites, etc.) should be placed closest to the microphone pads.
+Bypass capacitors should be placed near each Vdd pin for best performance.
+Capacitors near the microphone should not contain Class 2 dielectrics due to their piezoelectric effect.
+Table 7: SELECT Functionality：Mic (High) SELECT = Vdd → Asserts DATA on CLK rising edge, Latch DATA on CLK falling edge；Mic (Low) SELECT = Ground → Asserts DATA on CLK falling edge, Latch DATA on CLK rising edge
+（两处说法：第 8 页引脚表说 SELECT「Connect to Vdd or GND」，Figure 5 单麦克风图上 SEL 标 NC。这块板按引脚表接地（Table 7 的 Mic (Low)），不悬空：悬空时的电平手册没写。）
+===== 看图抄录 END

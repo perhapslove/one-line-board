@@ -1,0 +1,42 @@
+# 乐鑫的两份官方资料里，这块板麦克风那一部分用到的段落
+# A. ESP-IDF 编程指南 · Inter-IC Sound (I2S)，ESP32-S3 版：https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/i2s.html
+#    第 4 级 2026-12-04 取回的同一份（curl 下载、pandoc -f html -t plain --wrap=none 转文本，原件在 ../04-esp32s3-audio/_raw/official/espidf-i2s.html，
+#    SHA-256 150b3c5743efc713db42f181fe4a0c4ff9c3611e5540ece3171e7582fc8475c6；转出的文本 SHA-256 e8ad647ce9488a4b76618e9d060ce568a1346a030ba064ac1d1052ec94c48924）。这一级没有重新下载。
+# B. ESP32-S3-EYE 主板原理图 ESP32-S3-EYE-MB v2.2（2021-12-01）：https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-EYE-MB_20211201_V2.2.pdf
+#    第 5 级 2026-12-04 取回的同一份（SHA-256 641383ee88582f4453e5a86cfbcf54d2922b9259ae2f1ca597056ce592ec81c5，原件在 ../05-esp32s3-camera/_raw/official/）。
+#    原理图的文字层排得很散，MIC 那一块是 12-05 第一轮转成图（第 4 页）看图抄录的，可信度低于程序转出的文本。
+# 版权归乐鑫，只为核对出处而引用。
+
+===== A1. Overview of All Modes：PDM 转 PCM 只有 I2S0 的接收方向有（转出文本第 81–87 行，原样） =====
+- TDM mode: Supported on all I2S ports.
+
+- PDM mode: All I2S ports can transmit and receive raw PDM data.
+
+- PCM-to-PDM: Only the TX direction of I2S0 can convert PCM data to PDM before transmission.
+
+- PDM-to-PCM: Only the RX direction of I2S0 can convert received PDM data to PCM.
+===== A1 END
+
+===== A2. PDM RX Mode in PCM Format：PDM 时钟 = 采样率 × 64 或 × 128（转出文本第 143–151 行，原样） =====
+PDM RX Mode in PCM Format (with PDM-to-PCM Converter)
+
+ESP32-S3 supports PDM-to-PCM converter on I2S0. To receive PCM format data in the PDM RX mode, you need to set i2s_pdm_rx_slot_config_t::data_fmt to i2s_pdm_data_fmt_t::I2S_PDM_DATA_FMT_PCM. And then please take care when setting the i2s_pdm_rx_clk_config_t::sample_rate_hz, the PCM sample rate is normally below 100KHz, typically, it ranges from 16KHz to 48KHz, you can set it according to your needs.
+
+The down-sampling parameter can be set to the PDM-to-PCM converter, which is i2s_pdm_rx_clk_config_t::dn_sample_mode. There are two down-sampling modes for PDM-to-PCM converter, the relation of the PDM clock on CLK pin and the PCM sample rate that set in the driver are shown as follow:
+
+- i2s_pdm_dsr_t::I2S_PDM_DSR_8S: In this mode, the PDM clock frequency on the CLK pin is (PCM) sample_rate * 64.
+
+- i2s_pdm_dsr_t::I2S_PDM_DSR_16S: In this mode, the PDM clock frequency on the CLK pin is (PCM) sample_rate * 128.
+===== A2 END
+
+===== B1. 看图抄录：ESP32-S3-EYE-MB v2.2 第 4 页「MIC:」 =====
+U6 MSM261S4030H0R（I2S 数字麦克风）：
+  IO41 —R21 33(1%)— DMIC_I2S_SCK — U6 第 6 脚 SCK
+  IO42 —R22 33(1%)— DMIC_I2S_WS  — U6 第 3 脚 WS
+  IO2  —R25 33(1%)— DMIC_I2S_SDO — U6 第 7 脚 SDOUT；DMIC_I2S_SDO 经 R28 100K(1%) 到 GND
+  U6 第 5 脚 L/R：经 R36 10K(1%) 到 GND；R30 10K(1%)(NC) 到 MIC_3V3（不焊）
+  U6 第 8 脚 VDD = MIC_3V3；第 4 脚 EN 经 R23 10K(1%) 到 MIC_3V3；第 2 脚 NC 打叉；第 1 脚 GND
+  MIC_3V3 经 R20 0(1%) 接 VDD_3V3；MIC_3V3 对地 C31 10uF/16V(10%)、C30 0.1uF/10V(10%)
+（这块板的用法：乐鑫这颗是 I2S 麦克风，立创库存 0；这块板换成 PDM 麦克风，只要时钟和数据两根线，照乐鑫的脚：时钟 IO41、数据 IO2，各串 33 Ω；
+ 空出来的 IO42 给功放的数据线。乐鑫 VDD 上的 10 µF 这块板不放：Syntiant 手册说麦克风附近的电容不要用 Class 2 介质（10 µF 只有 Class 2 的），只放一颗 C0G 的 100 nF。）
+===== B1 END
