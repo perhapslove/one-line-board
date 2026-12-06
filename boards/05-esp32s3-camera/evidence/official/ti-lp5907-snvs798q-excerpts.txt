@@ -1,0 +1,171 @@
+来源: https://www.ti.com/lit/ds/symlink/lp5907.pdf
+文件: TI「LP5907 250mA, Low-Noise, Low-IQ LDO」SNVS798Q – APRIL 2012 – REVISED JULY 2025（52 页；PDF 标题 LP5907 250mA, Low-Noise, Low-IQ LDO datasheet (Rev. Q)；末尾 PACKAGE OPTION ADDENDUM 日期 7-Nov-2025）
+取回: 2026-12-06 curl 直接下载；SHA-256 f5deda2f0cd6f251622fa0fbb57fd0ddff831b797f96b9a0a53ed35059e1c4ba（和 12-05 做替代料比对时取的那份逐字节相同）
+转换: pdftotext -layout，按行原样截取；本板 U4 用 LP5907MFX-1.5/NOPB（DBV 封装 = 5 脚 SOT-23），看 SOT-23 / DBV 那一栏
+
+===== 首页 =====
+                                                                                                                                  LP5907
+                                                                                               SNVS798Q – APRIL 2012 – REVISED JULY 2025
+
+1 Features                                                             3 Description
+•   For a more updated portfolio device, see the                       The LP5907 is a low-noise LDO that can supply
+    TPS7A20                                                            up to 250mA output current. Designed to meet the
+•   Input voltage range: 2.2V to 5.5V                                  requirements of RF and analog circuits, the LP5907
+
+===== 4 Pin Configuration and Functions（Figure 4-3 DBV 是右边那张图；Table 4-2 取 SOT-23 一栏）=====
+                                   OUT GND
+                                    1        2                                                          IN    1                         5 OUT
+
+                                                                                                     GND      2
+                                        5
+
+                                                                                                       EN     3                         4 N/C
+                                    4        3
+                                   IN       EN                                                Figure 4-3. DBV Package, 5-Pin SOT-23
+          Figure 4-2. DQN Package, 4-Pin X2SON                                                              (Top View)
+                       (Bottom View)
+
+                                                         Table 4-2. Pin Functions: X2SON, SOT-23
+                        PIN
+                                                              TYPE                                            DESCRIPTION
+      NAME             X2SON                SOT-23
+                                                                         Enable input. A low voltage (< VIL) on this pin turns the regulator off and
+                                                                         discharges the output pin to GND through an internal 230Ω pulldown resistor.
+        EN                3                      3                I
+                                                                         A high voltage (> VIH) on this pin enables the regulator output. This pin has an
+                                                                         internal 1MΩ pulldown resistor to hold the regulator off by default.
+       GND                2                      2                —      Common ground.
+        IN                4                      1                I      Input voltage supply. Connect a 1µF capacitor at this input.
+       N/C               —                       4                —      No internal electrical connection.
+                                                                         Regulated output voltage. Connect a minimum 1µF low-ESR capacitor to this
+                                                                         pin. Connect this output to the load circuit. An internal 230Ω (typical) pulldown
+       OUT                1                      5                O
+                                                                         resistor prevents a charge remaining on VOUT when the regulator is in shutdown
+                                                                         mode (VEN low).
+                                                                         Thermal pad for the X2SON package, connect to GND or leave floating. Do not
+  Thermal Pad             5                   —                   —
+                                                                         connect to any potential other than GND.
+
+===== 5.1 Absolute Maximum Ratings =====
+5.1 Absolute Maximum Ratings
+over operating free-air temperature range (unless otherwise noted)(1) (3)
+                                                                                                              MIN               MAX       UNIT
+    VIN         Input voltage                                                                                –0.3                    6      V
+    VOUT        Output voltage                                                                               –0.3              See(2)       V
+    VEN         Enable input voltage                                                                         –0.3                    6      V
+                Continuous power dissipation(4)                                                         Internally limited                  W
+    TJMAX       Junction temperature                                                                                             150       °C
+    Tstg        Storage temperature                                                                           –65                150       °C
+
+(1)        Stresses beyond those listed under Absolute Maximum Ratings may cause permanent damage to the device. These are stress
+           ratings only, and functional operation of the device at these or any other conditions beyond those indicated under the Recommended
+           Operating Conditions is not implied. Exposure to absolute-maximum-rated conditions for extended periods may affect device reliability.
+(2)        Abs Max VOUT is the lessor of VIN + 0.3V, or 6V.
+(3)        All voltages are with respect to the GND pin.
+(4)        Internal thermal shutdown circuitry protects the device from permanent damage.
+
+
+===== 5.3 Recommended Operating Conditions =====
+5.3 Recommended Operating Conditions
+over operating free-air temperature range (unless otherwise noted)(1) (2)
+                                                                                                            MIN               MAX        UNIT
+    VIN           Input supply voltage                                                                       2.2               5.5         V
+    VEN           Enable input voltage                                                                         0               5.5         V
+    IOUT          Output current                                                                               0               250        mA
+    TJ            Junction temperature                                                                      –40                125        °C
+    TA            Ambient temperature(3)                                                                    –40                 85        °C
+
+(1)        Stresses beyond those listed under Absolute Maximum Ratings may cause permanent damage to the device. These are stress ratings
+           only, and functional operation of the device at these or any other conditions beyond those indicated under Recommended Operating
+           Conditions is not implied. Exposure to absolute-maximum-rated conditions for extended periods may affect device reliability.
+(2)        All voltages are with respect to the GND pin.
+(3)        In applications where high power dissipation and poor package thermal resistance is present, the maximum ambient temperature can
+           need to be derated. Maximum ambient temperature (TA-MAX) is dependent on the maximum operating junction temperature (TJ-MAX-OP
+           = 125°C), the maximum power dissipation of the device in the application (PD-MAX), and the junction-to ambient thermal resistance of
+           the device or package in the application (RθJA), as given by the following equation: TA-MAX = TJ-MAX-OP – (RθJA × PD-MAX). See the
+           Application and Implementation section.
+
+===== 5.4 Thermal Information（DBV 一栏）=====
+5.4 Thermal Information
+                                                                                                LP5907
+                                                                    DBV         DQN        YCR     YKE     YKG     YKM
+                    THERMAL METRIC(1)                                                                                                           UNIT
+                                                                  (SOT-23)    (X2SON)    (DSBGA) (DSBGA) (DSBGA) (DSBGA)
+                                                                  5 PINS      4 PINS       4 PINS    4 PINS          4 PINS        4 PINS
+ RθJA          Junction-to-ambient thermal resistance              193.4         216.1     189.4         206.1         191.6       194.1        °C/W
+ RθJC(top)     Junction-to-case (top) thermal resistance           102.1         161.7        2.4         1.5           2.4         3.0         °C/W
+ RθJB          Junction-to-board thermal resistance                 45.8         162.1        56.6       37.0          58.9         62.7        °C/W
+ ψJT           Junction-to-top characterization parameter           8.4           5.1         1.1        15.0           1.1         1.1         °C/W
+ ψJB           Junction-to-board characterization parameter         45.3         161.7        56.5       36.8          58.9         62.7        °C/W
+ RθJC(bot)     Junction-to-case (bottom) thermal resistance         n/a          123.0        n/a         n/a           n/a         n/a         °C/W
+
+(1)      For more information about traditional and new thermal metrics, see the Semiconductor and IC Package Thermal Metrics application
+         note.
+
+===== 5.5 Electrical Characteristics（输出精度、最大电流、使能门限）=====
+5.5 Electrical Characteristics
+VIN = VOUT(NOM) + 1V, VEN = 1.2V, IOUT = 1mA, CIN = 1µF, and COUT = 1µF (unless otherwise noted)(1) (2) (3)
+                   PARAMETER                                      TEST CONDITIONS                          MIN           TYP        MAX        UNIT
+ VIN            Input voltage                      TA = 25°C                                                2.2                       5.5       V
+                                                   VIN = (VOUT(NOM) + 1V) to 5.5V,
+                                                                                                                –2                         2
+                                                   IOUT = 1mA to 250mA
+                Output voltage tolerance           VIN = (VOUT(NOM) + 1V) to 5.5V,                                                             %VOUT
+                                                   IOUT = 1mA to 250mA                                          –3                         3
+ ΔVOUT                                             (VOUT < 1.8V, SOT-23, X2SON packages)
+                                                   VIN = (VOUT(NOM) + 1V) to 5.5V,
+                Line regulation                                                                                          0.02                   %/V
+                                                   IOUT = 1mA
+                Load regulation                    IOUT = 1mA to 250mA                                                  0.001                  %/mA
+                Load current                       See(4)                                                        0                   250        mA
+ ILOAD
+                Maximum output current                                                                      250                                 mA
+5.5 Electrical Characteristics (continued)
+VIN = VOUT(NOM) + 1V, VEN = 1.2V, IOUT = 1mA, CIN = 1µF, and COUT = 1µF (unless otherwise noted)(1) (2) (3)
+                     PARAMETER                                     TEST CONDITIONS                        MIN         TYP        MAX       UNIT
+                                                     VIN = 2.2V to 5.5V,
+    VIL           Low input threshold                                                                                              0.4       V
+                                                     VEN falling until the output is disabled
+                                                     VIN = 2.2V to 5.5V
+    VIH           High input threshold                                                                     1.2                               V
+                                                     VEN rising until the output is enabled
+                                                     VEN = 5.5V and VIN = 5.5V                                         5.5
+    IEN           Input current at EN pin(10)                                                                                               μA
+(9) This specification is verified by design.
+(10) There is a 1MΩ resistor between EN and ground on the device.
+
+===== 5.6 Output and Input Capacitors =====
+5.6 Output and Input Capacitors
+over operating free-air temperature range (unless otherwise noted)
+                       PARAMETER                              TEST CONDITIONS                        MIN(1)         TYP         MAX        UNIT
+    CIN                Input capacitance(2)                                                             0.7            1                    µF
+                                                         Capacitance for stability
+    COUT               Output capacitance(2)                                                            0.7            1           10       µF
+    ESR                Output/input capacitance(2)                                                        5                       500       mΩ
+
+(1)        The minimum capacitance must be greater than 0.7µF over the full range of operating conditions. The capacitor tolerance must be
+           30% or better over the full temperature range. The full range of operating conditions for the capacitor in the application must be
+           considered during device selection to make sure this minimum capacitance specification is met. X7R capacitors are recommended,
+           however capacitor types X5R, Y5V, and Z5U can be used with consideration of the application and conditions.
+(2)        This specification is verified by design.
+
+===== 7.2.2.2 Power Dissipation and Device Operation =====
+7.2.2.2 Power Dissipation and Device Operation
+The permissible power dissipation for any package is a measure of the capability of the device to pass heat
+from the power source, the junctions of the device, to the ultimate heat sink, the ambient environment. Thus,
+the power dissipation is dependent on the ambient temperature and the thermal resistance across the various
+interfaces between the die junction and ambient air.
+The maximum allowable power dissipation for the device in a given package can be calculated using Equation 1:
+
+     PD-MAX = ((TJ-MAX – TA) / RθJA)                                                                               (1)
+
+The actual power being dissipated in the device can be represented by Equation 2:
+
+     PD = (VIN – VOUT) × IOUT                                                                                      (2)
+
+These two equations establish the relationship between the maximum power dissipation allowed in regards to
+
+===== PACKAGE OPTION ADDENDUM（LP5907MFX-1.5/NOPB 那一行）=====
+ Orderable part number   Status   Material type   Package | Pins     Package qty | Carrier   RoHS      Lead finish/       MSL rating/       Op temp (°C)   Part marking
+                           (1)         (2)                                                    (3)      Ball material      Peak reflow                           (6)
+  LP5907MFX-1.5/NOPB     Active    Production     SOT-23 (DBV) | 5    3000 | LARGE T&R        Yes      NIPDAU | SN     Level-1-260C-UNLIM    -40 to 125       LN8B

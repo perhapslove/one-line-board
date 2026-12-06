@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""关卡二（这块板特有）：三颗新器件（排线座 J2、稳压芯片 U3、U4）的库符号「引脚号 → 引脚名」，对各自厂家官方资料的引脚表，逐脚比。
+"""关卡二（这块板特有）：三颗新器件（排线座 J2、稳压芯片 U3 ME6211C28、U4 LP5907MFX-1.5）的库符号「引脚号 → 引脚名」，对各自厂家官方资料的引脚表，逐脚比。
 
 用法（在板子目录下运行；通用入口会自动这样调）：
-  python3 checks/gate2-camera-parts.py <官方摘录.txt> <嘉立创 JSON 网表> <位号> --format afc01|me6211 [--footprint <libfp 存下的 json>] [--allow 引脚号:官方名=库里名 ...]
+  python3 checks/gate2-camera-parts.py <官方摘录.txt> <嘉立创 JSON 网表> <位号> --format afc01|me6211|lp5907 [--footprint <libfp 存下的 json>] [--allow 引脚号:官方名=库里名 ...]
 
 逐脚比对用 tools/pincmp.py 的通用函数（规则同 SamePinout：转大写、去空白后比）。
 --allow 登记的是人看过原文、确认只是叫法不同的脚；没登记的不一致会让这道关卡不过。
@@ -15,8 +15,11 @@
   对图纸上的推荐焊盘图核：信号焊盘 24 个、宽 0.30 长 1.30、间距 0.50；固定脚焊盘 2 个、2.00 x 1.60；
   信号焊盘一排在后、固定脚在前（开口一侧）；从上面看、开口朝下时第 1 脚在左端（图纸「Circuit 1」在左）；
   第 1 脚中心到同侧固定脚焊盘外侧 2.70；信号焊盘外端到固定脚焊盘外端 4.13。容差 ±0.10 mm（我定的，图纸上焊盘尺寸的公差是 ±0.03～0.05）。
-- me6211（南京微盟 ME6211 手册 Ver07）：「引脚分配」里 ME6211CXX 一表，SOT-23-5 一栏。U3（ME6211C28）、U4（ME6211C15）都用这一表。
-  12-05 之前 U4 是 TI TLV75801P，另有一种 tlv758p 格式（解析 TI 手册 Figure 4-2）；换芯片后删了，旧版在 git 历史里。
+- me6211（南京微盟 ME6211 手册 Ver07）：「引脚分配」里 ME6211CXX 一表，SOT-23-5 一栏。U3（ME6211C28）用这一表（12-05～12-06 的 U4 ME6211C15 也用它）。
+- lp5907（TI LP5907 手册 SNVS798Q）：Table 4-2「Pin Functions: X2SON, SOT-23」的 SOT-23 一栏（第三列）。12-06 起 U4 是 LP5907MFX-1.5/NOPB（DBV = 5 脚 SOT-23）。
+  同一份摘录里还有 Figure 4-3（DBV 顶视图，图里的字在文字层里），脚本两处都解析，两处不一致就判不过。
+  12-04 的 U4 是 TI TLV75801P（tlv758p 格式，解析 TI 手册 Figure 4-2），12-05 换成 ME6211C15 后删了，旧版在 git 历史里。
+  判据改动来自仓库主人 12-06 的拍板（U4 换 LP5907），不是为了让检查过。
 解析出的脚数不对就直接判不过：宁可停下，也不拿半张表去比。"""
 import json
 import os
@@ -55,7 +58,38 @@ def parse_me6211(txt):
     return official, []
 
 
-FORMATS = {"afc01": (parse_afc01, 26), "me6211": (parse_me6211, 5)}
+LP5907_NAMES = r"(EN|GND|IN|N/C|OUT)"
+
+
+def parse_lp5907(txt):
+    """Table 4-2 的 SOT-23 一栏为准；Figure 4-3（DBV 顶视图，摘录里右半边、第 90 列以后）再解析一遍对照。"""
+    notes = []
+    tbl = txt[txt.index("Table 4-2. Pin Functions: X2SON, SOT-23"):txt.index("=====", txt.index("Table 4-2."))]
+    official = {}
+    for line in tbl.split("\n"):
+        m = re.match(r"^\s*" + LP5907_NAMES + r"\s+(\d|—)\s+(\d|—)\s+\S", line)
+        if m and m.group(3) != "—":
+            if m.group(3) in official:
+                return {}, [f"Table 4-2 的 SOT-23 一栏第 {m.group(3)} 脚出现两次，解析有问题"]
+            official[m.group(3)] = m.group(1)
+    fig_sec = txt[txt.index("===== 4 Pin Configuration"):txt.index("Figure 4-3.") + 200]
+    fig = {}
+    for line in fig_sec.split("\n"):
+        right = line[90:]
+        if "Figure" in right or "Table" in right:
+            continue
+        for name, num in re.findall(r"(?<![\w/])" + LP5907_NAMES + r"\s+(\d)\b", right):
+            fig[num] = name
+        for num, name in re.findall(r"\b(\d)\s+" + LP5907_NAMES + r"(?![\w/])", right):
+            fig[num] = name
+    notes.append("脚号取自 Table 4-2 的 SOT-23 一栏（第三列；第二列是 X2SON）；Figure 4-3（DBV 顶视图）解析出 "
+                 + "、".join(f"{k} {fig[k]}" for k in sorted(fig)))
+    if fig != official:
+        notes.append(f"Table 4-2 和 Figure 4-3 不一致，解析有问题：表 {official}，图 {fig}")
+    return official, notes
+
+
+FORMATS = {"afc01": (parse_afc01, 26), "me6211": (parse_me6211, 5), "lp5907": (parse_lp5907, 5)}
 
 
 def check_afc01_footprint(path):
